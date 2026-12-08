@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unidad Temática 3 — Certificaciones y Auditorías Sociales (40 Diapositivas · Audio Sincronizado)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --navy: #0f172a;
+    --blue: #1e3a8a;
+    --sky: #0284c7;
+    --emerald: #047857;
+    --amber: #b45309;
+    --rose: #be123c;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    background: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  nav {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+  }
+  nav button {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 6px 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  nav button.active {
+    color: var(--navy);
+    border-bottom-color: var(--blue);
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: #172554; }
+  .btn {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-dark {
+    background: var(--navy);
+    color: #fff;
+    border: 1px solid var(--navy);
+  }
+  .btn-dark:hover { background: #1e293b; }
+  main {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .control-bar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  select {
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--text);
+    max-width: 280px;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--blue);
+    transition: width 0.2s ease;
+  }
+  .block-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .block-btn {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .block-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .stage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) {
+    .stage-grid { grid-template-columns: 1fr; }
+  }
+  .slide-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .slide-card.dark {
+    background: var(--navy);
+    border-color: #1e293b;
+    color: #f8fafc;
+  }
+  .slide-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--blue);
+  }
+  .slide-card.dark .slide-meta { color: #7dd3fc; }
+  .slide-title {
+    margin: 6px 0 4px;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .slide-subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .slide-card.dark .slide-subtitle { color: #cbd5e1; }
+  .slide-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .slide-body { grid-template-columns: 1fr; }
+  }
+  .bullet-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .metric-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+  .slide-card.dark .metric-box {
+    background: #1e293b;
+    border-color: #334155;
+  }
+  .metric-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .slide-card.dark .metric-label { color: #94a3b8; }
+  .metric-value {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+  .takeaway-bar {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 12.5px;
+    color: #0f172a;
+  }
+  .slide-card.dark .takeaway-bar {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+  .narration-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .narration-text {
+    margin: 0;
+    font-size: 13.5px;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+  .part-box {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12.5px;
+    color: #064e3b;
+  }
+  .trans-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 12px;
+    color: #334155;
+  }
+  .visual-panel {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12px;
+  }
+  .slide-card.dark .visual-panel {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+  .bar-row { margin-bottom: 8px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    margin-bottom: 3px;
+  }
+  .bar-track {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    background: #fff;
+  }
+  table.data-table th {
+    background: #e2e8f0;
+    color: #0f172a;
+    text-align: left;
+    padding: 6px;
+  }
+  table.data-table td {
+    padding: 6px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .index-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .index-card.current {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(30,58,138,0.12);
+  }
+  pre.md-code {
+    background: var(--navy);
+    color: #e2e8f0;
+    padding: 18px;
+    border-radius: 12px;
+    overflow: auto;
+    max-height: 70vh;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    white-space: pre-wrap;
+  }
+  .aula-wrap {
+    min-height: 100vh;
+    background: var(--navy);
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .aula-inner {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .lab-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lab-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .lab-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .lab-card.ok { background: #ecfdf5; border-color: #a7f3d0; }
+  .lab-card.bad { background: #fff1f2; border-color: #fecdd3; }
+  .exam-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 11.5px;
+    cursor: pointer;
+    margin-bottom: 5px;
+  }
+  .exam-opt.right { background: #ecfdf5; border-color: #10b981; font-weight: 700; }
+  .exam-opt.wrong { background: #fff1f2; border-color: #f43f5e; }
+  footer {
+    border-top: 1px solid var(--border);
+    background: #fff;
+    padding: 14px 20px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+  .footer-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .audio-bar {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .audio-bar.aula {
+    background: #1e293b;
+    border-color: #334155;
+    margin-bottom: 0;
+  }
+  .btn-audio {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-audio:hover { background: #1d4ed8; }
+  .btn-audio-sec {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-audio-sec:hover { background: #334155; }
+  .btn-audio-sec.active {
+    background: #047857;
+    border-color: #10b981;
+    color: #fff;
+  }
+  .audio-seek-wrap {
+    flex: 1 1 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 180px;
+  }
+  .audio-seek {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+    margin: 0;
+  }
+  .audio-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+  .audio-select {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .slide-audio-progress {
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .slide-audio-fill {
+    height: 100%;
+    background: #0284c7;
+    width: 0%;
+    transition: width 0.15s linear;
+  }
+  .audio-status-pill {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #1e293b;
+    color: #7dd3fc;
+    border: 1px solid #334155;
+    white-space: nowrap;
+  }
+  .audio-status-pill.err {
+    background: #4c0519;
+    color: #fda4af;
+    border-color: #be123c;
+  }
+</style>
+</head>
+<body>
+<audio id="presentation-audio" preload="metadata">
+  <source src="ut3-certificaciones-y-auditorias-sociales-20min.mp3" type="audio/mpeg" />
+  <source src="ut3-certificaciones-y-auditorias-sociales-20min.wav" type="audio/wav" />
+</audio>
+<input id="local-audio-picker" type="file" accept="audio/*" style="display:none" />
+<div id="app"></div>
+<script>
+(function(){
+  const DATA = {"blocks":[{"id":"b1-contexto","order":1,"shortTitle":"Contexto","title":"Bloque 1 · Contexto Ecuatoriano, Piso Legal y Objetivos","slideRange":"01–05","accentColor":"#1E3A8A"},{"id":"b2-esquemas","order":2,"shortTitle":"4 Esquemas","title":"Bloque 2 · Marco Teórico y Análisis de los 4 Esquemas","slideRange":"06–10","accentColor":"#0284C7"},{"id":"b3-modelos","order":3,"shortTitle":"3 Modelos","title":"Bloque 3 · Modelado Cuantitativo (Ecuaciones 1–15)","slideRange":"11–15","accentColor":"#0F766E"},{"id":"b4-caso-base","order":4,"shortTitle":"Flores Andinas","title":"Bloque 4 · Caso Base Flores Andinas del Cayambe S.A.","slideRange":"16–20","accentColor":"#1D4ED8"},{"id":"b5-talleres-tools","order":5,"shortTitle":"Casos y Tools","title":"Bloque 5 · Casos Aplicados, Herramientas y Sensibilidad","slideRange":"21–26","accentColor":"#B45309"},{"id":"b6-marpacifico","order":6,"shortTitle":"MarPacífico","title":"Bloque 6 · Caso Avanzado Consultoría Senior: MarPacífico","slideRange":"27–30","accentColor":"#6D28D9"},{"id":"b7-investigacion","order":7,"shortTitle":"Inv. y Cronbach","title":"Bloque 7 · Investigación Aplicada, Estudio de Caso y Psicometría","slideRange":"31–35","accentColor":"#047857"},{"id":"b8-etica-evaluacion","order":8,"shortTitle":"Ética y Examen","title":"Bloque 8 · Redacción Científica, Ética y Examen 100 pts","slideRange":"36–40","accentColor":"#0F172A"}],"slides":[{"number":1,"blockId":"b1-contexto","chapterRef":"Portada · Unidad Temática 3","title":"Certificaciones y Auditorías Sociales","subtitle":"Análisis de ISO 14001, SA8000, EMAS y B Corp para organizaciones ecuatorianas exportadoras","bullets":["Pregunta organizadora: ¿para qué sirve —y para qué no sirve— certificarse?","Enfoque analítico en Ingeniería en Seguridad Industrial: 3 fases, 15 capítulos, 16 ecuaciones y 3 modelos.","Casos ecuatorianos completos: Flores Andinas, VerdeExport, Bonanza, PalmaExport, MarPacífico y Biofrut."],"metrics":[{"value":"4 esquemas","label":"ISO 14001 · SA8000 · EMAS · B Corp","tone":"accent"},{"value":"20:00","label":"Guion oral exacto (40 láminas)","tone":"positive"},{"value":"3 modelos","label":"Economía · Muestreo · Multicriterio","tone":"default"}],"keyTakeaway":"No vendemos sellos: los desagregamos, los medimos con tres modelos y fundamentamos una decisión de consultoría.","visualId":"cover-cert","durationSeconds":27,"darkTheme":true,"narration":"Bienvenidos a la Unidad Temática 3: Certificaciones y Auditorías Sociales. Durante estos veinte minutos responderemos una sola pregunta organizadora: ¿para qué sirve —y para qué no sirve— certificarse? Analizaremos ISO 14001, SA8000, EMAS y B Corp desde la seguridad industrial ecuatoriana, integrando norma pública, estándar privado y evaluación financiera.","transition":"Comencemos mirando por qué exportar desde Ecuador equivale hoy a cumplir estándares privados verificables.","startSec":0,"endSec":27.09,"timeRangeLabel":"00:00 – 00:27","wordCount":63},{"number":2,"blockId":"b1-contexto","chapterRef":"Cap. 1.1–1.2 · Contexto Ecuatoriano","title":"Exportar desde Ecuador: Cadenas Dirigidas por el Comprador","subtitle":"El dinamismo florícola y agroexportador frente a los requisitos de EE. UU. y la Unión Europea","bullets":["Sector florícola: > USD 1.000 M en 2024 (Q1 2024: USD 287 M, +2 %), estimado 2025 entre USD 1.070 y 1.085 M.","Sostiene ≈ 53.000 empleos directos, vende más de un tercio a EE. UU. y proyecta duplicarse a USD 2.000 M hacia 2035.","Misma dinámica en banano, camarón, cacao fino, palmito y confección: el acceso a góndola exige verificación externa."],"metrics":[{"value":"> USD 1.000 M","label":"Exportación flores 2024","tone":"accent"},{"value":"53.000","label":"Empleos directos","tone":"positive"},{"value":"USD 2.000 M","label":"Meta sectorial 2035","tone":"default"}],"keyTakeaway":"En cadenas globales impulsadas por el comprador, los estándares privados definen quién permanece en el mercado.","visualId":"contexto-exportador","durationSeconds":23,"narration":"El sector florícola ecuatoriano superó los mil millones de dólares en exportaciones en 2024, sostiene cincuenta y tres mil empleos directos y apunta a dos mil millones para 2035. Igual que en banano, camarón y palmito, los supermercados de Estados Unidos y Europa ya exigen demostrar condiciones laborales y ambientales verificables como boleto de entrada.","transition":"¿Cómo se relaciona esta exigencia del mercado exterior con el piso legal que ya existe en Ecuador?","startSec":27.09,"endSec":50.06,"timeRangeLabel":"00:27 – 00:50","wordCount":72},{"number":3,"blockId":"b1-contexto","chapterRef":"Cap. 1.2 · Régimen Dual","title":"Piso Legal Ecuatoriano frente al Techo de Mercado","subtitle":"Un marco nacional exigente en el papel que convive con auditorías privadas cuasi-obligatorias","bullets":["Constitución 2008: derecho a ambiente sano (art. 14) y producción con responsabilidad social y ambiental (art. 278.2).","SST pública: Decreto Ejecutivo 2393 (comité paritario con > 15 trabajadores) y Resolución C.D. 513 del IESS.","Código del Trabajo: 40 h ordinarias (art. 47) + máx. 4 h/día y 12 h/sem suplementarias (art. 55 = 52 h); SBU 2025: USD 470."],"metrics":[{"value":"DE 2393","label":"Comité SST > 15 trab.","tone":"accent"},{"value":"40 + 12 h","label":"Techo legal (52 h/sem)","tone":"warning"},{"value":"USD 470","label":"SBU Ecuador 2025","tone":"default"}],"keyTakeaway":"El profesional de SST debe dominar tres lenguajes: ley pública, norma privada y finanzas de inversión.","visualId":"piso-legal-ecuador","durationSeconds":33,"narration":"Ecuador tiene un piso legal robusto: Constitución, Decreto Ejecutivo 2393 con comité paritario desde quince trabajadores, Resolución C.D. 513 del IESS, jornada de cuarenta más doce horas suplementarias y SBU de 470 dólares. Pero ante fiscalización estatal limitada, los compradores internacionales llenan el vacío con auditorías privadas. Nace así un régimen dual.","transition":"Este régimen dual genera cuatro problemas concretos en las empresas, culminando en la crisis histórica de Rana Plaza.","participation":{"question":"¿Por qué un ingeniero de seguridad que solo domina la ley nacional queda rezagado en una empresa exportadora?","dynamic":"Respuesta rápida de 1 estudiante (10 s).","expectedCue":"Porque las decisiones estratégicas hoy cruzan piso legal, estándares privados del comprador y retorno financiero."},"startSec":50.06,"endSec":82.84,"timeRangeLabel":"00:50 – 01:23","wordCount":88},{"number":4,"blockId":"b1-contexto","chapterRef":"Cap. 1.3 · Problemática y Rana Plaza","title":"Cuatro Problemas del Sector y la Lección de Rana Plaza","subtitle":"Cuasi-obligatoriedad, opacidad económica, fatiga de auditoría y crisis de legitimidad","bullets":["Cuasi-obligatoriedad y opacidad: se decide certificar por imitación o pánico, sin calcular VAN ni retorno.","Fatiga de auditoría: múltiples visitas de compradores y sellos sin equivalencia duplican costos y paralizan planta.","Rana Plaza (24 abril 2013, Savar, Bangladesh): 1.134 fallecidos tras auditorías BSCI y TÜV Rheinland que ignoraron la estructura."],"metrics":[{"value":"1.134","label":"Fallecidos Rana Plaza (2013)","tone":"warning"},{"value":"UE 2024/1760","label":"Debida diligencia CSDDD","tone":"accent"}],"keyTakeaway":"Tras Rana Plaza, el mundo giró de la verificación voluntaria hacia la debida diligencia jurídicamente exigible.","visualId":"cuatro-problemas-rana","durationSeconds":31,"narration":"Cuatro problemas justifican esta unidad: sellos cuasi-obligatorios, decisiones tomadas sin números, fatiga por auditorías repetidas y crisis de legitimidad. El 24 de abril de 2013 colapsó Rana Plaza en Bangladesh causando 1.134 muertes, pese a que dos fábricas habían superado auditorías sociales que omitieron la seguridad estructural. Hoy la Directiva Europea 2024/1760 vuelve vinculante esa debida diligencia.","transition":"Veamos a qué nivel cognitivo y con qué mapa de tres fases abordaremos este desafío profesional.","startSec":82.84,"endSec":114.09,"timeRangeLabel":"01:23 – 01:54","wordCount":73},{"number":5,"blockId":"b1-contexto","chapterRef":"Cap. 1.5 y Cap. 2 · Diseño Pedagógico","title":"Taxonomía de Bloom (Análisis), 8 Objetivos y 3 Fases","subtitle":"Alineación constructiva (Biggs, 1996): cada objetivo se demuestra con cálculos y evidencia verificable","bullets":["Nivel taxonómico: Análisis (desagregar, diferenciar, contrastar, examinar, atribuir y diagnosticar; no memorizar).","8 objetivos específicos (OE1–OE8) alineados con quizzes, foros, cuadernos de cálculo, pre-auditoría y proyecto.","3 fases en 15 capítulos: Fundamentos y modelado (1–5), Aplicación práctica (6–10) e Investigación y evaluación (11–15)."],"metrics":[{"value":"Análisis","label":"Escalón Bloom (Cap. 2)","tone":"accent"},{"value":"OE1–OE8","label":"Objetivos observables","tone":"default"},{"value":"15 caps.","label":"3 fases · 16 ecuaciones","tone":"positive"}],"keyTakeaway":"No basta describir un sello: hay que descomponerlo, modelar su valor y diagnosticar sus límites.","visualId":"bloom-objetivos-fases","durationSeconds":26,"narration":"Esta unidad se sitúa en el nivel de Análisis de Bloom: no memorizamos siglas, sino que desagregamos esquemas, examinamos su viabilidad económica y diagnosticamos brechas reales. Todo se organiza en tres fases y quince capítulos bajo alineación constructiva, donde cada uno de los ocho objetivos específicos exige evidencia verificable.","transition":"Pasemos al Bloque 2 para revisar la evolución teórica y desagregar uno a uno los cuatro esquemas.","startSec":114.09,"endSec":140.27,"timeRangeLabel":"01:54 – 02:20","wordCount":66},{"number":6,"blockId":"b2-esquemas","chapterRef":"Cap. 3.1–3.2 · Marco Teórico","title":"De la RS Declarativa a la Regulación Privada Transnacional","subtitle":"Cronología 1993–2024, ritual de verificación y desacoplamiento institucional","bullets":["Genealogía: Bowen (1953), Carroll (1991) y Elkington (1997) eran declarativos; en los 90 surge la regulación privada (Bartley, 2007).","Riesgos clásicos: «ritual de verificación» (Power, 1997) y desacoplamiento o decoupling entre fachada y operación (Meyer & Rowan, 1977).","Cronología clave: EMAS (1993), ISO 14001 (1996), SA8000 (1997), B Lab (2006), ISO 26000 (2010, NO certificable), Rana Plaza (2013), UE 2024/1760."],"metrics":[{"value":"ISO 26000","label":"Guía NO certificable (2010)","tone":"warning"},{"value":"Decoupling","label":"Fachada vs. práctica real","tone":"accent"}],"keyTakeaway":"Una certificación puede operar al mismo tiempo como motor real de mejora o como fachada desacoplada.","visualId":"genealogia-cronologia","durationSeconds":30,"narration":"Durante décadas la responsabilidad social fue solo declarativa. En los años noventa nació la regulación transnacional privada estudiada por Bartley, apoyada en auditorías. Pero Power advirtió el riesgo del ritual de verificación, y Meyer y Rowan explicaron el desacoplamiento entre sello y práctica real. Nota vital: ISO 26000 es una guía y deliberadamente no es certificable.","transition":"Examinemos ahora la lógica interna de los cuatro esquemas sí certificables, empezando por los ambientales.","startSec":140.27,"endSec":169.85,"timeRangeLabel":"02:20 – 02:50","wordCount":71},{"number":7,"blockId":"b2-esquemas","chapterRef":"Cap. 3.3–3.4 · Esquemas Ambientales","title":"ISO 14001:2015 y EMAS: Sistemas Ambientales e Interfaz SST","subtitle":"Certificar el proceso PHVA frente a validar públicamente indicadores de desempeño","bullets":["ISO 14001:2015: certifica el sistema de gestión ambiental (PHVA), no un umbral absoluto de desempeño; 676.232 certificados globales (2024).","Evidencia empírica: Potoski y Prakash (2005, «clubes verdes») vs. Boiral y Henri (2012, la mejora depende de la internalización).","EMAS (Reglamento CE 1221/2009): añade verificador acreditado UE y declaración ambiental pública anual; presencia marginal fuera de Europa."],"metrics":[{"value":"676.232","label":"Certificados ISO 14001 (2024)","tone":"accent"},{"value":"PHVA","label":"Sistema, no desempeño puro","tone":"default"},{"value":"Anual","label":"Declaración pública EMAS","tone":"positive"}],"keyTakeaway":"ISO 14001 es condición habilitante con interfaz directa en agroquímicos y emergencias, pero no certifica derechos laborales.","visualId":"iso14001-emas","durationSeconds":33,"narration":"ISO 14001 es el estándar ambiental más extendido del planeta, con 676.232 certificados vigentes, y se conecta con la seguridad industrial en químicos, residuos peligrosos y emergencias. Sin embargo, certifica el sistema PHVA, no el desempeño laboral; como mostró Boiral y Henri, solo mejora si se internaliza. EMAS exige además declaración ambiental pública anual, pero pesa casi solo en Europa.","transition":"Ahora contrastemos estos dos esquemas ambientales con los estándares sociales e integrales: SA8000 y B Corp.","startSec":169.85,"endSec":202.36,"timeRangeLabel":"02:50 – 03:22","wordCount":76},{"number":8,"blockId":"b2-esquemas","chapterRef":"Cap. 3.3–3.4 · Esquemas Sociales e Integrales","title":"SA8000:2014 y B Corp: Sitio Productivo vs. Entidad Completa","subtitle":"Desempeño laboral auditable en planta frente a impacto corporativo integral con reforma estatutaria","bullets":["SA8000:2014 (SAI / SAAS): certifica el sitio productivo en 9 elementos basados en OIT (Elem. 3 SST, Elem. 7 ≤ 48 h, Elem. 8 salario, Elem. 9 SG).","Evidencia de Locke (2013, Nike): el monitoreo policial aislado fracasa; las mejoras sostenibles exigen desarrollar capacidades.","B Corp (B Lab / Sistema B): evalúa la empresa completa en 5 áreas (~200 preguntas, mínimo 80/200) + estatutos; > 11.000 globales y > 160 en Ecuador."],"metrics":[{"value":"9 elem.","label":"SA8000 (sitio · SAAS)","tone":"accent"},{"value":"≥ 80 / 200","label":"Umbral BIA B Corp","tone":"positive"},{"value":"> 160","label":"Empresas B en Ecuador","tone":"default"}],"keyTakeaway":"SA8000 audita condiciones laborales verificables en el sitio; B Corp certifica el propósito integral de toda la empresa.","visualId":"sa8000-bcorp","durationSeconds":35,"narration":"SA8000 certifica el sitio productivo en nueve elementos concretos basados en la OIT, con el elemento 3 dedicado íntegramente a SST y acreditación centralizada de SAAS. En contraste, B Corp evalúa a la empresa como entidad legal mediante el B Impact Assessment exigiendo al menos 80 de 200 puntos y reforma estatutaria, con más de ciento sesenta empresas certificadas en Ecuador.","transition":"Pongamos los cuatro esquemas lado a lado en una matriz comparativa para ver sus brechas de cobertura.","participation":{"question":"Si un supermercado europeo exige auditar las condiciones laborales de su finca, ¿por qué tener el sello B Corp no reemplaza automáticamente a SA8000?","dynamic":"Pregunta dirigida al grupo (1 intervención).","expectedCue":"Porque B Corp evalúa a la entidad legal con puntaje compensable (≥ 80/200) y no audita exhaustivamente el sitio productivo."},"startSec":202.36,"endSec":237.76,"timeRangeLabel":"03:22 – 03:58","wordCount":102},{"number":9,"blockId":"b2-esquemas","chapterRef":"Cap. 3.5 · Tabla Comparativa","title":"Matriz Comparativa Analítica de los Cuatro Esquemas","subtitle":"Objeto, alcance certificable, verificación externa, énfasis en SST y riesgo de desacoplamiento","bullets":["Unidad certificada: ISO 14001, SA8000 y EMAS operan por sitio u organización; B Corp exige toda la entidad legal.","Énfasis SST: Directo en SA8000 (Elem. 3, 7, 8), transversal en B Corp, indirecto en ISO 14001 y EMAS.","Naturaleza analítica: ISO 14001 certifica sistema; SA8000 desempeño verificable; EMAS sistema + declaración; B Corp desempeño integral."],"metrics":[{"value":"10 dim.","label":"Criterios Tabla 3.5","tone":"accent"},{"value":"3 años","label":"Ciclo estándar (EMAS anual)","tone":"default"}],"keyTakeaway":"Elegir esquema empieza por verificar si su objeto y unidad certificada coinciden exactamente con la cláusula del comprador.","visualId":"matriz-comparativa-4","durationSeconds":29,"narration":"Esta matriz resume diez dimensiones críticas de comparación. Observen dos filtros inmediatos para el ingeniero de seguridad: primero, la unidad certificada, porque los compradores suelen exigir auditar el sitio productivo específico; segundo, la naturaleza analítica, donde SA8000 verifica condiciones observables de SST, jornadas y salarios, mientras ISO 14001 certifica la existencia del sistema PHVA.","transition":"De esta comparación emergen cuatro tensiones estructurales que ningún informe serio puede ocultar.","startSec":237.76,"endSec":266.4,"timeRangeLabel":"03:58 – 04:26","wordCount":67},{"number":10,"blockId":"b2-esquemas","chapterRef":"Cap. 3.6 · Síntesis Crítica","title":"Cuatro Tensiones Estructurales de la Certificación Privada","subtitle":"Por qué las listas ingenuas de «ventajas y desventajas» no sirven para tomar decisiones","bullets":["1. Fragmentación de cobertura: ningún esquema cubre a la vez lo ambiental, lo laboral en sitio y lo corporativo integral.","2. Legitimidad vs. aprendizaje: tensión permanente entre exhibir un sello rápido (decoupling) o transformar la operación.","3–4. Conflicto de interés (el auditado paga al auditor) y tránsito del sello voluntario al cuasi-obligatorio (UE 2024/1760)."],"metrics":[{"value":"4 tensiones","label":"Límites estructurales","tone":"warning"},{"value":"Medir","label":"Salir del adjetivo al número","tone":"positive"}],"keyTakeaway":"Porque todo esquema tiene límites estructurales, su utilidad solo puede juzgarse con modelos cuantitativos.","visualId":"cuatro-tensiones","durationSeconds":24,"narration":"Toda certificación arrastra cuatro tensiones: cobertura fragmentada, pugna entre legitimidad formal y aprendizaje real, conflicto de interés porque el auditado paga al auditor, y cuasi-obligatoriedad creciente por clientes y leyes europeas. Justamente por eso abandonamos los adjetivos y pasamos al Bloque 3 para cuantificar la decisión con tres modelos.","transition":"Veamos cómo se articulan los tres modelos matemáticos de la unidad.","startSec":266.4,"endSec":289.94,"timeRangeLabel":"04:26 – 04:50","wordCount":60},{"number":11,"blockId":"b3-modelos","chapterRef":"Cap. 4.1–4.2 · Arquitectura Cuantitativa","title":"La Utilidad como Objeto Medible: Los Tres Modelos","subtitle":"Economía de flujos descontados, muestreo estadístico de auditoría e índice multicriterio","bullets":["Modelo 1 (Economía, Ecs. 1–6 y 13–15): cuantifica VAN, relación beneficio-costo (RBC), recuperación τ y equilibrio ρ*.","Modelo 2 (Muestreo, Ecs. 7–9): diseña la pre-auditoría con población finita (FPC) e intervalo de confianza de no conformidad.","Modelo 3 (Multicriterio, Ecs. 10–12): normaliza min-max dimensiones no monetizables y audita sensibilidad de pesos."],"metrics":[{"value":"16 ecs.","label":"Formulación verificada","tone":"accent"},{"value":"Incremental","label":"Solo diferencias cuentan","tone":"default"}],"keyTakeaway":"Los tres modelos responden preguntas complementarias: ¿cuánto vale?, ¿qué brecha real tengo? y ¿qué esquema conviene?","visualId":"arquitectura-3-modelos","durationSeconds":24,"narration":"Para responder con rigor a una gerencia usamos tres modelos complementarios. El Modelo 1 mide conveniencia económica con VAN, RBC y payback; el Modelo 2 calcula el tamaño muestral y la brecha real de incumplimientos antes de llamar al certificador; y el Modelo 3 pondera criterios no monetizables entre los cuatro esquemas.","transition":"Desglosemos primero las ecuaciones del Modelo 1: la economía incremental de certificarse.","startSec":289.94,"endSec":313.69,"timeRangeLabel":"04:50 – 05:14","wordCount":64},{"number":12,"blockId":"b3-modelos","chapterRef":"Cap. 4.3 · Modelo 1 (Ecs. 1–6)","title":"Modelo 1: Economía Incremental de la Certificación","subtitle":"Tres fuentes de beneficio anual, inversión inicial, costos recurrentes y primacía del VAN","bullets":["Beneficio anual: B_t = π·I_t (prima de precio) + ρ·M_t (retención de mercado) + Δλ·(E_t/100)·c̄_a (accidentes evitados).","Costos: inversión inicial C₀ = C_impl + C_cert; costo recurrente anual C_t = C_mant + C_aud.","Regla jerárquica: manda VAN > 0 (equivale algebraicamente a RBC > 1); τ mide exposición temporal, nunca anula un VAN negativo."],"metrics":[{"value":"VAN > 0","label":"Criterio jerárquico","tone":"positive"},{"value":"RBC ≥ 1","label":"Eficiencia por dólar","tone":"accent"},{"value":"ρ · M_t","label":"Valor defensivo clave","tone":"default"}],"keyTakeaway":"El término de retención ρ·M_t suele dominar el modelo: certificarse es sobre todo un seguro defensivo de acceso.","visualId":"modelo1-economia","durationSeconds":27,"narration":"El Modelo 1 es estrictamente incremental y descompone el beneficio anual en tres términos verificables: prima de precio sobre ventas condicionadas, valor esperado de retener el margen del mercado y costo directo e indirecto de accidentes evitados. Al descontar flujos a tasa r durante T años obtenemos el VAN, que siempre manda sobre la recuperación nominal.","transition":"Pero antes de calcular ganancias debemos medir la brecha interna real. Revisemos el Modelo 2 de muestreo.","startSec":313.69,"endSec":340.45,"timeRangeLabel":"05:14 – 05:40","wordCount":73},{"number":13,"blockId":"b3-modelos","chapterRef":"Cap. 4.4 · Modelo 2 (Ecs. 7–9)","title":"Modelo 2: Muestreo Estadístico en la Auditoría Social","subtitle":"Corrección por población finita (FPC), intervalo de confianza y principio de precaución","bullets":["Tamaño inicial (p = 0,50 conservador): con 95 % (z = 1,96) y e = 5 % da n₀ = 385; con 90 % (z = 1,645) da n₀ = 271.","Corrección por población finita (Ec. 8): n = n₀ / [1 + (n₀ − 1)/N], obligatoria cuando n/N > 5 %.","IC 95 % con FPC (Ec. 9, válida si n·p̂ ≥ 5 y n(1−p̂) ≥ 5): el plan correctivo siempre se dimensiona con el TECHO del intervalo."],"metrics":[{"value":"n₀ = 385","label":"Base 95 % · e = 5 %","tone":"accent"},{"value":"FPC","label":"Ajuste población finita","tone":"positive"},{"value":"Techo IC","label":"Regla de remediación","tone":"warning"}],"keyTakeaway":"Citar solo la tasa puntual p̂ sin su intervalo sobrevende precisión; planificar al techo protege contra hallazgos mayores.","visualId":"modelo2-muestreo","durationSeconds":36,"narration":"Ninguna auditoría entrevista al cien por ciento de una planta grande, así que su validez depende del muestreo. Partimos de p igual a 0,50, ajustamos por población finita y construimos el intervalo de confianza al 95 %. Recuerden esta regla operativa: nunca dimensionen un plan correctivo con el promedio puntual; planifiquen siempre para el techo del intervalo.","transition":"Ahora veamos cómo el Modelo 3 compara atributos que no caben en dólares.","participation":{"question":"¿Qué error práctico comete una empresa que usa n₀ = 385 sin corrección finita en una planta de 240 personas, o que usa solo el promedio p̂ para presupuestar el correctivo?","dynamic":"Breve lluvia de ideas (1 respuesta).","expectedCue":"Sin FPC sobredimensiona la auditoría; planificar solo con p̂ deja fuera hasta un tercio de los trabajadores incumplidos."},"startSec":340.45,"endSec":376.25,"timeRangeLabel":"05:40 – 06:16","wordCount":101},{"number":14,"blockId":"b3-modelos","chapterRef":"Cap. 4.5–4.6 · Modelo 3 (Ecs. 10–12)","title":"Modelo 3: Índice Multicriterio y Sensibilidad de Pesos","subtitle":"Normalización min-max, ponderación estratégica y supuestos explícitos de los tres modelos","bullets":["Normalización min-max (Ec. 10): transforma cualquier escala a [0, 1], donde 1 es el mejor esquema y 0 el peor en cada criterio.","Agregación U_j = Σ w_i · u_ij con Σ w_i = 1; los pesos reflejan estrategia de negocio, no gusto personal.","Sensibilidad analítica (Ec. 12): ∂U_j / ∂w_i = u_ij — cambiar 0,01 un peso mueve el índice en 0,01·u_ij; auditar pesos es obligatorio."],"metrics":[{"value":"[0 , 1]","label":"Normalización min-max","tone":"accent"},{"value":"∂U/∂w = u","label":"Sensibilidad exacta Ec. 12","tone":"positive"}],"keyTakeaway":"El Modelo 3 no dicta la decisión de forma ciega: vuelve transparentes y auditables los juicios de valor.","visualId":"modelo3-multicriterio","durationSeconds":28,"narration":"Cuando debemos elegir entre ISO 14001, SA8000, EMAS y B Corp, el Modelo 3 normaliza las puntuaciones entre cero y uno mediante min-max y aplica pesos justificados por la estrategia del negocio. Gracias a su estructura lineal, la ecuación doce nos dice al instante cuánto cambia el ranking si modificamos los pesos. Y siempre declaramos los supuestos de los tres modelos.","transition":"Antes de pasar al caso central, verifiquemos las ecuaciones paso a paso con el ejemplo de AgroAndina Export.","startSec":376.25,"endSec":403.98,"timeRangeLabel":"06:16 – 06:44","wordCount":79},{"number":15,"blockId":"b3-modelos","chapterRef":"Cap. 4.7 · Ejemplo Resuelto","title":"Ejemplo Integrado: AgroAndina Export (N = 180)","subtitle":"Cálculo completo del muestreo interno y viabilidad financiera a 5 años al 10 %","bullets":["Muestreo (N = 180): n₀ = 385 → n = 123 trabajadores; x = 9 horas extra > 12 sem. → p̂ = 7,32 %, IC 95 % = (4,72 %; 9,91 %) → 8 a 18 personas.","Beneficio anual B = $17.000 (prima 2 %) + $12.000 (retención 8 %) + $3.672 (4,32 acc. evitados) = USD 32.672/año; CF = USD 28.172.","Con C₀ = $34.000, a(10 %, 5) = 3,790787 → VAN = USD 72.794,04 · RBC = 2,43 · τ = 1,21 años (14,5 meses)."],"metrics":[{"value":"n = 123","label":"IC 95 %: 8–18 trab.","tone":"warning"},{"value":"USD 72.794","label":"VAN a 5 años (10 %)","tone":"positive"},{"value":"RBC 2,43","label":"Recuperación 14,5 m","tone":"accent"}],"keyTakeaway":"El valor de certificarse no está en el diploma, sino en detectar y cerrar la no conformidad mayor antes de la auditoría.","visualId":"ejemplo-agroandina","durationSeconds":32,"narration":"En AgroAndina Export, con 180 trabajadores, la muestra finita arroja 123 entrevistas. Hallar nueve casos de exceso de horas suplementarias implica entre ocho y dieciocho afectados en planta: una no conformidad mayor a corregir primero. Económicamente el proyecto es sólido: VAN de 72.794 dólares, RBC de 2,43 y recuperación en catorce meses y medio.","transition":"Dominadas las ecuaciones, entremos al Bloque 4 para analizar el caso base completo: Flores Andinas del Cayambe.","startSec":403.98,"endSec":435.92,"timeRangeLabel":"06:44 – 07:16","wordCount":71},{"number":16,"blockId":"b4-caso-base","chapterRef":"Cap. 5.1–5.3 · Caso Base Flores Andinas","title":"Flores Andinas del Cayambe: Pre-Auditoría e IC 95 %","subtitle":"58 ha de rosa, 320 trabajadores y 62 % de ingresos bajo ultimátum de 24 meses","bullets":["Ventas USD 2.350.000/año (EE. UU. 46 %, UE 38 %); dos compradores exigen SA8000 en 24 meses (I = $1.457.000; M = $349.680).","Pre-auditoría (N = 320, 95 %, e = 5 %): n = 175 trabajadores; se hallan x = 16 no conformidades → p̂ = 9,14 %.","Con FPC = 0,6742 → IC 95 % = (6,26 %; 12,02 %): entre 20 y 38 personas → el plan correctivo se dimensiona para 38 trabajadores."],"metrics":[{"value":"n = 175","label":"Muestra sobre N = 320","tone":"accent"},{"value":"9,14 %","label":"IC 95 %: 6,26–12,02 %","tone":"warning"},{"value":"38 trab.","label":"Techo plan correctivo","tone":"warning"}],"keyTakeaway":"Aunque FlorEcuador ya existe en la finca, no satisface la exigencia de tercera parte de sus dos clientes clave.","visualId":"flores-contexto-muestreo","durationSeconds":32,"narration":"Flores Andinas del Cayambe tiene 58 hectáreas de rosa, 320 trabajadores y dos compradores que representan el 62 % de sus ventas exigiendo SA8000 en veinticuatro meses. La pre-auditoría sobre 175 personas encontró dieciséis incumplimientos: tasa de 9,14 % con intervalo hasta 12,02 %. Por precaución, el plan correctivo debe dimensionarse para el techo de treinta y ocho personas.","transition":"¿Qué tipo de hallazgos aparecieron y por qué aquí el criterio de seguridad industrial cambia la meta legal de horas?","startSec":435.92,"endSec":467.95,"timeRangeLabel":"07:16 – 07:48","wordCount":79},{"number":17,"blockId":"b4-caso-base","chapterRef":"Cap. 5.3 y 9.1 · Regla Más Protectora","title":"Clasificación de Hallazgos y Regla Más Protectora (48 h vs. 52 h)","subtitle":"Un diagnóstico que un analista financiero pasaría por alto y justifica el rol del ingeniero SST","bullets":["16 hallazgos: 11 horas suplementarias > 12/sem (Elem. 7 SA8000 / art. 55 CT → NC Mayor), 2 sin EPP agroquímicos (Elem. 3 / DE 2393 → NC Mayor) y 3 registros incompletos (Elem. 9 → NC Menor).","Choque normativo: Código del Trabajo permite hasta 52 h semanales (40 + 12), pero SA8000 fija semana ordinaria de 48 h y horas extra excepcionales.","Regla de oro en auditoría social: entre norma nacional y estándar privado, rige siempre la regla más protectora (48 h/sem)."],"metrics":[{"value":"48 h/sem","label":"Meta SA8000 (más protectora)","tone":"positive"},{"value":"52 h/sem","label":"Techo legal CT Ecuador","tone":"warning"},{"value":"13 NC May.","label":"11 horas + 2 EPP agroq.","tone":"warning"}],"keyTakeaway":"Cumplir el Código del Trabajo (52 h) no basta para aprobar SA8000: el plan correctivo debe fijar la meta en 48 h.","visualId":"flores-regla-protectora","durationSeconds":36,"narration":"De las dieciséis no conformidades, trece comprometen gravemente la certificación: once por horas suplementarias y dos por falta de EPP en bodega de agroquímicos. Además surge un matiz decisivo: aunque la ley ecuatoriana tolera hasta 52 horas semanales, SA8000 fija 48 horas y horas extra voluntarias. En seguridad industrial siempre rige la norma más protectora.","transition":"Probemos ahora en vivo los tres modelos sobre Flores Andinas y los demás casos en nuestro primer laboratorio interactivo.","participation":{"question":"Si una finca cumple estrictamente el art. 55 del Código del Trabajo trabajando 51 horas cada semana en temporada, ¿aprobaría el Elemento 7 de SA8000?","dynamic":"Votación rápida Sí / No y justificación breve.","expectedCue":"No: violaría SA8000 por superar las 48 h de forma sistemática; siempre prevalece la regla más protectora."},"startSec":467.95,"endSec":504.29,"timeRangeLabel":"07:48 – 08:24","wordCount":99},{"number":18,"blockId":"b4-caso-base","chapterRef":"Cap. 4–5 · Laboratorio Interactivo #1","title":"Simulador en Vivo: Modelos 1 (VAN), 2 (Muestreo) y 3 (Multicriterio)","subtitle":"Carga cualquier caso del material, ajusta π o ρ y comprueba el cambio de ranking Comprador vs. Marca","bullets":["Cambia de caso (Flores Andinas, Peor escenario, VerdeExport, MarPacífico Alt. A/C) para ver VAN, RBC, τ y ρ* al instante.","Ajusta la probabilidad de exclusión ρ o la prima π con controles deslizantes para validar la robustez.","Alterna Pesos Comprador vs. Pesos Marca para observar la inversión entre SA8000 (0,7925) y B Corp (0,6283)."],"metrics":[{"value":"USD 101.008","label":"VAN base Flores Andinas","tone":"positive"},{"value":"ρ* = 3,38 %","label":"Umbral equilibrio sin prima","tone":"accent"}],"keyTakeaway":"Tocar en vivo los supuestos demuestra cómo la retención comercial y los pesos estratégicos gobiernan la decisión.","visualId":"lab-modelos-decision","durationSeconds":25,"narration":"En este primer laboratorio interactivo pueden probar en vivo los tres modelos de la unidad. Carguen Flores Andinas o VerdeExport, muevan la prima de precio a cero y observen que el proyecto sigue siendo rentable mientras el riesgo de exclusión supere 3,38 %. Luego cambien entre pesos de comprador y pesos de marca para ver cómo B Corp empata e incluso supera a SA8000.","transition":"Veamos con lupa la composición exacta del beneficio anual en Flores Andinas.","startSec":504.29,"endSec":529.01,"timeRangeLabel":"08:24 – 08:49","wordCount":76},{"number":19,"blockId":"b4-caso-base","chapterRef":"Cap. 5.5–5.6 · Economía Flores Andinas","title":"Economía de SA8000 en Flores Andinas: Valor Defensivo","subtitle":"VAN de USD 101.007,82, RBC de 2,54 y recuperación en 13,7 meses (47,8 % por retención)","bullets":["Beneficio anual USD 43.920,80: 47,8 % retención ($20.980,80), 39,8 % prima 1,2 % ($17.484) y 12,4 % accidentes evitados ($5.456).","Inversión C₀ = USD 43.500 ($36.000 implementación/correctivo + $7.500 certificación); recurrente C_t = USD 5.800/año.","Flujo neto USD 38.120,80/año al 10 % en 5 años → VAN = USD 101.007,82 · RBC = 2,54 · τ = 1,14 años (13,7 meses)."],"metrics":[{"value":"47,8 %","label":"Retención de mercado","tone":"accent"},{"value":"39,8 %","label":"Prima de precio (1,2 %)","tone":"positive"},{"value":"12,4 %","label":"Costo evitado SST","tone":"default"}],"keyTakeaway":"Casi la mitad del valor proviene de no perder al cliente: asegurar el contrato importa más que regatear la prima.","visualId":"flores-economia-composicion","durationSeconds":26,"narration":"Los números de Flores Andinas son contundentes: con una inversión de 43.500 dólares y un flujo neto anual de 38.121, el VAN alcanza 101.007 dólares, la RBC llega a 2,54 y la inversión se recupera en trece meses y medio. Pero miren la composición: 47,8 % es retención de mercado, lo que confirma su carácter defensivo.","transition":"¿Qué sucede si cambiamos la estrategia hacia marca o si enfrentamos el peor escenario económico conjunto?","startSec":529.01,"endSec":555.3,"timeRangeLabel":"08:49 – 09:15","wordCount":72},{"number":20,"blockId":"b4-caso-base","chapterRef":"Cap. 5.4 y 7.4 · Estrés Gerencial","title":"Multicriterio, Umbral ρ* = 3,38 % y Peor Escenario Conjunto","subtitle":"Cuando el payback nominal (4,29 años) contradice al VAN negativo (−USD 5.037,16)","bullets":["Multicriterio: con pesos de comprador gana SA8000 (0,7925) > B Corp (0,5333); con pesos de marca B Corp (0,6283) supera a SA8000 (0,6200) por 0,0083.","Equilibrio sin prima (π = 0): B* = USD 17.275,19/año → basta un riesgo de exclusión ρ* = 3,38 % (colchón amplio frente al 6 % estimado).","Peor escenario conjunto (π = 0 y ρ = 3 %): VAN = −USD 5.037,16 y RBC = 0,92 aunque τ nominal = 4,29 años → manda el VAN."],"metrics":[{"value":"0,7925","label":"SA8000 (pesos comprador)","tone":"accent"},{"value":"−$5.037","label":"VAN peor escenario (RBC 0,92)","tone":"warning"},{"value":"τ = 4,29 a","label":"Trampa payback nominal","tone":"warning"}],"keyTakeaway":"Si el peor escenario conjunto da VAN negativo, la solución no es rendirse: es asegurar contractualmente ρ antes de desembolsar.","visualId":"flores-multicriterio-sensibilidad","durationSeconds":41,"narration":"Ante las tres preguntas de la gerencia el modelo responde con precisión: primero, sin prima basta 3,38 % de riesgo de exclusión para empatar; segundo, con lógica de marca B Corp y SA8000 empatan técnicamente; tercero, si coinciden prima cero y exclusión del 3 %, el VAN cae a menos 5.037 dólares aunque el payback nominal sea 4,29 años. Siempre manda el VAN.","transition":"Pasemos al Bloque 5 para contrastar estos hallazgos con los demás casos aplicados, las herramientas digitales y el tornado de sensibilidad.","participation":{"question":"En ese peor escenario (VAN = −$5.037 pero payback nominal 4,29 años \u003c 5), ¿qué le responderían a un gerente que insiste en aprobar porque «se recupera antes del año 5»?","dynamic":"Respuesta breve en 1 frase.","expectedCue":"El payback nominal ignora el costo del capital del 10 %; descontado destruye $5.037 (RBC = 0,92) y exige asegurar el contrato primero."},"startSec":555.3,"endSec":596.25,"timeRangeLabel":"09:15 – 09:56","wordCount":115},{"number":21,"blockId":"b5-talleres-tools","chapterRef":"Cap. 6 · Actividad Práctica Guiada","title":"VerdeExport S.A. (Machala): 6 Checkpoints de Autoverificación","subtitle":"Exportadora bananera (N = 240) con exigencia europea en 18 meses y retorno de 2,12 por dólar","bullets":["Pre-auditoría (N = 240, 95 %, e = 5 %): n = 149; x = 14 hallazgos (9 horas > 12, 3 registros, 2 EPP) → p̂ = 9,40 %, IC 95 % (6,51–12,29 %) → techo 30 trabajadores.","Beneficio anual B = $29.202 ($14.700 prima 1,5 % sobre I = $980k; $10.290 retención 5 %; $4.212 SST con Δλ = 2,25).","Con C₀ = $36.200 y C_t = $4.200 → CF = $25.002 → VAN = USD 58.577,25 · RBC = 2,12 · τ = 1,45 años (17,4 meses)."],"metrics":[{"value":"n = 149","label":"Techo plan: 30 trab.","tone":"warning"},{"value":"USD 58.577","label":"VAN a 5 años (10 %)","tone":"positive"},{"value":"RBC 2,12","label":"Recuperación 17,4 m","tone":"accent"}],"keyTakeaway":"Dos errores clásicos a evitar: aplicar la prima sobre ventas totales en vez del mercado condicionado y olvidar la FPC.","visualId":"verdeexport-guiada","durationSeconds":34,"narration":"En la actividad guiada de VerdeExport en Machala, sobre 240 trabajadores bananeros, la muestra es 149 y los catorce hallazgos proyectan hasta treinta personas por corregir. Económicamente el beneficio anual de 29.202 dólares genera un VAN de 58.577 dólares y RBC de 2,12. Dos errores típicos que previenen los checkpoints: confundir ingresos totales con condicionados y olvidar la corrección finita.","transition":"Veamos cómo el taller del Capítulo 7 lleva el análisis a decisiones de confianza muestral y rutas competitivas.","startSec":596.25,"endSec":630.24,"timeRangeLabel":"09:56 – 10:30","wordCount":78},{"number":22,"blockId":"b5-talleres-tools","chapterRef":"Cap. 7.2–7.3 · Taller Aplicativo","title":"Empacadora Bonanza y PalmaExport: Costo de Evidencia y Ruta Ligera","subtitle":"90 % vs. 95 % en monitoreo interno y por qué SA8000 crea 5,3× más valor que una auditoría de segunda parte","bullets":["Bonanza (N = 150, monitoreo trimestral): al 90 % (z = 1,645) n = 97, x = 7 → IC 90 % (4,64–9,79 %) → techo 15 personas; subir a 95 % exige n = 109 (+12 entrevistas).","PalmaExport (Guayas, palmito, N = 210): Ruta A (SA8000) VAN = USD 44.277,85 (RBC 1,85, τ = 19,6 m) vs. Ruta B (Gremio + 2.ª parte) VAN = USD 8.418,81 (RBC 1,23, τ = 33,7 m).","Clave estratégica: la ventaja de A no está en el costo, sino en la retención transferible ($13.300 vs. $5.600/año)."],"metrics":[{"value":"97 vs. 109","label":"Bonanza 90 % vs. 95 %","tone":"accent"},{"value":"5,3× VAN","label":"SA8000 vs. Ruta ligera","tone":"positive"}],"keyTakeaway":"La decisión no es «¿cuál certificación es más barata?», sino «¿cuánto vale la protección transferible que compra?».","visualId":"bonanza-palmaexport","durationSeconds":34,"narration":"El taller consolida dos lecciones gerenciales. En Bonanza, bajar la confianza al 90 % para un monitoreo interno trimestral ahorra doce entrevistas y es defendible, pero nunca antes de una auditoría externa. En PalmaExport, aunque la ruta ligera cuesta menos al inicio, SA8000 genera 5,3 veces más VAN porque su certificado es transferible a cualquier comprador europeo.","transition":"¿Con qué software profesional automatizamos estos cálculos y garantizamos trazabilidad en planta?","participation":{"question":"En PalmaExport, ¿bajo qué única condición comercial tendría sentido aceptar la Ruta B más barata (auditoría de segunda parte)?","dynamic":"Pregunta rápida al aula (1 respuesta).","expectedCue":"Solo si el presupuesto no cubre $33.500 o si el comprador firma un contrato plurianual garantizando aceptar 2.ª parte."},"startSec":630.24,"endSec":664.05,"timeRangeLabel":"10:30 – 11:04","wordCount":88},{"number":23,"blockId":"b5-talleres-tools","chapterRef":"Cap. 8.1–8.5 · Herramientas Digitales","title":"Python, Excel y Evidencia Digital (KoboToolbox + Hábeas Data)","subtitle":"Reproducibilidad computacional y protección constitucional de los datos laborales","bullets":["Python (evalua_certificacion.py): biblioteca estándar, ejecuta Modelos 1–3 y tornado unidireccional de forma auditable.","Excel / LibreOffice: =VNA(r; CF1:CF5)-C0 y =VNA(r; B1:B5)/(C0+VNA(r; Ct1:Ct5)) para que gerencia pruebe supuestos en sala.","KoboToolbox / ODK: checklists offline en finca con fotos y coordenadas; obliga a codificar identidades por garantía de hábeas data."],"metrics":[{"value":"Python","label":"Cálculo reproducible","tone":"accent"},{"value":"=VNA()","label":"Simulador en sala","tone":"default"},{"value":"Hábeas data","label":"Límite ético Kobo/ODK","tone":"warning"}],"keyTakeaway":"La tecnología mejora la trazabilidad del registro, pero el diseño muestral y la independencia siguen siendo humanos.","visualId":"herramientas-python-excel","durationSeconds":27,"narration":"El Capítulo 8 entrega herramientas listas para usar: el script en Python evalua_certificacion.py para cálculos reproducibles, fórmulas nativas de Excel para simular frente al gerente financiero, y KoboToolbox u ODK para levantar checklists offline con fotografías en fincas sin señal. Ojo: esos datos están protegidos por hábeas data y requieren anonimización estricta.","transition":"Además de calcular, hay que ejecutar el proyecto a tiempo. Revisemos el cronograma y su ruta crítica.","startSec":664.05,"endSec":691.01,"timeRangeLabel":"11:04 – 11:31","wordCount":69},{"number":24,"blockId":"b5-talleres-tools","chapterRef":"Cap. 8.4 · Gestión del Proyecto","title":"Cronograma de Certificación y Ruta Crítica de 23 Semanas","subtitle":"10 actividades en MS Project / ProjectLibre para cumplir el plazo de 18 a 24 meses sin sorpresas","bullets":["Ruta crítica (1 → 3 → 6 → 7 → 8 → 9 = 23 semanas): Brecha (3) → Documentación Elem. 9 (8) → Aud. interna (2) → Cierre (3) → Certificación (3) → Cierre NC (4).","Hallazgo clave de planificación: la documentación del sistema (8 sem), no el plan correctivo (6 sem), define la ruta crítica.","La holgura del horizonte de 24 meses debe reservarse para reconstruir expedientes de trabajadores temporales."],"metrics":[{"value":"23 sem.","label":"Ruta crítica 1→3→6→7→8→9","tone":"accent"},{"value":"8 sem.","label":"Cuello botella: Elem. 9","tone":"warning"},{"value":"10 act.","label":"Hasta vigilancia continua","tone":"default"}],"keyTakeaway":"Subestimar la documentación y la reconstrucción de expedientes temporales es la causa principal de retrasos.","visualId":"cronograma-ruta-critica","durationSeconds":27,"narration":"Al llevar SA8000 a un diagrama de Gantt de diez actividades, aparece una sorpresa operativa: la ruta crítica dura veintitrés semanas y su mayor cuello de botella no es comprar EPP, sino documentar el sistema del elemento nueve durante ocho semanas. Toda la holgura restante de los veinticuatro meses suele consumirse reconstruyendo expedientes de personal temporal.","transition":"Con el proyecto calendarizado, pasemos al análisis de sensibilidad tipo tornado para fijar la agenda de la gerencia.","startSec":691.01,"endSec":718,"timeRangeLabel":"11:31 – 11:58","wordCount":74},{"number":25,"blockId":"b5-talleres-tools","chapterRef":"Cap. 9.2 · Análisis de Sensibilidad","title":"Tornado de Sensibilidad sobre el VAN: El Riesgo Comercial Manda","subtitle":"En Flores Andinas, mover ρ varía el VAN USD 92.789 — cuatro veces más que el costo de auditoría","bullets":["Jerarquía por rango VAN: ρ (3–10 %: $61.241–$154.030, rango $92.789) > π (0,8–1,6 %: rango $44.185) > r (8–14 %: $21.334).","Variables internas pesan mucho menos: C₀ ($35k–$52k: rango $17.000), reducción λ ($16.546) y C_t ($7.582).","Robustez unidireccional confirmada (mínimo $61.241 > 0), pero fragilidad en estrés conjunto (π = 0 y ρ = 3 % → −$5.037)."],"metrics":[{"value":"USD 92.789","label":"Rango ρ (motor #1)","tone":"accent"},{"value":"USD 44.185","label":"Rango π (motor #2)","tone":"default"},{"value":"USD 17.000","label":"Rango inversión C₀","tone":"positive"}],"keyTakeaway":"Negociar la renovación comercial del contrato crea cuatro veces más valor que regatear la cotización del certificador.","visualId":"tornado-sensibilidad","durationSeconds":24,"narration":"El diagrama de tornado ordena la agenda directiva sin discusiones. Ningún pesimismo individual cruza el cero, pero el riesgo comercial ρ mueve el VAN en casi noventa y tres mil dólares, más del doble que la prima de precio y cuatro veces más que la inversión inicial. Conclusión gerencial: asegurar el contrato de compra vale mucho más que regatear al auditor.","transition":"Veamos cómo se declaran los límites del modelo y se cierra la recomendación en un memorando ejecutivo.","startSec":718,"endSec":742.38,"timeRangeLabel":"11:58 – 12:22","wordCount":78},{"number":26,"blockId":"b5-talleres-tools","chapterRef":"Cap. 9.3–9.4 · Límites y Memorando","title":"Límites de Validez y Memorando Ejecutivo (5 Condiciones)","subtitle":"Declarar riesgos junto a la recomendación y atar el desembolso a hitos verificables","bullets":["Límites honestos: atribución causal de Δλ (evitar falacia post hoc), erosión de primas, posible doble conteo πI/ρM y límites del alcance.","5 condiciones del Memorando Flores Andinas: (i) plan correctivo 90 días con comité paritario; (ii) contrato bienal antes de desembolsar.","(iii) meta operativa de 48 h semanales; (iv) línea base de accidentalidad; (v) ISO 14001 en Fase 2 y B Corp reevaluado en 3 años."],"metrics":[{"value":"90 días","label":"Cierre NC mayores","tone":"warning"},{"value":"5 cond.","label":"Candados de aprobación","tone":"positive"}],"keyTakeaway":"Un informe profesional nunca esconde sus límites en el pie de página: los transforma en condiciones contractuales.","visualId":"limites-memorando","durationSeconds":37,"narration":"Un consultor honesto declara los límites junto a la recomendación: atribuir reducción de accidentes exige línea base, las primas se erosionan y el comprador que paga prima suele ser el mismo que amenaza con excluirnos. Por eso el memorando recomienda SA8000 sujeto a cinco condiciones: plan correctivo en noventa días, contrato bienal previo, meta de 48 horas, línea base e ISO 14001 en segunda fase.","transition":"Ahora subamos la complejidad al Bloque 6 con el caso de consultoría senior: MarPacífico Procesadora S.A.","participation":{"question":"¿Por qué es peligroso sumar sin cautela prima de precio (π·I) y retención de mercado (ρ·M) cuando ambos provienen del mismo comprador?","dynamic":"Pregunta analítica abierta (1 intervención).","expectedCue":"Porque ambos términos dependen del mismo cliente y pueden duplicar el conteo del beneficio comercial."},"startSec":742.38,"endSec":779.43,"timeRangeLabel":"12:22 – 12:59","wordCount":103},{"number":27,"blockId":"b6-marpacifico","chapterRef":"Cap. 10.1 · Consultoría Senior","title":"Caso Avanzado MarPacífico S.A. (Guayaquil): El Conflicto","subtitle":"410 trabajadores camaroneros, 40 % expedientes incompletos, junta familiar y tope de USD 60.000","bullets":["Planta de camarón de valor agregado: N = 410 (245 permanentes + 165 ocasionales); ventas USD 3.200.000/año.","Mercados: retail alemán (55 % = $1,76 M) exige SA8000 o equivalente en 18 meses; distribuidor EE. UU. (25 %) valora gestión ambiental.","Tensión de gobernanza: un hermano impulsa B Corp como legado familiar y la junta impone un tope de USD 60.000 en 3 años."],"metrics":[{"value":"N = 410","label":"165 ocasionales (40 % inc.)","tone":"warning"},{"value":"55 % UE","label":"USD 1,76 M condicionados","tone":"accent"},{"value":"USD 60k","label":"Tope presupuestario 3 a","tone":"warning"}],"keyTakeaway":"En consultoría real nunca hay datos perfectos ni presupuestos holgados: hay que ordenar ambigüedades y gobernanza.","visualId":"marpacifico-encargo","durationSeconds":30,"narration":"MarPacífico Procesadora, en Guayaquil, representa un encargo real de consultoría senior: 410 trabajadores —165 ocasionales con 40 % de expedientes incompletos— y un retail alemán que concentra el 55 % de las ventas exigiendo certificación social en dieciocho meses. Además, un socio familiar impulsa B Corp y la junta fijó un tope rígido de sesenta mil dólares en tres años.","transition":"Cuando los datos se contradicen, ¿cómo modelamos sin inventar? Documentando siete hipótesis explícitas.","startSec":779.43,"endSec":809.09,"timeRangeLabel":"12:59 – 13:29","wordCount":73},{"number":28,"blockId":"b6-marpacifico","chapterRef":"Cap. 10.2–10.3 · Hipótesis H1–H7","title":"Datos Ambiguos e Hipótesis Explícitas (H1–H7)","subtitle":"Convertir cada vacío de información en un supuesto conservador y en una acción gerencial fechada","bullets":["H1–H3 (Comerciales): margen conservador 22 % de contabilidad (vs. 28 % comercial), prima π = 0 % y riesgo exclusión UE ρ = 8 %.","H4–H5 (Operativas SST): proxy λ = 5,8 (reducción 20 % → B_seg = $5.945/año) y reconstrucción de expedientes en 3 meses.","H6–H7 (Financieras): cotización alta ($52.000) y tasa exigida por propietarios r = 12 % (a(12 %, 5) = 3,604776)."],"metrics":[{"value":"22 vs 28 %","label":"Margen conservador H1","tone":"accent"},{"value":"π = 0 %","label":"Prudencia comercial H2","tone":"default"},{"value":"r = 12 %","label":"Costo capital familiar H7","tone":"warning"}],"keyTakeaway":"Cada hipótesis no es una nota académica: se convierte en una tarea verificable con responsable dentro de 60 días.","visualId":"marpacifico-hipotesis","durationSeconds":27,"narration":"Frente a datos contradictorios —contabilidad dice 22 % de margen y ventas dice 28 %; hay subregistro al IESS y dos cotizaciones distintas— adoptamos siete hipótesis deliberadamente conservadoras: margen 22 %, prima cero, cotización alta de 52 mil dólares y tasa exigida del 12 %. Así, si el proyecto aprueba bajo estrés conservador, su solvencia queda demostrada.","transition":"Apliquemos estas hipótesis a las tres alternativas que compiten en la mesa de la junta.","startSec":809.09,"endSec":836.08,"timeRangeLabel":"13:29 – 13:56","wordCount":72},{"number":29,"blockId":"b6-marpacifico","chapterRef":"Cap. 10.4 · Comparación de Alternativas","title":"MarPacífico: Alternativas A, B y C frente al Tope de USD 60.000","subtitle":"La única opción que cabe en el tope (B Corp sola) destruye USD 32.791 de valor presente","bullets":["Alt. A (SA8000 ahora): VAN = USD 56.218,99 (sube a $86.672 con margen 28 %), RBC = 1,73, τ = 20,8 m; desembolso 3 a = $72.700 (+21 % tope).","Alt. B (SA8000 + ISO 14001): mayor VAN (USD 68.527,12; RBC 1,64), pero exige $101.500 en 3 a (+69 % tope) y satura la planta.","Alt. C (B Corp sola): desembolsa $51.500 (cabe en tope), pero desprotege al cliente alemán → VAN = −USD 32.791,10 (RBC 0,40, τ > 5 a)."],"metrics":[{"value":"+$56.219","label":"Alt. A: SA8000 (RBC 1,73)","tone":"positive"},{"value":"+$68.527","label":"Alt. B: +69 % sobre tope","tone":"accent"},{"value":"−$32.791","label":"Alt. C: B Corp sola (RBC 0,40)","tone":"warning"}],"keyTakeaway":"Respetar ciegamente un tope arbitrario eligiendo B Corp sola destruye valor y pone en riesgo el 55 % de los ingresos.","visualId":"marpacifico-alternativas","durationSeconds":39,"narration":"El gráfico de valor frente a desembolso resuelve el dilema familiar sin heridas personales. La Alternativa C, B Corp sola, es la única que respeta los sesenta mil dólares, pero no satisface al cliente alemán y destruye 32.791 dólares de valor. La Alternativa B crea más VAN pero excede el tope en 69 %. La Alternativa A, SA8000 ahora, genera 56.219 dólares con RBC de 1,73.","transition":"Veamos cómo se redacta la recomendación ejecutiva y la agenda de verificación a 60 días.","participation":{"question":"Como consultor ante tres hermanos accionistas, ¿cómo rechazarían B Corp hoy sin descartar el proyecto de legado familiar que uno de ellos impulsa?","dynamic":"Simulación breve de 1 frase ejecutiva.","expectedCue":"Mostrar los números (VAN −$32,8k sin proteger UE) y secuenciar B Corp al año 3 como proyecto de marca tras asegurar el sitio."},"startSec":836.08,"endSec":875.2,"timeRangeLabel":"13:56 – 14:35","wordCount":104},{"number":30,"blockId":"b6-marpacifico","chapterRef":"Cap. 10.5 · Informe Ejecutivo","title":"Recomendación Senior MarPacífico y Agenda a 60 Días","subtitle":"Elevar tope a USD 75.000, opción real al Mes 15 para ISO 14001 y 5 verificaciones previas","bullets":["Decisión: certificar SA8000 elevando el tope trienal de $60.000 a $75.000 (+21 % justificado por RBC 1,73 y protección del 55 % de ventas).","Secuenciación con opciones: ISO 14001 con puerta de decisión al Mes 15 (si EE. UU. formaliza prima); B Corp reevaluada en 3 años.","Agenda 60 días: (1) confirmación escrita UE (sem. 2), (2) línea base IESS (sem. 1–8), (3) margen contable (sem. 4), (4) 165 expedientes (sem. 1–12), (5) cotizaciones SAAS (sem. 6)."],"metrics":[{"value":"USD 75.000","label":"Nuevo tope propuesto","tone":"positive"},{"value":"Mes 15","label":"Puerta decisión ISO 14001","tone":"accent"},{"value":"60 días","label":"Agenda 5 verificaciones","tone":"default"}],"keyTakeaway":"Secuenciar certificaciones con puertas de decisión protege caja, enfoca al equipo y respeta la gobernanza familiar.","visualId":"marpacifico-recomendacion","durationSeconds":26,"narration":"La recomendación ejecutiva es contundente: aprobar SA8000 elevando el tope trienal a setenta y cinco mil dólares, dejar ISO 14001 como opción con puerta de decisión al mes quince si Estados Unidos formaliza una prima, y posponer B Corp al tercer año. Antes de gastar en obra, se ejecuta la agenda de verificación de sesenta días cerrando las cinco brechas críticas.","transition":"Terminada la Fase 2, entremos al Bloque 7 para dominar las herramientas de investigación aplicada y psicometría.","startSec":875.2,"endSec":901.48,"timeRangeLabel":"14:35 – 15:01","wordCount":78},{"number":31,"blockId":"b7-investigacion","chapterRef":"Cap. 11 · Investigación Aplicada","title":"Del Problema Práctico al Vacío de Investigación y Búsqueda","subtitle":"Pregunta X–Y–Z, plantilla de gap de 4 campos, bases curadas y regla «no se cita lo que no se leyó»","bullets":["Pregunta investigable: «¿Qué efecto tiene X (SA8000) sobre Y (tasa de accidentes) en el contexto Z (florícolas de Cayambe)?».","Plantilla de vacío (gap): «se sabe X (autores); falta evidencia sobre Y en Z; investigar Y importa porque W (ej. supuesto Δλ)».","Bases: Scopus/WoS (internacional), SciELO/Redalyc (regional), DOAJ (revistas legítimas), Google Scholar (apoyo) + Zotero/Mendeley."],"metrics":[{"value":"5 pasos","label":"Ciclo investigación aplicada","tone":"accent"},{"value":"4 campos","label":"Plantilla oficial de gap","tone":"positive"}],"keyTakeaway":"Un vacío bien formulado contiene ya el diseño del estudio; usar Zotero organiza lo leído, nunca sustituye leer.","visualId":"investigacion-gap-bases","durationSeconds":29,"narration":"En la Fase 3 pasamos de consultores a investigadores aplicados. Una pregunta sólida delimita intervención X, resultado medible Y y contexto Z. Articulamos el vacío en cuatro campos, combinamos ecuaciones booleanas en Scopus, SciELO y Redalyc, y gestionamos referencias con Zotero bajo una regla inflexible: nunca se cita un texto que no se leyó completo.","transition":"¿Qué diseño empírico permite investigar una certificación dentro de una planta real? El estudio de caso con línea base.","startSec":901.48,"endSec":930.31,"timeRangeLabel":"15:01 – 15:30","wordCount":74},{"number":32,"blockId":"b7-investigacion","chapterRef":"Cap. 12.1–12.3 · Estudio de Caso y Línea Base","title":"Estudio de Caso (Yin / Eisenhardt) y Línea Base Congelada","subtitle":"Distinguir casos docentes de investigación real y congelar indicadores antes de intervenir","bullets":["Yin (2018) y Eisenhardt (1989): el caso responde «cómo» y «por qué» en contexto real y generaliza hacia proposiciones teóricas, no poblaciones.","Protocolo de 6 componentes: pregunta, proposiciones, unidad de análisis, criterios de selección, fuentes y cadena de evidencia.","Línea base congelada antes de intervenir: sin medición previa (λ, horas, EPP, percepción, expedientes) es imposible atribuir mejoras (Δλ)."],"metrics":[{"value":"6 comp.","label":"Protocolo estudio de caso","tone":"accent"},{"value":"Congelada","label":"Línea base pre-intervención","tone":"warning"}],"keyTakeaway":"Una línea base reconstruida de memoria después de certificarse no es ciencia: es justificación retrospectiva.","visualId":"estudio-caso-linea-base","durationSeconds":24,"narration":"Siguiendo a Yin y Eisenhardt, nunca confundan casos docentes ficticios —como Flores Andinas— con un estudio de caso de investigación en una planta real. Todo estudio real parte de un protocolo de seis componentes y de una línea base congelada por escrito antes de intervenir: sin punto de partida documentado, nadie puede demostrar que la certificación redujo accidentes.","transition":"En el trabajo de campo, la clave de validez es cruzar fuentes mediante triangulación.","startSec":930.31,"endSec":954.77,"timeRangeLabel":"15:30 – 15:55","wordCount":72},{"number":33,"blockId":"b7-investigacion","chapterRef":"Cap. 12.4–12.5 · Campo y Triangulación","title":"Triangulación de Fuentes y Calidad Naturalista","subtitle":"Documentos + entrevistas (incluyendo temporales) + observación: la divergencia revela el subregistro","bullets":["Triangulación (Denzin, 1978): cruzar registros (nóminas, IESS), entrevistas semiestructuradas (8–12 preguntas por rol) y observación en zonas críticas.","Convergencia fortalece el hallazgo; divergencia (ej. 0 accidentes en papel vs. lesiones en entrevistas) revela el subregistro mismo.","Calidad naturalista (Lincoln & Guba, 1985): credibilidad (member checking), transferibilidad, dependibilidad y confirmabilidad (pista de auditoría)."],"metrics":[{"value":"3 fuentes","label":"Documento · Entrev. · Obs.","tone":"accent"},{"value":"Temporales","label":"Voz obligatoria en muestra","tone":"warning"}],"keyTakeaway":"Excluir a los trabajadores temporales de las entrevistas reproduce exactamente el punto ciego de las malas auditorías.","visualId":"triangulacion-campo","durationSeconds":36,"narration":"Triangular significa cruzar tres miradas: registros documentales, observación de zonas críticas y entrevistas semiestructuradas que incluyan obligatoriamente a trabajadores temporales. Si las tres convergen, el hallazgo es sólido; si divergen —cero accidentes en papel pero accidentes leves en entrevista—, esa divergencia no arruina el estudio: destapa el subregistro.","transition":"Para medir la percepción de SST con rigor cuantitativo, veamos ahora el diseño de encuestas y su validación.","participation":{"question":"Si los registros oficiales reportan cero accidentes en un año pero cinco operarios describen curaciones no registradas en botiquín, ¿descartarían las entrevistas o qué concluirían?","dynamic":"Respuesta corta del grupo.","expectedCue":"No se descartan: la divergencia constituye el hallazgo principal de subregistro (Denzin, 1978)."},"startSec":954.77,"endSec":990.32,"timeRangeLabel":"15:55 – 16:30","wordCount":91},{"number":34,"blockId":"b7-investigacion","chapterRef":"Cap. 13.1–13.5 · Encuestas y Validez","title":"Del Constructo al Instrumento: Validez de Contenido y Sesgos","subtitle":"Seis dimensiones SST en escala Likert 1–5, juicio de 3 expertos y muestreo con e = 7 %","bullets":["Constructo (percepción SST) en 6 dimensiones: EPP, conocimiento, participación, presión productiva, capacitación y derecho a interrumpir.","Validez de contenido previa al cálculo: 3 jueces independientes (SST, metodólogo y representante laboral) evalúan claridad, pertinencia y coherencia.","Encuesta VerdeExport (N = 240, e = 7 %, 95 %): n₀ = 196 → n = 109 (cuotas por contrato y aplicación sin jefaturas para evitar sesgo)."],"metrics":[{"value":"6 dim.","label":"Escala Likert 1–5 (\u003c10 min)","tone":"accent"},{"value":"3 jueces","label":"Validez de contenido","tone":"positive"},{"value":"n = 109","label":"Encuesta percepción (e=7 %)","tone":"default"}],"keyTakeaway":"Reportar solo la media global (3,1/5) oculta brechas graves entre áreas; siempre se publica media y distribución.","visualId":"encuestas-validez-muestra","durationSeconds":27,"narration":"Una buena encuesta nace del constructo, no de preguntas improvisadas. Desplegamos la percepción de SST en seis dimensiones en escala Likert de uno a cinco, validamos contenido con tres jueces independientes y mitigamos conveniencia social aplicando el formulario sin jefaturas presentes y con cuotas para temporales. Con error del 7 % en VerdeExport bastan 109 respuestas.","transition":"Comprobemos en vivo cómo el piloto de 30 personas y el Alfa de Cronbach detectan un ítem mal redactado.","startSec":990.32,"endSec":1017.13,"timeRangeLabel":"16:30 – 16:57","wordCount":75},{"number":35,"blockId":"b7-investigacion","chapterRef":"Cap. 13.3 · Laboratorio Interactivo #2","title":"Laboratorio Alfa de Cronbach (Ec. 16): El Ítem 4 de Doble Negación","subtitle":"Activa o desactiva ítems del piloto (n = 30) y observa saltar α de 0,679 a 0,873","bullets":["Piloto inicial (k = 6, ΣS² = 10,25, S_T² = 23,62): α = 0,679 — reprueba el umbral mínimo de 0,70 (Nunnally & Bernstein, 1994).","Diagnóstico: Ítem 4 («premios no me presionan a no usar EPP») presenta correlación ítem-total negativa (r = −0,307) por doble negación.","Al eliminar el Ítem 4 (k = 5, ΣS² = 7,87, S_T² = 26,07): α sube a 0,873 (óptimo 0,70–0,90; > 0,95 alerta redundancia)."],"metrics":[{"value":"0,679 → 0,873","label":"Salto α sin Ítem 4","tone":"positive"},{"value":"r = −0,307","label":"Fallo doble negación","tone":"warning"}],"keyTakeaway":"Un alfa \u003c 0,70 se diagnostica ítem por ítem; un alfa > 0,95 tampoco se celebra porque delata preguntas repetidas.","visualId":"lab-cronbach","durationSeconds":30,"narration":"En este segundo laboratorio interactivo tienen el piloto real de treinta trabajadores. Con los seis ítems, el Alfa de Cronbach marca 0,679, por debajo de 0,70. Desmarquen el Ítem 4 —redactado con doble negación y correlación negativa de menos 0,307— y verán saltar la confiabilidad a 0,873. Recuerden además que un alfa mayor a 0,95 indica redundancia.","transition":"Con datos sólidos y validados, entremos al Bloque 8 para redactar con rigor científico, ética y evaluar los aprendizajes.","startSec":1017.13,"endSec":1047.29,"timeRangeLabel":"16:57 – 17:27","wordCount":76},{"number":36,"blockId":"b8-etica-evaluacion","chapterRef":"Cap. 14.1–14.2 · Redacción Científica","title":"Estructura IMRyD y Normas APA 7 Aplicadas","subtitle":"Separar hechos sin adjetivos (Resultados) de interpretación con literatura (Discusión)","bullets":["IMRyD (Gastel & Day, 2016): Título/Resumen (150–250 palabras), Introducción (4 movimientos), Método (replicable), Resultados, Discusión y Referencias.","Error clásico: mezclar juicios («la certificación fue un éxito») en Resultados o repetir tablas sin literatura en Discusión.","APA 7 (2020): citas parentéticas y narrativas, siglas corporativas (SAI, 2014), «s. f.» sin año y correspondencia 1 a 1 con referencias."],"metrics":[{"value":"IMRyD","label":"Arquitectura del artículo","tone":"accent"},{"value":"APA 7","label":"Paráfrasis + cita exacta","tone":"default"}],"keyTakeaway":"La diferencia entre parafrasear y plagiar no está en cambiar sinónimos, sino en incluir la cita explícita de la fuente.","visualId":"imryd-apa7","durationSeconds":27,"narration":"Todo informe o artículo científico sigue la lógica IMRyD: Introducción en cuatro movimientos, Método replicable, Resultados puros sin adjetivos y Discusión dialogando con Locke, Bartley o Power. En APA 7 preferimos paráfrasis fiel con cita sobre citas textuales largas, verificando siempre correspondencia exacta entre lo citado en el texto y la lista final.","transition":"La excelencia técnica no existe sin integridad académica ni protección a los trabajadores participantes.","startSec":1047.29,"endSec":1074.7,"timeRangeLabel":"17:27 – 17:55","wordCount":67},{"number":37,"blockId":"b8-etica-evaluacion","chapterRef":"Cap. 14.3–14.5 · Ética y Publicación","title":"Integridad, Ética con Trabajadores y Revistas Predatorias","subtitle":"Consentimiento informado, neutralizar el miedo a represalias y filtro Think. Check. Submit.","bullets":["4 formas de plagio: copia literal sin cita, parafraseo sin cita, autoplagio y fabricación/falsificación de datos (igual de grave que ocultar NC).","Ética laboral: consentimiento informado, anonimato por código, cero jefaturas presentes y hábeas data (miedo a represalias, Locke 2013).","Revistas predatorias: evitar correos masivos y promesas exprés; verificar en DOAJ, SciELO, Redalyc, Scopus, COPE y Think. Check. Submit."],"metrics":[{"value":"4 formas","label":"Plagio e integridad","tone":"warning"},{"value":"DOAJ / COPE","label":"Filtro de revistas","tone":"positive"}],"keyTakeaway":"Un informe de auditoría que esconde no conformidades es a la profesión lo que el plagio a la academia.","visualId":"etica-predatorias","durationSeconds":34,"narration":"La honestidad une academia y planta: ocultar no conformidades en una auditoría equivale a falsificar datos en un artículo. Al investigar con trabajadores, neutralizamos el miedo a represalias mediante consentimiento informado, anonimato y hábeas data; y antes de publicar filtramos revistas predatorias con Think. Check. Submit., DOAJ y SciELO.","transition":"Revisemos ahora la estructura del examen integrador de 100 puntos y el caso final Biofrut S.A.","participation":{"question":"¿Qué señal de alerta inmediata los haría rechazar una invitación por correo que promete publicar su investigación en 5 días previo pago?","dynamic":"Respuesta relámpago del grupo.","expectedCue":"Promesa de publicación sin revisión por pares real, invitación masiva no solicitada y ausencia en DOAJ/COPE (revista predatoria)."},"startSec":1074.7,"endSec":1108.76,"timeRangeLabel":"17:55 – 18:29","wordCount":87},{"number":38,"blockId":"b8-etica-evaluacion","chapterRef":"Cap. 15.1 y 15.5 · Evaluación 100 pts","title":"Examen Integrador (100 pts) y Clave Caso Biofrut S.A.","subtitle":"Evaluación analítica de 90 minutos con fórmulas abiertas y caso práctico resuelto (25 pts)","bullets":["Blueprint 100 pts: Parte A Selección múltiple (8 × 3 = 24), Parte B V/F justificado (4 × 4 = 16), Parte C Interpretación (20), Parte D Caso (25) y Parte E Ensayo (15).","Caso Biofrut S.A. (N = 200, I = $600k, π = 1 %, M = $150k, ρ = 6 %, λ = 5 red. 20 %, c̄_a = $850, C₀ = $28k, C_t = $3,5k): n = 132 trabajadores.","Resultados Biofrut: B = $16.700 ($6k + $9k + $1,7k), CF = $13.200 → VAN = USD 22.038,39 · RBC = 1,53 · τ = 2,12 años (25,5 m) — condicionado a renovar contrato."],"metrics":[{"value":"100 pts","label":"5 partes · 90 minutos","tone":"accent"},{"value":"USD 22.038","label":"VAN Biofrut (RBC 1,53)","tone":"positive"},{"value":"n = 132","label":"Muestra Biofrut (N=200)","tone":"default"}],"keyTakeaway":"Las fórmulas están abiertas en el examen porque lo evaluado no es la memoria, sino el diagnóstico analítico.","visualId":"examen-blueprint-biofrut","durationSeconds":30,"narration":"El examen integrador vale cien puntos en cinco partes con fórmulas abiertas, porque evaluamos criterio analítico y no memoria. En el caso práctico Biofrut, con doscientos trabajadores, la muestra es 132, el beneficio anual llega a 16.700 dólares y el VAN marca 22.038 dólares con RBC de 1,53. Como la retención aporta 54 %, se recomienda certificar condicionando la renovación contractual.","transition":"Pongan a prueba su dominio ahora mismo en el tercer laboratorio interactivo: las Partes A y B del examen.","startSec":1108.76,"endSec":1139.24,"timeRangeLabel":"18:29 – 18:59","wordCount":80},{"number":39,"blockId":"b8-etica-evaluacion","chapterRef":"Cap. 15.2–15.3 · Laboratorio Interactivo #3","title":"Autoevaluación en Vivo: Examen Integrador (Partes A y B · 40 pts)","subtitle":"8 preguntas diagnósticas de selección múltiple (24 pts) y 4 de verdadero/falso (16 pts)","bullets":["Cada distractor está diseñado para diagnosticar un error concreto de lectura del modelo (FPC, VAN vs. payback, 48 h vs. 52 h, Cronbach).","Retroalimentación instantánea con clave oficial y puntaje acumulado sobre 40 puntos.","Escala global de la unidad: 90–100 Excelente · 75–89 Muy bueno · 60–74 Suficiente · \u003c 60 repetir Cap. 6."],"metrics":[{"value":"12 ítems","label":"8 MCQ + 4 V/F (40 pts)","tone":"accent"},{"value":"≥ 75 %","label":"Meta de dominio sólido","tone":"positive"}],"keyTakeaway":"Fallar un distractor diagnóstico señala exactamente qué supuesto del modelo conviene repasar antes del examen.","visualId":"lab-examen-cap15","durationSeconds":26,"narration":"En este tercer laboratorio interactivo pueden responder en clase las doce preguntas autocorregibles de las Partes A y B del examen oficial, por cuarenta puntos. Cada distractor fue diseñado para detectar un malentendido específico: olvidar la corrección finita, confundir payback con VAN o aceptar 52 horas bajo SA8000. Verifiquen sus respuestas con retroalimentación inmediata.","transition":"Llegamos a la última diapositiva para cerrar con el dilema ético central del ingeniero en seguridad industrial.","startSec":1139.24,"endSec":1165.17,"timeRangeLabel":"18:59 – 19:25","wordCount":71},{"number":40,"blockId":"b8-etica-evaluacion","chapterRef":"Cap. 15.6 · Cierre y Piso Ético","title":"Cierre: El VAN Informa la Inversión, Nunca Negocia el Derecho","subtitle":"Respuesta a la pregunta ética (Parte E) y síntesis final de la Unidad Temática 3","bullets":["La seguridad y la salud laboral son un derecho incondicional (piso legal y Elemento 3 de SA8000), nunca una variable opcional.","Monetizar accidentes evitados (12,4 % en Flores Andinas) tiene fin instrumental: volver visible ante finanzas lo que el estado de resultados oculta.","Síntesis final: dominamos la norma pública, los cuatro esquemas privados y los tres modelos cuantitativos para decidir con rigor y ética."],"metrics":[{"value":"20:00","label":"Exposición completada","tone":"positive"},{"value":"4 formatos","label":"Web · HTML · PPTX · MD","tone":"accent"}],"keyTakeaway":"El profesional de SST usa la economía para ganar la sala de juntas, jamás para poner precio a la vida ni negociar un derecho.","visualId":"cierre-etica-sst","durationSeconds":30,"darkTheme":true,"narration":"Cerramos exactamente en veinte minutos respondiendo el ensayo ético final: ¿es válido monetizar los accidentes evitados? Sí como argumento instrumental para que finanzas vea el costo invisible de la inseguridad, pero nunca para decidir si se cumple la ley. El VAN informa la inversión; el derecho a un trabajo seguro no se somete a rentabilidad. Muchas gracias.","transition":"Fin de la clase (20:00). Pueden descargar ahora el archivo HTML único offline, la presentación PowerPoint (.pptx) y el guion en Markdown (.md).","participation":{"question":"Para cerrar en una frase: después de analizar los 4 esquemas y los 3 modelos, ¿para qué sirve —y para qué NO sirve— certificarse?","dynamic":"Síntesis final voluntaria de 1 o 2 estudiantes.","expectedCue":"Sirve para estructurar mejoras verificables y proteger acceso a mercados; no sirve como fachada ni sustituye el deber ético y legal."},"startSec":1165.17,"endSec":1194.976,"timeRangeLabel":"19:25 – 19:55","wordCount":104}],"totalDurationSeconds":1194.976,"totalWordCount":3181,"totalParticipationCount":11,"markdownFilename":"guion_narracion_40_diapositivas_certificaciones_auditorias.md","markdownScript":"# Guion de Narración Oral — Unidad Temática 3: Certificaciones y Auditorías Sociales\n\n> **Asignatura:** Responsabilidad Social y Corporativa · Ingeniería en Seguridad Industrial (Pregrado 3.er–5.º año · Ecuador)  \n> **Pregunta organizadora:** «¿Para qué sirve —y para qué no sirve— certificarse?» (ISO 14001, SA8000, EMAS y B Corp)  \n> **Duración total:** 20:00 exactos (1200 segundos) · **Diapositivas:** 40 · **Preguntas de participación:** 11 · **Ritmo estimado:** ~159 palabras/minuto (3.181 palabras habladas).\n\n## Cronograma por Bloques (20:00)\n\n| # | Bloque | Diapositivas | Ventana de tiempo |\n| :-: | :--- | :---: | :---: |\n| 1 | **Bloque 1 · Contexto Ecuatoriano, Piso Legal y Objetivos** | 01–05 | 00:00 – 02:30 |\n| 2 | **Bloque 2 · Marco Teórico y Análisis de los 4 Esquemas** | 06–10 | 02:30 – 05:00 |\n| 3 | **Bloque 3 · Modelado Cuantitativo (Ecuaciones 1–15)** | 11–15 | 05:00 – 07:30 |\n| 4 | **Bloque 4 · Caso Base Flores Andinas del Cayambe S.A.** | 16–20 | 07:30 – 10:00 |\n| 5 | **Bloque 5 · Casos Aplicados, Herramientas y Sensibilidad** | 21–26 | 10:00 – 13:00 |\n| 6 | **Bloque 6 · Caso Avanzado Consultoría Senior: MarPacífico** | 27–30 | 13:00 – 15:00 |\n| 7 | **Bloque 7 · Investigación Aplicada, Estudio de Caso y Psicometría** | 31–35 | 15:00 – 17:30 |\n| 8 | **Bloque 8 · Redacción Científica, Ética y Examen 100 pts** | 36–40 | 17:30 – 20:00 |\n\n---\n\n## Bloque 1 · Contexto Ecuatoriano, Piso Legal y Objetivos\n\n### Diapositiva 01 — Certificaciones y Auditorías Sociales\n**Tiempo:** `00:00 – 00:27` (27 s) · **Referencia:** Portada · Unidad Temática 3 · **Palabras:** 63\n\n**Puntos clave en pantalla:**\n- Pregunta organizadora: ¿para qué sirve —y para qué no sirve— certificarse?\n- Enfoque analítico en Ingeniería en Seguridad Industrial: 3 fases, 15 capítulos, 16 ecuaciones y 3 modelos.\n- Casos ecuatorianos completos: Flores Andinas, VerdeExport, Bonanza, PalmaExport, MarPacífico y Biofrut.\n\n**Explicación oral:**\n«Bienvenidos a la Unidad Temática 3: Certificaciones y Auditorías Sociales. Durante estos veinte minutos responderemos una sola pregunta organizadora: ¿para qué sirve —y para qué no sirve— certificarse? Analizaremos ISO 14001, SA8000, EMAS y B Corp desde la seguridad industrial ecuatoriana, integrando norma pública, estándar privado y evaluación financiera.»\n\n**Transición:** «Comencemos mirando por qué exportar desde Ecuador equivale hoy a cumplir estándares privados verificables.»\n\n**Idea clave:** No vendemos sellos: los desagregamos, los medimos con tres modelos y fundamentamos una decisión de consultoría.\n\n---\n\n### Diapositiva 02 — Exportar desde Ecuador: Cadenas Dirigidas por el Comprador\n**Tiempo:** `00:27 – 00:50` (23 s) · **Referencia:** Cap. 1.1–1.2 · Contexto Ecuatoriano · **Palabras:** 72\n\n**Puntos clave en pantalla:**\n- Sector florícola: > USD 1.000 M en 2024 (Q1 2024: USD 287 M, +2 %), estimado 2025 entre USD 1.070 y 1.085 M.\n- Sostiene ≈ 53.000 empleos directos, vende más de un tercio a EE. UU. y proyecta duplicarse a USD 2.000 M hacia 2035.\n- Misma dinámica en banano, camarón, cacao fino, palmito y confección: el acceso a góndola exige verificación externa.\n\n**Explicación oral:**\n«El sector florícola ecuatoriano superó los mil millones de dólares en exportaciones en 2024, sostiene cincuenta y tres mil empleos directos y apunta a dos mil millones para 2035. Igual que en banano, camarón y palmito, los supermercados de Estados Unidos y Europa ya exigen demostrar condiciones laborales y ambientales verificables como boleto de entrada.»\n\n**Transición:** «¿Cómo se relaciona esta exigencia del mercado exterior con el piso legal que ya existe en Ecuador?»\n\n**Idea clave:** En cadenas globales impulsadas por el comprador, los estándares privados definen quién permanece en el mercado.\n\n---\n\n### Diapositiva 03 — Piso Legal Ecuatoriano frente al Techo de Mercado\n**Tiempo:** `00:50 – 01:23` (33 s) · **Referencia:** Cap. 1.2 · Régimen Dual · **Palabras:** 88\n\n**Puntos clave en pantalla:**\n- Constitución 2008: derecho a ambiente sano (art. 14) y producción con responsabilidad social y ambiental (art. 278.2).\n- SST pública: Decreto Ejecutivo 2393 (comité paritario con > 15 trabajadores) y Resolución C.D. 513 del IESS.\n- Código del Trabajo: 40 h ordinarias (art. 47) + máx. 4 h/día y 12 h/sem suplementarias (art. 55 = 52 h); SBU 2025: USD 470.\n\n**Explicación oral:**\n«Ecuador tiene un piso legal robusto: Constitución, Decreto Ejecutivo 2393 con comité paritario desde quince trabajadores, Resolución C.D. 513 del IESS, jornada de cuarenta más doce horas suplementarias y SBU de 470 dólares. Pero ante fiscalización estatal limitada, los compradores internacionales llenan el vacío con auditorías privadas. Nace así un régimen dual.»\n\n**Transición:** «Este régimen dual genera cuatro problemas concretos en las empresas, culminando en la crisis histórica de Rana Plaza.»\n\n> **Pregunta de participación:** «¿Por qué un ingeniero de seguridad que solo domina la ley nacional queda rezagado en una empresa exportadora?»  \n> **Dinámica:** Respuesta rápida de 1 estudiante (10 s).  \n> **Cierre docente:** Porque las decisiones estratégicas hoy cruzan piso legal, estándares privados del comprador y retorno financiero.\n\n**Idea clave:** El profesional de SST debe dominar tres lenguajes: ley pública, norma privada y finanzas de inversión.\n\n---\n\n### Diapositiva 04 — Cuatro Problemas del Sector y la Lección de Rana Plaza\n**Tiempo:** `01:23 – 01:54` (31 s) · **Referencia:** Cap. 1.3 · Problemática y Rana Plaza · **Palabras:** 73\n\n**Puntos clave en pantalla:**\n- Cuasi-obligatoriedad y opacidad: se decide certificar por imitación o pánico, sin calcular VAN ni retorno.\n- Fatiga de auditoría: múltiples visitas de compradores y sellos sin equivalencia duplican costos y paralizan planta.\n- Rana Plaza (24 abril 2013, Savar, Bangladesh): 1.134 fallecidos tras auditorías BSCI y TÜV Rheinland que ignoraron la estructura.\n\n**Explicación oral:**\n«Cuatro problemas justifican esta unidad: sellos cuasi-obligatorios, decisiones tomadas sin números, fatiga por auditorías repetidas y crisis de legitimidad. El 24 de abril de 2013 colapsó Rana Plaza en Bangladesh causando 1.134 muertes, pese a que dos fábricas habían superado auditorías sociales que omitieron la seguridad estructural. Hoy la Directiva Europea 2024/1760 vuelve vinculante esa debida diligencia.»\n\n**Transición:** «Veamos a qué nivel cognitivo y con qué mapa de tres fases abordaremos este desafío profesional.»\n\n**Idea clave:** Tras Rana Plaza, el mundo giró de la verificación voluntaria hacia la debida diligencia jurídicamente exigible.\n\n---\n\n### Diapositiva 05 — Taxonomía de Bloom (Análisis), 8 Objetivos y 3 Fases\n**Tiempo:** `01:54 – 02:20` (26 s) · **Referencia:** Cap. 1.5 y Cap. 2 · Diseño Pedagógico · **Palabras:** 66\n\n**Puntos clave en pantalla:**\n- Nivel taxonómico: Análisis (desagregar, diferenciar, contrastar, examinar, atribuir y diagnosticar; no memorizar).\n- 8 objetivos específicos (OE1–OE8) alineados con quizzes, foros, cuadernos de cálculo, pre-auditoría y proyecto.\n- 3 fases en 15 capítulos: Fundamentos y modelado (1–5), Aplicación práctica (6–10) e Investigación y evaluación (11–15).\n\n**Explicación oral:**\n«Esta unidad se sitúa en el nivel de Análisis de Bloom: no memorizamos siglas, sino que desagregamos esquemas, examinamos su viabilidad económica y diagnosticamos brechas reales. Todo se organiza en tres fases y quince capítulos bajo alineación constructiva, donde cada uno de los ocho objetivos específicos exige evidencia verificable.»\n\n**Transición:** «Pasemos al Bloque 2 para revisar la evolución teórica y desagregar uno a uno los cuatro esquemas.»\n\n**Idea clave:** No basta describir un sello: hay que descomponerlo, modelar su valor y diagnosticar sus límites.\n\n---\n\n## Bloque 2 · Marco Teórico y Análisis de los 4 Esquemas\n\n### Diapositiva 06 — De la RS Declarativa a la Regulación Privada Transnacional\n**Tiempo:** `02:20 – 02:50` (30 s) · **Referencia:** Cap. 3.1–3.2 · Marco Teórico · **Palabras:** 71\n\n**Puntos clave en pantalla:**\n- Genealogía: Bowen (1953), Carroll (1991) y Elkington (1997) eran declarativos; en los 90 surge la regulación privada (Bartley, 2007).\n- Riesgos clásicos: «ritual de verificación» (Power, 1997) y desacoplamiento o decoupling entre fachada y operación (Meyer & Rowan, 1977).\n- Cronología clave: EMAS (1993), ISO 14001 (1996), SA8000 (1997), B Lab (2006), ISO 26000 (2010, NO certificable), Rana Plaza (2013), UE 2024/1760.\n\n**Explicación oral:**\n«Durante décadas la responsabilidad social fue solo declarativa. En los años noventa nació la regulación transnacional privada estudiada por Bartley, apoyada en auditorías. Pero Power advirtió el riesgo del ritual de verificación, y Meyer y Rowan explicaron el desacoplamiento entre sello y práctica real. Nota vital: ISO 26000 es una guía y deliberadamente no es certificable.»\n\n**Transición:** «Examinemos ahora la lógica interna de los cuatro esquemas sí certificables, empezando por los ambientales.»\n\n**Idea clave:** Una certificación puede operar al mismo tiempo como motor real de mejora o como fachada desacoplada.\n\n---\n\n### Diapositiva 07 — ISO 14001:2015 y EMAS: Sistemas Ambientales e Interfaz SST\n**Tiempo:** `02:50 – 03:22` (33 s) · **Referencia:** Cap. 3.3–3.4 · Esquemas Ambientales · **Palabras:** 76\n\n**Puntos clave en pantalla:**\n- ISO 14001:2015: certifica el sistema de gestión ambiental (PHVA), no un umbral absoluto de desempeño; 676.232 certificados globales (2024).\n- Evidencia empírica: Potoski y Prakash (2005, «clubes verdes») vs. Boiral y Henri (2012, la mejora depende de la internalización).\n- EMAS (Reglamento CE 1221/2009): añade verificador acreditado UE y declaración ambiental pública anual; presencia marginal fuera de Europa.\n\n**Explicación oral:**\n«ISO 14001 es el estándar ambiental más extendido del planeta, con 676.232 certificados vigentes, y se conecta con la seguridad industrial en químicos, residuos peligrosos y emergencias. Sin embargo, certifica el sistema PHVA, no el desempeño laboral; como mostró Boiral y Henri, solo mejora si se internaliza. EMAS exige además declaración ambiental pública anual, pero pesa casi solo en Europa.»\n\n**Transición:** «Ahora contrastemos estos dos esquemas ambientales con los estándares sociales e integrales: SA8000 y B Corp.»\n\n**Idea clave:** ISO 14001 es condición habilitante con interfaz directa en agroquímicos y emergencias, pero no certifica derechos laborales.\n\n---\n\n### Diapositiva 08 — SA8000:2014 y B Corp: Sitio Productivo vs. Entidad Completa\n**Tiempo:** `03:22 – 03:58` (35 s) · **Referencia:** Cap. 3.3–3.4 · Esquemas Sociales e Integrales · **Palabras:** 102\n\n**Puntos clave en pantalla:**\n- SA8000:2014 (SAI / SAAS): certifica el sitio productivo en 9 elementos basados en OIT (Elem. 3 SST, Elem. 7 ≤ 48 h, Elem. 8 salario, Elem. 9 SG).\n- Evidencia de Locke (2013, Nike): el monitoreo policial aislado fracasa; las mejoras sostenibles exigen desarrollar capacidades.\n- B Corp (B Lab / Sistema B): evalúa la empresa completa en 5 áreas (~200 preguntas, mínimo 80/200) + estatutos; > 11.000 globales y > 160 en Ecuador.\n\n**Explicación oral:**\n«SA8000 certifica el sitio productivo en nueve elementos concretos basados en la OIT, con el elemento 3 dedicado íntegramente a SST y acreditación centralizada de SAAS. En contraste, B Corp evalúa a la empresa como entidad legal mediante el B Impact Assessment exigiendo al menos 80 de 200 puntos y reforma estatutaria, con más de ciento sesenta empresas certificadas en Ecuador.»\n\n**Transición:** «Pongamos los cuatro esquemas lado a lado en una matriz comparativa para ver sus brechas de cobertura.»\n\n> **Pregunta de participación:** «Si un supermercado europeo exige auditar las condiciones laborales de su finca, ¿por qué tener el sello B Corp no reemplaza automáticamente a SA8000?»  \n> **Dinámica:** Pregunta dirigida al grupo (1 intervención).  \n> **Cierre docente:** Porque B Corp evalúa a la entidad legal con puntaje compensable (≥ 80/200) y no audita exhaustivamente el sitio productivo.\n\n**Idea clave:** SA8000 audita condiciones laborales verificables en el sitio; B Corp certifica el propósito integral de toda la empresa.\n\n---\n\n### Diapositiva 09 — Matriz Comparativa Analítica de los Cuatro Esquemas\n**Tiempo:** `03:58 – 04:26` (29 s) · **Referencia:** Cap. 3.5 · Tabla Comparativa · **Palabras:** 67\n\n**Puntos clave en pantalla:**\n- Unidad certificada: ISO 14001, SA8000 y EMAS operan por sitio u organización; B Corp exige toda la entidad legal.\n- Énfasis SST: Directo en SA8000 (Elem. 3, 7, 8), transversal en B Corp, indirecto en ISO 14001 y EMAS.\n- Naturaleza analítica: ISO 14001 certifica sistema; SA8000 desempeño verificable; EMAS sistema + declaración; B Corp desempeño integral.\n\n**Explicación oral:**\n«Esta matriz resume diez dimensiones críticas de comparación. Observen dos filtros inmediatos para el ingeniero de seguridad: primero, la unidad certificada, porque los compradores suelen exigir auditar el sitio productivo específico; segundo, la naturaleza analítica, donde SA8000 verifica condiciones observables de SST, jornadas y salarios, mientras ISO 14001 certifica la existencia del sistema PHVA.»\n\n**Transición:** «De esta comparación emergen cuatro tensiones estructurales que ningún informe serio puede ocultar.»\n\n**Idea clave:** Elegir esquema empieza por verificar si su objeto y unidad certificada coinciden exactamente con la cláusula del comprador.\n\n---\n\n### Diapositiva 10 — Cuatro Tensiones Estructurales de la Certificación Privada\n**Tiempo:** `04:26 – 04:50` (24 s) · **Referencia:** Cap. 3.6 · Síntesis Crítica · **Palabras:** 60\n\n**Puntos clave en pantalla:**\n- 1. Fragmentación de cobertura: ningún esquema cubre a la vez lo ambiental, lo laboral en sitio y lo corporativo integral.\n- 2. Legitimidad vs. aprendizaje: tensión permanente entre exhibir un sello rápido (decoupling) o transformar la operación.\n- 3–4. Conflicto de interés (el auditado paga al auditor) y tránsito del sello voluntario al cuasi-obligatorio (UE 2024/1760).\n\n**Explicación oral:**\n«Toda certificación arrastra cuatro tensiones: cobertura fragmentada, pugna entre legitimidad formal y aprendizaje real, conflicto de interés porque el auditado paga al auditor, y cuasi-obligatoriedad creciente por clientes y leyes europeas. Justamente por eso abandonamos los adjetivos y pasamos al Bloque 3 para cuantificar la decisión con tres modelos.»\n\n**Transición:** «Veamos cómo se articulan los tres modelos matemáticos de la unidad.»\n\n**Idea clave:** Porque todo esquema tiene límites estructurales, su utilidad solo puede juzgarse con modelos cuantitativos.\n\n---\n\n## Bloque 3 · Modelado Cuantitativo (Ecuaciones 1–15)\n\n### Diapositiva 11 — La Utilidad como Objeto Medible: Los Tres Modelos\n**Tiempo:** `04:50 – 05:14` (24 s) · **Referencia:** Cap. 4.1–4.2 · Arquitectura Cuantitativa · **Palabras:** 64\n\n**Puntos clave en pantalla:**\n- Modelo 1 (Economía, Ecs. 1–6 y 13–15): cuantifica VAN, relación beneficio-costo (RBC), recuperación τ y equilibrio ρ*.\n- Modelo 2 (Muestreo, Ecs. 7–9): diseña la pre-auditoría con población finita (FPC) e intervalo de confianza de no conformidad.\n- Modelo 3 (Multicriterio, Ecs. 10–12): normaliza min-max dimensiones no monetizables y audita sensibilidad de pesos.\n\n**Explicación oral:**\n«Para responder con rigor a una gerencia usamos tres modelos complementarios. El Modelo 1 mide conveniencia económica con VAN, RBC y payback; el Modelo 2 calcula el tamaño muestral y la brecha real de incumplimientos antes de llamar al certificador; y el Modelo 3 pondera criterios no monetizables entre los cuatro esquemas.»\n\n**Transición:** «Desglosemos primero las ecuaciones del Modelo 1: la economía incremental de certificarse.»\n\n**Idea clave:** Los tres modelos responden preguntas complementarias: ¿cuánto vale?, ¿qué brecha real tengo? y ¿qué esquema conviene?\n\n---\n\n### Diapositiva 12 — Modelo 1: Economía Incremental de la Certificación\n**Tiempo:** `05:14 – 05:40` (27 s) · **Referencia:** Cap. 4.3 · Modelo 1 (Ecs. 1–6) · **Palabras:** 73\n\n**Puntos clave en pantalla:**\n- Beneficio anual: B_t = π·I_t (prima de precio) + ρ·M_t (retención de mercado) + Δλ·(E_t/100)·c̄_a (accidentes evitados).\n- Costos: inversión inicial C₀ = C_impl + C_cert; costo recurrente anual C_t = C_mant + C_aud.\n- Regla jerárquica: manda VAN > 0 (equivale algebraicamente a RBC > 1); τ mide exposición temporal, nunca anula un VAN negativo.\n\n**Explicación oral:**\n«El Modelo 1 es estrictamente incremental y descompone el beneficio anual en tres términos verificables: prima de precio sobre ventas condicionadas, valor esperado de retener el margen del mercado y costo directo e indirecto de accidentes evitados. Al descontar flujos a tasa r durante T años obtenemos el VAN, que siempre manda sobre la recuperación nominal.»\n\n**Transición:** «Pero antes de calcular ganancias debemos medir la brecha interna real. Revisemos el Modelo 2 de muestreo.»\n\n**Idea clave:** El término de retención ρ·M_t suele dominar el modelo: certificarse es sobre todo un seguro defensivo de acceso.\n\n---\n\n### Diapositiva 13 — Modelo 2: Muestreo Estadístico en la Auditoría Social\n**Tiempo:** `05:40 – 06:16` (36 s) · **Referencia:** Cap. 4.4 · Modelo 2 (Ecs. 7–9) · **Palabras:** 101\n\n**Puntos clave en pantalla:**\n- Tamaño inicial (p = 0,50 conservador): con 95 % (z = 1,96) y e = 5 % da n₀ = 385; con 90 % (z = 1,645) da n₀ = 271.\n- Corrección por población finita (Ec. 8): n = n₀ / [1 + (n₀ − 1)/N], obligatoria cuando n/N > 5 %.\n- IC 95 % con FPC (Ec. 9, válida si n·p̂ ≥ 5 y n(1−p̂) ≥ 5): el plan correctivo siempre se dimensiona con el TECHO del intervalo.\n\n**Explicación oral:**\n«Ninguna auditoría entrevista al cien por ciento de una planta grande, así que su validez depende del muestreo. Partimos de p igual a 0,50, ajustamos por población finita y construimos el intervalo de confianza al 95 %. Recuerden esta regla operativa: nunca dimensionen un plan correctivo con el promedio puntual; planifiquen siempre para el techo del intervalo.»\n\n**Transición:** «Ahora veamos cómo el Modelo 3 compara atributos que no caben en dólares.»\n\n> **Pregunta de participación:** «¿Qué error práctico comete una empresa que usa n₀ = 385 sin corrección finita en una planta de 240 personas, o que usa solo el promedio p̂ para presupuestar el correctivo?»  \n> **Dinámica:** Breve lluvia de ideas (1 respuesta).  \n> **Cierre docente:** Sin FPC sobredimensiona la auditoría; planificar solo con p̂ deja fuera hasta un tercio de los trabajadores incumplidos.\n\n**Idea clave:** Citar solo la tasa puntual p̂ sin su intervalo sobrevende precisión; planificar al techo protege contra hallazgos mayores.\n\n---\n\n### Diapositiva 14 — Modelo 3: Índice Multicriterio y Sensibilidad de Pesos\n**Tiempo:** `06:16 – 06:44` (28 s) · **Referencia:** Cap. 4.5–4.6 · Modelo 3 (Ecs. 10–12) · **Palabras:** 79\n\n**Puntos clave en pantalla:**\n- Normalización min-max (Ec. 10): transforma cualquier escala a [0, 1], donde 1 es el mejor esquema y 0 el peor en cada criterio.\n- Agregación U_j = Σ w_i · u_ij con Σ w_i = 1; los pesos reflejan estrategia de negocio, no gusto personal.\n- Sensibilidad analítica (Ec. 12): ∂U_j / ∂w_i = u_ij — cambiar 0,01 un peso mueve el índice en 0,01·u_ij; auditar pesos es obligatorio.\n\n**Explicación oral:**\n«Cuando debemos elegir entre ISO 14001, SA8000, EMAS y B Corp, el Modelo 3 normaliza las puntuaciones entre cero y uno mediante min-max y aplica pesos justificados por la estrategia del negocio. Gracias a su estructura lineal, la ecuación doce nos dice al instante cuánto cambia el ranking si modificamos los pesos. Y siempre declaramos los supuestos de los tres modelos.»\n\n**Transición:** «Antes de pasar al caso central, verifiquemos las ecuaciones paso a paso con el ejemplo de AgroAndina Export.»\n\n**Idea clave:** El Modelo 3 no dicta la decisión de forma ciega: vuelve transparentes y auditables los juicios de valor.\n\n---\n\n### Diapositiva 15 — Ejemplo Integrado: AgroAndina Export (N = 180)\n**Tiempo:** `06:44 – 07:16` (32 s) · **Referencia:** Cap. 4.7 · Ejemplo Resuelto · **Palabras:** 71\n\n**Puntos clave en pantalla:**\n- Muestreo (N = 180): n₀ = 385 → n = 123 trabajadores; x = 9 horas extra > 12 sem. → p̂ = 7,32 %, IC 95 % = (4,72 %; 9,91 %) → 8 a 18 personas.\n- Beneficio anual B = $17.000 (prima 2 %) + $12.000 (retención 8 %) + $3.672 (4,32 acc. evitados) = USD 32.672/año; CF = USD 28.172.\n- Con C₀ = $34.000, a(10 %, 5) = 3,790787 → VAN = USD 72.794,04 · RBC = 2,43 · τ = 1,21 años (14,5 meses).\n\n**Explicación oral:**\n«En AgroAndina Export, con 180 trabajadores, la muestra finita arroja 123 entrevistas. Hallar nueve casos de exceso de horas suplementarias implica entre ocho y dieciocho afectados en planta: una no conformidad mayor a corregir primero. Económicamente el proyecto es sólido: VAN de 72.794 dólares, RBC de 2,43 y recuperación en catorce meses y medio.»\n\n**Transición:** «Dominadas las ecuaciones, entremos al Bloque 4 para analizar el caso base completo: Flores Andinas del Cayambe.»\n\n**Idea clave:** El valor de certificarse no está en el diploma, sino en detectar y cerrar la no conformidad mayor antes de la auditoría.\n\n---\n\n## Bloque 4 · Caso Base Flores Andinas del Cayambe S.A.\n\n### Diapositiva 16 — Flores Andinas del Cayambe: Pre-Auditoría e IC 95 %\n**Tiempo:** `07:16 – 07:48` (32 s) · **Referencia:** Cap. 5.1–5.3 · Caso Base Flores Andinas · **Palabras:** 79\n\n**Puntos clave en pantalla:**\n- Ventas USD 2.350.000/año (EE. UU. 46 %, UE 38 %); dos compradores exigen SA8000 en 24 meses (I = $1.457.000; M = $349.680).\n- Pre-auditoría (N = 320, 95 %, e = 5 %): n = 175 trabajadores; se hallan x = 16 no conformidades → p̂ = 9,14 %.\n- Con FPC = 0,6742 → IC 95 % = (6,26 %; 12,02 %): entre 20 y 38 personas → el plan correctivo se dimensiona para 38 trabajadores.\n\n**Explicación oral:**\n«Flores Andinas del Cayambe tiene 58 hectáreas de rosa, 320 trabajadores y dos compradores que representan el 62 % de sus ventas exigiendo SA8000 en veinticuatro meses. La pre-auditoría sobre 175 personas encontró dieciséis incumplimientos: tasa de 9,14 % con intervalo hasta 12,02 %. Por precaución, el plan correctivo debe dimensionarse para el techo de treinta y ocho personas.»\n\n**Transición:** «¿Qué tipo de hallazgos aparecieron y por qué aquí el criterio de seguridad industrial cambia la meta legal de horas?»\n\n**Idea clave:** Aunque FlorEcuador ya existe en la finca, no satisface la exigencia de tercera parte de sus dos clientes clave.\n\n---\n\n### Diapositiva 17 — Clasificación de Hallazgos y Regla Más Protectora (48 h vs. 52 h)\n**Tiempo:** `07:48 – 08:24` (36 s) · **Referencia:** Cap. 5.3 y 9.1 · Regla Más Protectora · **Palabras:** 99\n\n**Puntos clave en pantalla:**\n- 16 hallazgos: 11 horas suplementarias > 12/sem (Elem. 7 SA8000 / art. 55 CT → NC Mayor), 2 sin EPP agroquímicos (Elem. 3 / DE 2393 → NC Mayor) y 3 registros incompletos (Elem. 9 → NC Menor).\n- Choque normativo: Código del Trabajo permite hasta 52 h semanales (40 + 12), pero SA8000 fija semana ordinaria de 48 h y horas extra excepcionales.\n- Regla de oro en auditoría social: entre norma nacional y estándar privado, rige siempre la regla más protectora (48 h/sem).\n\n**Explicación oral:**\n«De las dieciséis no conformidades, trece comprometen gravemente la certificación: once por horas suplementarias y dos por falta de EPP en bodega de agroquímicos. Además surge un matiz decisivo: aunque la ley ecuatoriana tolera hasta 52 horas semanales, SA8000 fija 48 horas y horas extra voluntarias. En seguridad industrial siempre rige la norma más protectora.»\n\n**Transición:** «Probemos ahora en vivo los tres modelos sobre Flores Andinas y los demás casos en nuestro primer laboratorio interactivo.»\n\n> **Pregunta de participación:** «Si una finca cumple estrictamente el art. 55 del Código del Trabajo trabajando 51 horas cada semana en temporada, ¿aprobaría el Elemento 7 de SA8000?»  \n> **Dinámica:** Votación rápida Sí / No y justificación breve.  \n> **Cierre docente:** No: violaría SA8000 por superar las 48 h de forma sistemática; siempre prevalece la regla más protectora.\n\n**Idea clave:** Cumplir el Código del Trabajo (52 h) no basta para aprobar SA8000: el plan correctivo debe fijar la meta en 48 h.\n\n---\n\n### Diapositiva 18 — Simulador en Vivo: Modelos 1 (VAN), 2 (Muestreo) y 3 (Multicriterio)\n**Tiempo:** `08:24 – 08:49` (25 s) · **Referencia:** Cap. 4–5 · Laboratorio Interactivo #1 · **Palabras:** 76\n\n**Puntos clave en pantalla:**\n- Cambia de caso (Flores Andinas, Peor escenario, VerdeExport, MarPacífico Alt. A/C) para ver VAN, RBC, τ y ρ* al instante.\n- Ajusta la probabilidad de exclusión ρ o la prima π con controles deslizantes para validar la robustez.\n- Alterna Pesos Comprador vs. Pesos Marca para observar la inversión entre SA8000 (0,7925) y B Corp (0,6283).\n\n**Explicación oral:**\n«En este primer laboratorio interactivo pueden probar en vivo los tres modelos de la unidad. Carguen Flores Andinas o VerdeExport, muevan la prima de precio a cero y observen que el proyecto sigue siendo rentable mientras el riesgo de exclusión supere 3,38 %. Luego cambien entre pesos de comprador y pesos de marca para ver cómo B Corp empata e incluso supera a SA8000.»\n\n**Transición:** «Veamos con lupa la composición exacta del beneficio anual en Flores Andinas.»\n\n**Idea clave:** Tocar en vivo los supuestos demuestra cómo la retención comercial y los pesos estratégicos gobiernan la decisión.\n\n---\n\n### Diapositiva 19 — Economía de SA8000 en Flores Andinas: Valor Defensivo\n**Tiempo:** `08:49 – 09:15` (26 s) · **Referencia:** Cap. 5.5–5.6 · Economía Flores Andinas · **Palabras:** 72\n\n**Puntos clave en pantalla:**\n- Beneficio anual USD 43.920,80: 47,8 % retención ($20.980,80), 39,8 % prima 1,2 % ($17.484) y 12,4 % accidentes evitados ($5.456).\n- Inversión C₀ = USD 43.500 ($36.000 implementación/correctivo + $7.500 certificación); recurrente C_t = USD 5.800/año.\n- Flujo neto USD 38.120,80/año al 10 % en 5 años → VAN = USD 101.007,82 · RBC = 2,54 · τ = 1,14 años (13,7 meses).\n\n**Explicación oral:**\n«Los números de Flores Andinas son contundentes: con una inversión de 43.500 dólares y un flujo neto anual de 38.121, el VAN alcanza 101.007 dólares, la RBC llega a 2,54 y la inversión se recupera en trece meses y medio. Pero miren la composición: 47,8 % es retención de mercado, lo que confirma su carácter defensivo.»\n\n**Transición:** «¿Qué sucede si cambiamos la estrategia hacia marca o si enfrentamos el peor escenario económico conjunto?»\n\n**Idea clave:** Casi la mitad del valor proviene de no perder al cliente: asegurar el contrato importa más que regatear la prima.\n\n---\n\n### Diapositiva 20 — Multicriterio, Umbral ρ* = 3,38 % y Peor Escenario Conjunto\n**Tiempo:** `09:15 – 09:56` (41 s) · **Referencia:** Cap. 5.4 y 7.4 · Estrés Gerencial · **Palabras:** 115\n\n**Puntos clave en pantalla:**\n- Multicriterio: con pesos de comprador gana SA8000 (0,7925) > B Corp (0,5333); con pesos de marca B Corp (0,6283) supera a SA8000 (0,6200) por 0,0083.\n- Equilibrio sin prima (π = 0): B* = USD 17.275,19/año → basta un riesgo de exclusión ρ* = 3,38 % (colchón amplio frente al 6 % estimado).\n- Peor escenario conjunto (π = 0 y ρ = 3 %): VAN = −USD 5.037,16 y RBC = 0,92 aunque τ nominal = 4,29 años → manda el VAN.\n\n**Explicación oral:**\n«Ante las tres preguntas de la gerencia el modelo responde con precisión: primero, sin prima basta 3,38 % de riesgo de exclusión para empatar; segundo, con lógica de marca B Corp y SA8000 empatan técnicamente; tercero, si coinciden prima cero y exclusión del 3 %, el VAN cae a menos 5.037 dólares aunque el payback nominal sea 4,29 años. Siempre manda el VAN.»\n\n**Transición:** «Pasemos al Bloque 5 para contrastar estos hallazgos con los demás casos aplicados, las herramientas digitales y el tornado de sensibilidad.»\n\n> **Pregunta de participación:** «En ese peor escenario (VAN = −$5.037 pero payback nominal 4,29 años \u003c 5), ¿qué le responderían a un gerente que insiste en aprobar porque «se recupera antes del año 5»?»  \n> **Dinámica:** Respuesta breve en 1 frase.  \n> **Cierre docente:** El payback nominal ignora el costo del capital del 10 %; descontado destruye $5.037 (RBC = 0,92) y exige asegurar el contrato primero.\n\n**Idea clave:** Si el peor escenario conjunto da VAN negativo, la solución no es rendirse: es asegurar contractualmente ρ antes de desembolsar.\n\n---\n\n## Bloque 5 · Casos Aplicados, Herramientas y Sensibilidad\n\n### Diapositiva 21 — VerdeExport S.A. (Machala): 6 Checkpoints de Autoverificación\n**Tiempo:** `09:56 – 10:30` (34 s) · **Referencia:** Cap. 6 · Actividad Práctica Guiada · **Palabras:** 78\n\n**Puntos clave en pantalla:**\n- Pre-auditoría (N = 240, 95 %, e = 5 %): n = 149; x = 14 hallazgos (9 horas > 12, 3 registros, 2 EPP) → p̂ = 9,40 %, IC 95 % (6,51–12,29 %) → techo 30 trabajadores.\n- Beneficio anual B = $29.202 ($14.700 prima 1,5 % sobre I = $980k; $10.290 retención 5 %; $4.212 SST con Δλ = 2,25).\n- Con C₀ = $36.200 y C_t = $4.200 → CF = $25.002 → VAN = USD 58.577,25 · RBC = 2,12 · τ = 1,45 años (17,4 meses).\n\n**Explicación oral:**\n«En la actividad guiada de VerdeExport en Machala, sobre 240 trabajadores bananeros, la muestra es 149 y los catorce hallazgos proyectan hasta treinta personas por corregir. Económicamente el beneficio anual de 29.202 dólares genera un VAN de 58.577 dólares y RBC de 2,12. Dos errores típicos que previenen los checkpoints: confundir ingresos totales con condicionados y olvidar la corrección finita.»\n\n**Transición:** «Veamos cómo el taller del Capítulo 7 lleva el análisis a decisiones de confianza muestral y rutas competitivas.»\n\n**Idea clave:** Dos errores clásicos a evitar: aplicar la prima sobre ventas totales en vez del mercado condicionado y olvidar la FPC.\n\n---\n\n### Diapositiva 22 — Empacadora Bonanza y PalmaExport: Costo de Evidencia y Ruta Ligera\n**Tiempo:** `10:30 – 11:04` (34 s) · **Referencia:** Cap. 7.2–7.3 · Taller Aplicativo · **Palabras:** 88\n\n**Puntos clave en pantalla:**\n- Bonanza (N = 150, monitoreo trimestral): al 90 % (z = 1,645) n = 97, x = 7 → IC 90 % (4,64–9,79 %) → techo 15 personas; subir a 95 % exige n = 109 (+12 entrevistas).\n- PalmaExport (Guayas, palmito, N = 210): Ruta A (SA8000) VAN = USD 44.277,85 (RBC 1,85, τ = 19,6 m) vs. Ruta B (Gremio + 2.ª parte) VAN = USD 8.418,81 (RBC 1,23, τ = 33,7 m).\n- Clave estratégica: la ventaja de A no está en el costo, sino en la retención transferible ($13.300 vs. $5.600/año).\n\n**Explicación oral:**\n«El taller consolida dos lecciones gerenciales. En Bonanza, bajar la confianza al 90 % para un monitoreo interno trimestral ahorra doce entrevistas y es defendible, pero nunca antes de una auditoría externa. En PalmaExport, aunque la ruta ligera cuesta menos al inicio, SA8000 genera 5,3 veces más VAN porque su certificado es transferible a cualquier comprador europeo.»\n\n**Transición:** «¿Con qué software profesional automatizamos estos cálculos y garantizamos trazabilidad en planta?»\n\n> **Pregunta de participación:** «En PalmaExport, ¿bajo qué única condición comercial tendría sentido aceptar la Ruta B más barata (auditoría de segunda parte)?»  \n> **Dinámica:** Pregunta rápida al aula (1 respuesta).  \n> **Cierre docente:** Solo si el presupuesto no cubre $33.500 o si el comprador firma un contrato plurianual garantizando aceptar 2.ª parte.\n\n**Idea clave:** La decisión no es «¿cuál certificación es más barata?», sino «¿cuánto vale la protección transferible que compra?».\n\n---\n\n### Diapositiva 23 — Python, Excel y Evidencia Digital (KoboToolbox + Hábeas Data)\n**Tiempo:** `11:04 – 11:31` (27 s) · **Referencia:** Cap. 8.1–8.5 · Herramientas Digitales · **Palabras:** 69\n\n**Puntos clave en pantalla:**\n- Python (evalua_certificacion.py): biblioteca estándar, ejecuta Modelos 1–3 y tornado unidireccional de forma auditable.\n- Excel / LibreOffice: =VNA(r; CF1:CF5)-C0 y =VNA(r; B1:B5)/(C0+VNA(r; Ct1:Ct5)) para que gerencia pruebe supuestos en sala.\n- KoboToolbox / ODK: checklists offline en finca con fotos y coordenadas; obliga a codificar identidades por garantía de hábeas data.\n\n**Explicación oral:**\n«El Capítulo 8 entrega herramientas listas para usar: el script en Python evalua_certificacion.py para cálculos reproducibles, fórmulas nativas de Excel para simular frente al gerente financiero, y KoboToolbox u ODK para levantar checklists offline con fotografías en fincas sin señal. Ojo: esos datos están protegidos por hábeas data y requieren anonimización estricta.»\n\n**Transición:** «Además de calcular, hay que ejecutar el proyecto a tiempo. Revisemos el cronograma y su ruta crítica.»\n\n**Idea clave:** La tecnología mejora la trazabilidad del registro, pero el diseño muestral y la independencia siguen siendo humanos.\n\n---\n\n### Diapositiva 24 — Cronograma de Certificación y Ruta Crítica de 23 Semanas\n**Tiempo:** `11:31 – 11:58` (27 s) · **Referencia:** Cap. 8.4 · Gestión del Proyecto · **Palabras:** 74\n\n**Puntos clave en pantalla:**\n- Ruta crítica (1 → 3 → 6 → 7 → 8 → 9 = 23 semanas): Brecha (3) → Documentación Elem. 9 (8) → Aud. interna (2) → Cierre (3) → Certificación (3) → Cierre NC (4).\n- Hallazgo clave de planificación: la documentación del sistema (8 sem), no el plan correctivo (6 sem), define la ruta crítica.\n- La holgura del horizonte de 24 meses debe reservarse para reconstruir expedientes de trabajadores temporales.\n\n**Explicación oral:**\n«Al llevar SA8000 a un diagrama de Gantt de diez actividades, aparece una sorpresa operativa: la ruta crítica dura veintitrés semanas y su mayor cuello de botella no es comprar EPP, sino documentar el sistema del elemento nueve durante ocho semanas. Toda la holgura restante de los veinticuatro meses suele consumirse reconstruyendo expedientes de personal temporal.»\n\n**Transición:** «Con el proyecto calendarizado, pasemos al análisis de sensibilidad tipo tornado para fijar la agenda de la gerencia.»\n\n**Idea clave:** Subestimar la documentación y la reconstrucción de expedientes temporales es la causa principal de retrasos.\n\n---\n\n### Diapositiva 25 — Tornado de Sensibilidad sobre el VAN: El Riesgo Comercial Manda\n**Tiempo:** `11:58 – 12:22` (24 s) · **Referencia:** Cap. 9.2 · Análisis de Sensibilidad · **Palabras:** 78\n\n**Puntos clave en pantalla:**\n- Jerarquía por rango VAN: ρ (3–10 %: $61.241–$154.030, rango $92.789) > π (0,8–1,6 %: rango $44.185) > r (8–14 %: $21.334).\n- Variables internas pesan mucho menos: C₀ ($35k–$52k: rango $17.000), reducción λ ($16.546) y C_t ($7.582).\n- Robustez unidireccional confirmada (mínimo $61.241 > 0), pero fragilidad en estrés conjunto (π = 0 y ρ = 3 % → −$5.037).\n\n**Explicación oral:**\n«El diagrama de tornado ordena la agenda directiva sin discusiones. Ningún pesimismo individual cruza el cero, pero el riesgo comercial ρ mueve el VAN en casi noventa y tres mil dólares, más del doble que la prima de precio y cuatro veces más que la inversión inicial. Conclusión gerencial: asegurar el contrato de compra vale mucho más que regatear al auditor.»\n\n**Transición:** «Veamos cómo se declaran los límites del modelo y se cierra la recomendación en un memorando ejecutivo.»\n\n**Idea clave:** Negociar la renovación comercial del contrato crea cuatro veces más valor que regatear la cotización del certificador.\n\n---\n\n### Diapositiva 26 — Límites de Validez y Memorando Ejecutivo (5 Condiciones)\n**Tiempo:** `12:22 – 12:59` (37 s) · **Referencia:** Cap. 9.3–9.4 · Límites y Memorando · **Palabras:** 103\n\n**Puntos clave en pantalla:**\n- Límites honestos: atribución causal de Δλ (evitar falacia post hoc), erosión de primas, posible doble conteo πI/ρM y límites del alcance.\n- 5 condiciones del Memorando Flores Andinas: (i) plan correctivo 90 días con comité paritario; (ii) contrato bienal antes de desembolsar.\n- (iii) meta operativa de 48 h semanales; (iv) línea base de accidentalidad; (v) ISO 14001 en Fase 2 y B Corp reevaluado en 3 años.\n\n**Explicación oral:**\n«Un consultor honesto declara los límites junto a la recomendación: atribuir reducción de accidentes exige línea base, las primas se erosionan y el comprador que paga prima suele ser el mismo que amenaza con excluirnos. Por eso el memorando recomienda SA8000 sujeto a cinco condiciones: plan correctivo en noventa días, contrato bienal previo, meta de 48 horas, línea base e ISO 14001 en segunda fase.»\n\n**Transición:** «Ahora subamos la complejidad al Bloque 6 con el caso de consultoría senior: MarPacífico Procesadora S.A.»\n\n> **Pregunta de participación:** «¿Por qué es peligroso sumar sin cautela prima de precio (π·I) y retención de mercado (ρ·M) cuando ambos provienen del mismo comprador?»  \n> **Dinámica:** Pregunta analítica abierta (1 intervención).  \n> **Cierre docente:** Porque ambos términos dependen del mismo cliente y pueden duplicar el conteo del beneficio comercial.\n\n**Idea clave:** Un informe profesional nunca esconde sus límites en el pie de página: los transforma en condiciones contractuales.\n\n---\n\n## Bloque 6 · Caso Avanzado Consultoría Senior: MarPacífico\n\n### Diapositiva 27 — Caso Avanzado MarPacífico S.A. (Guayaquil): El Conflicto\n**Tiempo:** `12:59 – 13:29` (30 s) · **Referencia:** Cap. 10.1 · Consultoría Senior · **Palabras:** 73\n\n**Puntos clave en pantalla:**\n- Planta de camarón de valor agregado: N = 410 (245 permanentes + 165 ocasionales); ventas USD 3.200.000/año.\n- Mercados: retail alemán (55 % = $1,76 M) exige SA8000 o equivalente en 18 meses; distribuidor EE. UU. (25 %) valora gestión ambiental.\n- Tensión de gobernanza: un hermano impulsa B Corp como legado familiar y la junta impone un tope de USD 60.000 en 3 años.\n\n**Explicación oral:**\n«MarPacífico Procesadora, en Guayaquil, representa un encargo real de consultoría senior: 410 trabajadores —165 ocasionales con 40 % de expedientes incompletos— y un retail alemán que concentra el 55 % de las ventas exigiendo certificación social en dieciocho meses. Además, un socio familiar impulsa B Corp y la junta fijó un tope rígido de sesenta mil dólares en tres años.»\n\n**Transición:** «Cuando los datos se contradicen, ¿cómo modelamos sin inventar? Documentando siete hipótesis explícitas.»\n\n**Idea clave:** En consultoría real nunca hay datos perfectos ni presupuestos holgados: hay que ordenar ambigüedades y gobernanza.\n\n---\n\n### Diapositiva 28 — Datos Ambiguos e Hipótesis Explícitas (H1–H7)\n**Tiempo:** `13:29 – 13:56` (27 s) · **Referencia:** Cap. 10.2–10.3 · Hipótesis H1–H7 · **Palabras:** 72\n\n**Puntos clave en pantalla:**\n- H1–H3 (Comerciales): margen conservador 22 % de contabilidad (vs. 28 % comercial), prima π = 0 % y riesgo exclusión UE ρ = 8 %.\n- H4–H5 (Operativas SST): proxy λ = 5,8 (reducción 20 % → B_seg = $5.945/año) y reconstrucción de expedientes en 3 meses.\n- H6–H7 (Financieras): cotización alta ($52.000) y tasa exigida por propietarios r = 12 % (a(12 %, 5) = 3,604776).\n\n**Explicación oral:**\n«Frente a datos contradictorios —contabilidad dice 22 % de margen y ventas dice 28 %; hay subregistro al IESS y dos cotizaciones distintas— adoptamos siete hipótesis deliberadamente conservadoras: margen 22 %, prima cero, cotización alta de 52 mil dólares y tasa exigida del 12 %. Así, si el proyecto aprueba bajo estrés conservador, su solvencia queda demostrada.»\n\n**Transición:** «Apliquemos estas hipótesis a las tres alternativas que compiten en la mesa de la junta.»\n\n**Idea clave:** Cada hipótesis no es una nota académica: se convierte en una tarea verificable con responsable dentro de 60 días.\n\n---\n\n### Diapositiva 29 — MarPacífico: Alternativas A, B y C frente al Tope de USD 60.000\n**Tiempo:** `13:56 – 14:35` (39 s) · **Referencia:** Cap. 10.4 · Comparación de Alternativas · **Palabras:** 104\n\n**Puntos clave en pantalla:**\n- Alt. A (SA8000 ahora): VAN = USD 56.218,99 (sube a $86.672 con margen 28 %), RBC = 1,73, τ = 20,8 m; desembolso 3 a = $72.700 (+21 % tope).\n- Alt. B (SA8000 + ISO 14001): mayor VAN (USD 68.527,12; RBC 1,64), pero exige $101.500 en 3 a (+69 % tope) y satura la planta.\n- Alt. C (B Corp sola): desembolsa $51.500 (cabe en tope), pero desprotege al cliente alemán → VAN = −USD 32.791,10 (RBC 0,40, τ > 5 a).\n\n**Explicación oral:**\n«El gráfico de valor frente a desembolso resuelve el dilema familiar sin heridas personales. La Alternativa C, B Corp sola, es la única que respeta los sesenta mil dólares, pero no satisface al cliente alemán y destruye 32.791 dólares de valor. La Alternativa B crea más VAN pero excede el tope en 69 %. La Alternativa A, SA8000 ahora, genera 56.219 dólares con RBC de 1,73.»\n\n**Transición:** «Veamos cómo se redacta la recomendación ejecutiva y la agenda de verificación a 60 días.»\n\n> **Pregunta de participación:** «Como consultor ante tres hermanos accionistas, ¿cómo rechazarían B Corp hoy sin descartar el proyecto de legado familiar que uno de ellos impulsa?»  \n> **Dinámica:** Simulación breve de 1 frase ejecutiva.  \n> **Cierre docente:** Mostrar los números (VAN −$32,8k sin proteger UE) y secuenciar B Corp al año 3 como proyecto de marca tras asegurar el sitio.\n\n**Idea clave:** Respetar ciegamente un tope arbitrario eligiendo B Corp sola destruye valor y pone en riesgo el 55 % de los ingresos.\n\n---\n\n### Diapositiva 30 — Recomendación Senior MarPacífico y Agenda a 60 Días\n**Tiempo:** `14:35 – 15:01` (26 s) · **Referencia:** Cap. 10.5 · Informe Ejecutivo · **Palabras:** 78\n\n**Puntos clave en pantalla:**\n- Decisión: certificar SA8000 elevando el tope trienal de $60.000 a $75.000 (+21 % justificado por RBC 1,73 y protección del 55 % de ventas).\n- Secuenciación con opciones: ISO 14001 con puerta de decisión al Mes 15 (si EE. UU. formaliza prima); B Corp reevaluada en 3 años.\n- Agenda 60 días: (1) confirmación escrita UE (sem. 2), (2) línea base IESS (sem. 1–8), (3) margen contable (sem. 4), (4) 165 expedientes (sem. 1–12), (5) cotizaciones SAAS (sem. 6).\n\n**Explicación oral:**\n«La recomendación ejecutiva es contundente: aprobar SA8000 elevando el tope trienal a setenta y cinco mil dólares, dejar ISO 14001 como opción con puerta de decisión al mes quince si Estados Unidos formaliza una prima, y posponer B Corp al tercer año. Antes de gastar en obra, se ejecuta la agenda de verificación de sesenta días cerrando las cinco brechas críticas.»\n\n**Transición:** «Terminada la Fase 2, entremos al Bloque 7 para dominar las herramientas de investigación aplicada y psicometría.»\n\n**Idea clave:** Secuenciar certificaciones con puertas de decisión protege caja, enfoca al equipo y respeta la gobernanza familiar.\n\n---\n\n## Bloque 7 · Investigación Aplicada, Estudio de Caso y Psicometría\n\n### Diapositiva 31 — Del Problema Práctico al Vacío de Investigación y Búsqueda\n**Tiempo:** `15:01 – 15:30` (29 s) · **Referencia:** Cap. 11 · Investigación Aplicada · **Palabras:** 74\n\n**Puntos clave en pantalla:**\n- Pregunta investigable: «¿Qué efecto tiene X (SA8000) sobre Y (tasa de accidentes) en el contexto Z (florícolas de Cayambe)?».\n- Plantilla de vacío (gap): «se sabe X (autores); falta evidencia sobre Y en Z; investigar Y importa porque W (ej. supuesto Δλ)».\n- Bases: Scopus/WoS (internacional), SciELO/Redalyc (regional), DOAJ (revistas legítimas), Google Scholar (apoyo) + Zotero/Mendeley.\n\n**Explicación oral:**\n«En la Fase 3 pasamos de consultores a investigadores aplicados. Una pregunta sólida delimita intervención X, resultado medible Y y contexto Z. Articulamos el vacío en cuatro campos, combinamos ecuaciones booleanas en Scopus, SciELO y Redalyc, y gestionamos referencias con Zotero bajo una regla inflexible: nunca se cita un texto que no se leyó completo.»\n\n**Transición:** «¿Qué diseño empírico permite investigar una certificación dentro de una planta real? El estudio de caso con línea base.»\n\n**Idea clave:** Un vacío bien formulado contiene ya el diseño del estudio; usar Zotero organiza lo leído, nunca sustituye leer.\n\n---\n\n### Diapositiva 32 — Estudio de Caso (Yin / Eisenhardt) y Línea Base Congelada\n**Tiempo:** `15:30 – 15:55` (24 s) · **Referencia:** Cap. 12.1–12.3 · Estudio de Caso y Línea Base · **Palabras:** 72\n\n**Puntos clave en pantalla:**\n- Yin (2018) y Eisenhardt (1989): el caso responde «cómo» y «por qué» en contexto real y generaliza hacia proposiciones teóricas, no poblaciones.\n- Protocolo de 6 componentes: pregunta, proposiciones, unidad de análisis, criterios de selección, fuentes y cadena de evidencia.\n- Línea base congelada antes de intervenir: sin medición previa (λ, horas, EPP, percepción, expedientes) es imposible atribuir mejoras (Δλ).\n\n**Explicación oral:**\n«Siguiendo a Yin y Eisenhardt, nunca confundan casos docentes ficticios —como Flores Andinas— con un estudio de caso de investigación en una planta real. Todo estudio real parte de un protocolo de seis componentes y de una línea base congelada por escrito antes de intervenir: sin punto de partida documentado, nadie puede demostrar que la certificación redujo accidentes.»\n\n**Transición:** «En el trabajo de campo, la clave de validez es cruzar fuentes mediante triangulación.»\n\n**Idea clave:** Una línea base reconstruida de memoria después de certificarse no es ciencia: es justificación retrospectiva.\n\n---\n\n### Diapositiva 33 — Triangulación de Fuentes y Calidad Naturalista\n**Tiempo:** `15:55 – 16:30` (36 s) · **Referencia:** Cap. 12.4–12.5 · Campo y Triangulación · **Palabras:** 91\n\n**Puntos clave en pantalla:**\n- Triangulación (Denzin, 1978): cruzar registros (nóminas, IESS), entrevistas semiestructuradas (8–12 preguntas por rol) y observación en zonas críticas.\n- Convergencia fortalece el hallazgo; divergencia (ej. 0 accidentes en papel vs. lesiones en entrevistas) revela el subregistro mismo.\n- Calidad naturalista (Lincoln & Guba, 1985): credibilidad (member checking), transferibilidad, dependibilidad y confirmabilidad (pista de auditoría).\n\n**Explicación oral:**\n«Triangular significa cruzar tres miradas: registros documentales, observación de zonas críticas y entrevistas semiestructuradas que incluyan obligatoriamente a trabajadores temporales. Si las tres convergen, el hallazgo es sólido; si divergen —cero accidentes en papel pero accidentes leves en entrevista—, esa divergencia no arruina el estudio: destapa el subregistro.»\n\n**Transición:** «Para medir la percepción de SST con rigor cuantitativo, veamos ahora el diseño de encuestas y su validación.»\n\n> **Pregunta de participación:** «Si los registros oficiales reportan cero accidentes en un año pero cinco operarios describen curaciones no registradas en botiquín, ¿descartarían las entrevistas o qué concluirían?»  \n> **Dinámica:** Respuesta corta del grupo.  \n> **Cierre docente:** No se descartan: la divergencia constituye el hallazgo principal de subregistro (Denzin, 1978).\n\n**Idea clave:** Excluir a los trabajadores temporales de las entrevistas reproduce exactamente el punto ciego de las malas auditorías.\n\n---\n\n### Diapositiva 34 — Del Constructo al Instrumento: Validez de Contenido y Sesgos\n**Tiempo:** `16:30 – 16:57` (27 s) · **Referencia:** Cap. 13.1–13.5 · Encuestas y Validez · **Palabras:** 75\n\n**Puntos clave en pantalla:**\n- Constructo (percepción SST) en 6 dimensiones: EPP, conocimiento, participación, presión productiva, capacitación y derecho a interrumpir.\n- Validez de contenido previa al cálculo: 3 jueces independientes (SST, metodólogo y representante laboral) evalúan claridad, pertinencia y coherencia.\n- Encuesta VerdeExport (N = 240, e = 7 %, 95 %): n₀ = 196 → n = 109 (cuotas por contrato y aplicación sin jefaturas para evitar sesgo).\n\n**Explicación oral:**\n«Una buena encuesta nace del constructo, no de preguntas improvisadas. Desplegamos la percepción de SST en seis dimensiones en escala Likert de uno a cinco, validamos contenido con tres jueces independientes y mitigamos conveniencia social aplicando el formulario sin jefaturas presentes y con cuotas para temporales. Con error del 7 % en VerdeExport bastan 109 respuestas.»\n\n**Transición:** «Comprobemos en vivo cómo el piloto de 30 personas y el Alfa de Cronbach detectan un ítem mal redactado.»\n\n**Idea clave:** Reportar solo la media global (3,1/5) oculta brechas graves entre áreas; siempre se publica media y distribución.\n\n---\n\n### Diapositiva 35 — Laboratorio Alfa de Cronbach (Ec. 16): El Ítem 4 de Doble Negación\n**Tiempo:** `16:57 – 17:27` (30 s) · **Referencia:** Cap. 13.3 · Laboratorio Interactivo #2 · **Palabras:** 76\n\n**Puntos clave en pantalla:**\n- Piloto inicial (k = 6, ΣS² = 10,25, S_T² = 23,62): α = 0,679 — reprueba el umbral mínimo de 0,70 (Nunnally & Bernstein, 1994).\n- Diagnóstico: Ítem 4 («premios no me presionan a no usar EPP») presenta correlación ítem-total negativa (r = −0,307) por doble negación.\n- Al eliminar el Ítem 4 (k = 5, ΣS² = 7,87, S_T² = 26,07): α sube a 0,873 (óptimo 0,70–0,90; > 0,95 alerta redundancia).\n\n**Explicación oral:**\n«En este segundo laboratorio interactivo tienen el piloto real de treinta trabajadores. Con los seis ítems, el Alfa de Cronbach marca 0,679, por debajo de 0,70. Desmarquen el Ítem 4 —redactado con doble negación y correlación negativa de menos 0,307— y verán saltar la confiabilidad a 0,873. Recuerden además que un alfa mayor a 0,95 indica redundancia.»\n\n**Transición:** «Con datos sólidos y validados, entremos al Bloque 8 para redactar con rigor científico, ética y evaluar los aprendizajes.»\n\n**Idea clave:** Un alfa \u003c 0,70 se diagnostica ítem por ítem; un alfa > 0,95 tampoco se celebra porque delata preguntas repetidas.\n\n---\n\n## Bloque 8 · Redacción Científica, Ética y Examen 100 pts\n\n### Diapositiva 36 — Estructura IMRyD y Normas APA 7 Aplicadas\n**Tiempo:** `17:27 – 17:55` (27 s) · **Referencia:** Cap. 14.1–14.2 · Redacción Científica · **Palabras:** 67\n\n**Puntos clave en pantalla:**\n- IMRyD (Gastel & Day, 2016): Título/Resumen (150–250 palabras), Introducción (4 movimientos), Método (replicable), Resultados, Discusión y Referencias.\n- Error clásico: mezclar juicios («la certificación fue un éxito») en Resultados o repetir tablas sin literatura en Discusión.\n- APA 7 (2020): citas parentéticas y narrativas, siglas corporativas (SAI, 2014), «s. f.» sin año y correspondencia 1 a 1 con referencias.\n\n**Explicación oral:**\n«Todo informe o artículo científico sigue la lógica IMRyD: Introducción en cuatro movimientos, Método replicable, Resultados puros sin adjetivos y Discusión dialogando con Locke, Bartley o Power. En APA 7 preferimos paráfrasis fiel con cita sobre citas textuales largas, verificando siempre correspondencia exacta entre lo citado en el texto y la lista final.»\n\n**Transición:** «La excelencia técnica no existe sin integridad académica ni protección a los trabajadores participantes.»\n\n**Idea clave:** La diferencia entre parafrasear y plagiar no está en cambiar sinónimos, sino en incluir la cita explícita de la fuente.\n\n---\n\n### Diapositiva 37 — Integridad, Ética con Trabajadores y Revistas Predatorias\n**Tiempo:** `17:55 – 18:29` (34 s) · **Referencia:** Cap. 14.3–14.5 · Ética y Publicación · **Palabras:** 87\n\n**Puntos clave en pantalla:**\n- 4 formas de plagio: copia literal sin cita, parafraseo sin cita, autoplagio y fabricación/falsificación de datos (igual de grave que ocultar NC).\n- Ética laboral: consentimiento informado, anonimato por código, cero jefaturas presentes y hábeas data (miedo a represalias, Locke 2013).\n- Revistas predatorias: evitar correos masivos y promesas exprés; verificar en DOAJ, SciELO, Redalyc, Scopus, COPE y Think. Check. Submit.\n\n**Explicación oral:**\n«La honestidad une academia y planta: ocultar no conformidades en una auditoría equivale a falsificar datos en un artículo. Al investigar con trabajadores, neutralizamos el miedo a represalias mediante consentimiento informado, anonimato y hábeas data; y antes de publicar filtramos revistas predatorias con Think. Check. Submit., DOAJ y SciELO.»\n\n**Transición:** «Revisemos ahora la estructura del examen integrador de 100 puntos y el caso final Biofrut S.A.»\n\n> **Pregunta de participación:** «¿Qué señal de alerta inmediata los haría rechazar una invitación por correo que promete publicar su investigación en 5 días previo pago?»  \n> **Dinámica:** Respuesta relámpago del grupo.  \n> **Cierre docente:** Promesa de publicación sin revisión por pares real, invitación masiva no solicitada y ausencia en DOAJ/COPE (revista predatoria).\n\n**Idea clave:** Un informe de auditoría que esconde no conformidades es a la profesión lo que el plagio a la academia.\n\n---\n\n### Diapositiva 38 — Examen Integrador (100 pts) y Clave Caso Biofrut S.A.\n**Tiempo:** `18:29 – 18:59` (30 s) · **Referencia:** Cap. 15.1 y 15.5 · Evaluación 100 pts · **Palabras:** 80\n\n**Puntos clave en pantalla:**\n- Blueprint 100 pts: Parte A Selección múltiple (8 × 3 = 24), Parte B V/F justificado (4 × 4 = 16), Parte C Interpretación (20), Parte D Caso (25) y Parte E Ensayo (15).\n- Caso Biofrut S.A. (N = 200, I = $600k, π = 1 %, M = $150k, ρ = 6 %, λ = 5 red. 20 %, c̄_a = $850, C₀ = $28k, C_t = $3,5k): n = 132 trabajadores.\n- Resultados Biofrut: B = $16.700 ($6k + $9k + $1,7k), CF = $13.200 → VAN = USD 22.038,39 · RBC = 1,53 · τ = 2,12 años (25,5 m) — condicionado a renovar contrato.\n\n**Explicación oral:**\n«El examen integrador vale cien puntos en cinco partes con fórmulas abiertas, porque evaluamos criterio analítico y no memoria. En el caso práctico Biofrut, con doscientos trabajadores, la muestra es 132, el beneficio anual llega a 16.700 dólares y el VAN marca 22.038 dólares con RBC de 1,53. Como la retención aporta 54 %, se recomienda certificar condicionando la renovación contractual.»\n\n**Transición:** «Pongan a prueba su dominio ahora mismo en el tercer laboratorio interactivo: las Partes A y B del examen.»\n\n**Idea clave:** Las fórmulas están abiertas en el examen porque lo evaluado no es la memoria, sino el diagnóstico analítico.\n\n---\n\n### Diapositiva 39 — Autoevaluación en Vivo: Examen Integrador (Partes A y B · 40 pts)\n**Tiempo:** `18:59 – 19:25` (26 s) · **Referencia:** Cap. 15.2–15.3 · Laboratorio Interactivo #3 · **Palabras:** 71\n\n**Puntos clave en pantalla:**\n- Cada distractor está diseñado para diagnosticar un error concreto de lectura del modelo (FPC, VAN vs. payback, 48 h vs. 52 h, Cronbach).\n- Retroalimentación instantánea con clave oficial y puntaje acumulado sobre 40 puntos.\n- Escala global de la unidad: 90–100 Excelente · 75–89 Muy bueno · 60–74 Suficiente · \u003c 60 repetir Cap. 6.\n\n**Explicación oral:**\n«En este tercer laboratorio interactivo pueden responder en clase las doce preguntas autocorregibles de las Partes A y B del examen oficial, por cuarenta puntos. Cada distractor fue diseñado para detectar un malentendido específico: olvidar la corrección finita, confundir payback con VAN o aceptar 52 horas bajo SA8000. Verifiquen sus respuestas con retroalimentación inmediata.»\n\n**Transición:** «Llegamos a la última diapositiva para cerrar con el dilema ético central del ingeniero en seguridad industrial.»\n\n**Idea clave:** Fallar un distractor diagnóstico señala exactamente qué supuesto del modelo conviene repasar antes del examen.\n\n---\n\n### Diapositiva 40 — Cierre: El VAN Informa la Inversión, Nunca Negocia el Derecho\n**Tiempo:** `19:25 – 19:55` (30 s) · **Referencia:** Cap. 15.6 · Cierre y Piso Ético · **Palabras:** 104\n\n**Puntos clave en pantalla:**\n- La seguridad y la salud laboral son un derecho incondicional (piso legal y Elemento 3 de SA8000), nunca una variable opcional.\n- Monetizar accidentes evitados (12,4 % en Flores Andinas) tiene fin instrumental: volver visible ante finanzas lo que el estado de resultados oculta.\n- Síntesis final: dominamos la norma pública, los cuatro esquemas privados y los tres modelos cuantitativos para decidir con rigor y ética.\n\n**Explicación oral:**\n«Cerramos exactamente en veinte minutos respondiendo el ensayo ético final: ¿es válido monetizar los accidentes evitados? Sí como argumento instrumental para que finanzas vea el costo invisible de la inseguridad, pero nunca para decidir si se cumple la ley. El VAN informa la inversión; el derecho a un trabajo seguro no se somete a rentabilidad. Muchas gracias.»\n\n**Transición:** «Fin de la clase (20:00). Pueden descargar ahora el archivo HTML único offline, la presentación PowerPoint (.pptx) y el guion en Markdown (.md).»\n\n> **Pregunta de participación:** «Para cerrar en una frase: después de analizar los 4 esquemas y los 3 modelos, ¿para qué sirve —y para qué NO sirve— certificarse?»  \n> **Dinámica:** Síntesis final voluntaria de 1 o 2 estudiantes.  \n> **Cierre docente:** Sirve para estructurar mejoras verificables y proteger acceso a mercados; no sirve como fachada ni sustituye el deber ético y legal.\n\n**Idea clave:** El profesional de SST usa la economía para ganar la sala de juntas, jamás para poner precio a la vida ni negociar un derecho.\n\n---\n\n## Notas Metodológicas para el Expositor\n- Mantener un ritmo pausado (~140–160 ppm) concediendo 4 a 6 segundos de escucha activa tras cada una de las 11 preguntas de participación.\n- Operar en vivo los 3 laboratorios interactivos: Diapositiva 18 (Simulador Modelos 1–3 con presets ecuatorianos), Diapositiva 35 (Laboratorio Alfa de Cronbach con eliminación del Ítem 4) y Diapositiva 39 (Autoevaluación Examen Integrador Cap. 15 Partes A y B).\n- Fuentes verificadas del material didáctico: ISO 14001:2015, SA8000:2014 (SAI), Reglamento EMAS (CE 1221/2009), B Lab / Sistema B, Constitución Ecuador 2008, DE 2393, C.D. 513 IESS, Código del Trabajo arts. 47 y 55, Directiva (UE) 2024/1760, Bartley (2007), Power (1997), Meyer & Rowan (1977), Locke (2013), Yin (2018), Cronbach (1951) y APA 7 (2020).","econPresets":[{"id":"flores-base","label":"Flores Andinas (Caso Base · SA8000)","I":1457000,"piPct":1.2,"M":349680,"rhoPct":6,"E":320,"deltaLambda":1.55,"cAccident":1100,"C0":43500,"Ct":5800,"rPct":10,"T":5,"N":320,"x":16,"conf":95},{"id":"flores-peor","label":"Flores Andinas (Peor escenario π=0, ρ=3 %)","I":1457000,"piPct":0,"M":349680,"rhoPct":3,"E":320,"deltaLambda":1.55,"cAccident":1100,"C0":43500,"Ct":5800,"rPct":10,"T":5,"N":320,"x":16,"conf":95},{"id":"verdeexport","label":"VerdeExport S.A. (Machala · Banano)","I":980000,"piPct":1.5,"M":205800,"rhoPct":5,"E":240,"deltaLambda":2.25,"cAccident":780,"C0":36200,"Ct":4200,"rPct":10,"T":5,"N":240,"x":14,"conf":95},{"id":"marpacifico-a","label":"MarPacífico — Alt. A (SA8000 · r=12 %)","I":1760000,"piPct":0,"M":387200,"rhoPct":8,"E":410,"deltaLambda":1.16,"cAccident":1250,"C0":52000,"Ct":6900,"rPct":12,"T":5,"N":410,"x":20,"conf":95},{"id":"marpacifico-c","label":"MarPacífico — Alt. C (B Corp sola · r=12 %)","I":1760000,"piPct":0,"M":387200,"rhoPct":0,"E":410,"deltaLambda":1.16,"cAccident":1250,"C0":38000,"Ct":4500,"rPct":12,"T":5,"N":410,"x":20,"conf":95},{"id":"biofrut","label":"Biofrut S.A. (Examen Parte D · Cap. 15.5)","I":600000,"piPct":1,"M":150000,"rhoPct":6,"E":200,"deltaLambda":1,"cAccident":850,"C0":28000,"Ct":3500,"rPct":10,"T":5,"N":200,"x":11,"conf":95}],"cronbachItems":[{"id":1,"label":"1 · Provisión EPP","variance":1.77,"r":0.692,"alphaDel":0.533,"bad":false},{"id":2,"label":"2 · Conocimiento proc.","variance":1.56,"r":0.683,"alphaDel":0.543,"bad":false},{"id":3,"label":"3 · Participación comité","variance":1.47,"r":0.435,"alphaDel":0.631,"bad":false},{"id":4,"label":"4 · Presión (doble negación)","variance":2.37,"r":-0.307,"alphaDel":0.873,"bad":true},{"id":5,"label":"5 · Capacitación SST","variance":1.54,"r":0.676,"alphaDel":0.547,"bad":false},{"id":6,"label":"6 · Derecho a interrumpir","variance":1.52,"r":0.699,"alphaDel":0.539,"bad":false}],"examPartA":[{"id":"A1","stem":"Una florícola con 320 trabajadores diseña una pre-auditoría con 95 % de confianza y e = 5 %. El tamaño de muestra es:","options":[{"key":"a","text":"385"},{"key":"b","text":"175"},{"key":"c","text":"149"},{"key":"d","text":"16"}],"correctKey":"b","points":3,"rationale":"n₀ = 385 y n = 385 / (1 + 384/320) = 385 / 2,2 = 175. (a olvida FPC; c usa N=240; d confunde error con fracción)."},{"id":"A2","stem":"Con B = USD 29.202/año, C₀ = USD 36.200, C_t = USD 4.200/año, r = 10 % y T = 5 años (a = 3,790787), el VAN es:","options":[{"key":"a","text":"USD 58.577,25"},{"key":"b","text":"USD 74.498,56"},{"key":"c","text":"USD 88.810,00"},{"key":"d","text":"USD 101.007,82"}],"correctKey":"a","points":3,"rationale":"VAN = (29.202 − 4.200) × 3,790787 − 36.200 = 94.777,25 − 36.200 = USD 58.577,25."},{"id":"A3","stem":"VerdeExport (N = 240) estimó p̂ = 9,40 % con IC 95 % = (6,51 %; 12,29 %). ¿Para cuántos trabajadores se dimensiona el plan correctivo?","options":[{"key":"a","text":"23"},{"key":"b","text":"16"},{"key":"c","text":"30"},{"key":"d","text":"El intervalo no sirve para dimensionar planes"}],"correctKey":"c","points":3,"rationale":"Se planifica al techo del intervalo: 0,1229 × 240 = 29,5 → 30 trabajadores (principio de precaución)."},{"id":"A4","stem":"El piloto de un cuestionario de 6 ítems (n = 30) produce α = 0,68. La decisión técnica correcta es:","options":[{"key":"a","text":"Aplicarlo igual porque 0,68 está cerca de 0,70"},{"key":"b","text":"Ampliar el piloto a 300 casos"},{"key":"c","text":"Analizar los ítems, eliminar o reescribir el débil y repetir el piloto"},{"key":"d","text":"Concluir que el constructo no puede medirse"}],"correctKey":"c","points":3,"rationale":"El análisis de ítems detectó r = −0,31 en el Ítem 4 (doble negación); retirarlo elevó α a 0,873."},{"id":"A5","stem":"Un proyecto con RBC = 2,12 admite la lectura correcta:","options":[{"key":"a","text":"Cada dólar invertido retorna 2,12 dólares descontados"},{"key":"b","text":"La empresa gana 2,12 veces lo invertido nominalmente"},{"key":"c","text":"El VAN es 2,12"},{"key":"d","text":"La inversión se recupera en 2,12 años"}],"correctKey":"a","points":3,"rationale":"La RBC divide el valor presente de los beneficios entre el valor presente de los costos (Ec. 5)."},{"id":"A6","stem":"En el peor escenario conjunto de Flores Andinas (π = 0, ρ = 3 %), VAN = −USD 5.037,16 y τ = 51,4 meses (\u003c 5 años). La decisión correcta es:","options":[{"key":"a","text":"Aceptar porque el payback nominal ocurre antes del año 5"},{"key":"b","text":"Aceptar porque el VAN negativo es pequeño"},{"key":"c","text":"Rechazar o asegurar contractualmente ρ antes de invertir"},{"key":"d","text":"Aceptar porque RBC = 0,92 casi llega a 1"}],"correctKey":"c","points":3,"rationale":"El VAN es el criterio jerárquico y es negativo; el payback nominal ignora el costo del capital."},{"id":"A7","stem":"Un comprador exige «certificación social de tercera parte del sitio productivo». El esquema que satisface la exigencia es:","options":[{"key":"a","text":"ISO 14001"},{"key":"b","text":"SA8000"},{"key":"c","text":"EMAS"},{"key":"d","text":"B Corp"}],"correctKey":"b","points":3,"rationale":"SA8000 certifica condiciones laborales y de SST del sitio productivo con organismo acreditado (SAAS)."},{"id":"A8","stem":"En el plan correctivo de horas suplementarias de una florícola ecuatoriana que certificará SA8000, la meta semanal debe fijarse en:","options":[{"key":"a","text":"52 horas"},{"key":"b","text":"48 horas"},{"key":"c","text":"40 horas sin extraordinarias en ningún caso"},{"key":"d","text":"60 horas con acuerdo escrito"}],"correctKey":"b","points":3,"rationale":"SA8000 fija 48 h ordinarias y horas extra voluntarias/excepcionales; prevalece la norma más protectora frente a las 52 h legales."}],"examPartB":[{"id":"B1","statement":"Si n/N supera el 5 %, el tamaño de muestra debe calcularse con la corrección por población finita.","correct":true,"points":4,"rationale":"VERDADERO. En VerdeExport (N = 240) la FPC reduce n₀ = 385 a n = 149 (Ec. 8), evitando sobredimensionar la auditoría."},{"id":"B2","statement":"Calculados con los mismos flujos, RBC > 1 equivale algebraicamente a VAN > 0.","correct":true,"points":4,"rationale":"VERDADERO. RBC > 1 ⇔ B·a > C₀ + C_t·a ⇔ (B − C_t)·a > C₀ ⇔ VAN > 0 (Ecs. 4 y 5)."},{"id":"B3","statement":"Un Alfa de Cronbach de 0,96 siempre es deseable en un cuestionario.","correct":false,"points":4,"rationale":"FALSO. Por encima de 0,95 suele indicar ítems redundantes que repiten la misma pregunta; el rango práctico es 0,70–0,90."},{"id":"B4","statement":"En el índice multicriterio, el análisis de sensibilidad de pesos es opcional.","correct":false,"points":4,"rationale":"FALSO. La Ec. (12) y la inversión de ranking (SA8000 0,7925 comprador vs. B Corp 0,6283 marca) lo hacen obligatorio."}]};
+  const audio = document.getElementById('presentation-audio');
+  const filePicker = document.getElementById('local-audio-picker');
+
+  const state = {
+    tab: 'presentacion',
+    idx: 0,
+    playing: false,
+    syncEnabled: true,
+    muted: false,
+    rate: 1,
+    elapsed: 0,
+    duration: DATA.totalDurationSeconds,
+    audioReady: false,
+    audioError: '',
+    audioSourceLabel: 'Audio local sincronizado',
+    labPreset: DATA.econPresets[0].id,
+    labPi: DATA.econPresets[0].piPct,
+    labRho: DATA.econPresets[0].rhoPct,
+    labWeight: 'comprador',
+    cronbachIds: [1,2,3,4,5,6],
+    examSec: 'A',
+    examIdxA: 0,
+    examAnsA: {},
+    examAnsB: {}
+  };
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  }
+  function esc(str) {
+    return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+  function fmtUsd(v) {
+    const sign = v < 0 ? '−' : '';
+    return sign + 'USD ' + Math.abs(v).toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function getBlock(id) {
+    return DATA.blocks.find(b => b.id === id) || DATA.blocks[0];
+  }
+  function findSlideIndexForTime(t) {
+    const slides = DATA.slides;
+    for (let i = 0; i < slides.length; i++) {
+      if (t < slides[i].endSec - 0.05 || i === slides.length - 1) return i;
+    }
+    return slides.length - 1;
+  }
+  function downloadMd() {
+    const blob = new Blob([DATA.markdownScript], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = DATA.markdownFilename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  function copyMd() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(DATA.markdownScript);
+    }
+  }
+
+  function seekToSlide(idx, autoPlay) {
+    state.idx = Math.max(0, Math.min(DATA.slides.length - 1, idx));
+    const s = DATA.slides[state.idx];
+    if (state.syncEnabled && audio) {
+      try {
+        audio.currentTime = s.startSec;
+        state.elapsed = s.startSec;
+      } catch (err) {}
+    }
+    if (autoPlay && audio) {
+      audio.play().catch(() => {});
+    }
+    render();
+    updateAudioLiveUI();
+  }
+
+  function toggleAudioPlay() {
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play().catch((err) => {
+        state.audioError = 'No se pudo iniciar el audio. Usa "Cargar audio" si moviste el archivo.';
+        render();
+      });
+    } else {
+      audio.pause();
+    }
+  }
+
+  function updateAudioLiveUI() {
+    const slide = DATA.slides[state.idx];
+    const total = state.duration || DATA.totalDurationSeconds;
+    const t = state.elapsed;
+    const timeEl = document.getElementById('audio-time-label');
+    if (timeEl) timeEl.textContent = fmtTime(t) + ' / ' + fmtTime(total);
+    const aulaTimeEl = document.getElementById('aula-time-label');
+    if (aulaTimeEl) aulaTimeEl.textContent = 'Diapositiva ' + String(slide.number).padStart(2,'0') + ' / 40 · ' + slide.timeRangeLabel + ' · Audio ' + fmtTime(t) + ' / ' + fmtTime(total);
+    const seekEl = document.getElementById('audio-seek');
+    if (seekEl && document.activeElement !== seekEl) {
+      seekEl.max = String(total);
+      seekEl.value = String(Math.min(total, t));
+    }
+    const slidePctEl = document.getElementById('slide-audio-fill');
+    if (slidePctEl && slide) {
+      const span = Math.max(0.1, slide.endSec - slide.startSec);
+      const pct = Math.max(0, Math.min(100, ((t - slide.startSec) / span) * 100));
+      slidePctEl.style.width = pct.toFixed(1) + '%';
+    }
+    const playBtn = document.getElementById('audio-play-btn');
+    if (playBtn) playBtn.textContent = state.playing ? '⏸ Pausar audio' : '▶ Reproducir';
+  }
+
+  audio.addEventListener('loadedmetadata', () => {
+    if (isFinite(audio.duration) && audio.duration > 0) {
+      state.duration = audio.duration;
+    }
+    state.audioReady = true;
+    state.audioError = '';
+    audio.playbackRate = state.rate;
+    updateAudioLiveUI();
+  });
+
+  audio.addEventListener('play', () => {
+    state.playing = true;
+    state.audioError = '';
+    updateAudioLiveUI();
+  });
+
+  audio.addEventListener('pause', () => {
+    state.playing = false;
+    updateAudioLiveUI();
+  });
+
+  audio.addEventListener('ended', () => {
+    state.playing = false;
+    state.elapsed = state.duration;
+    updateAudioLiveUI();
+  });
+
+  audio.addEventListener('error', () => {
+    state.audioError = 'Audio no encontrado en la carpeta. Haz clic en "Cargar audio".';
+    render();
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    state.elapsed = audio.currentTime;
+    if (state.syncEnabled) {
+      const targetIdx = findSlideIndexForTime(audio.currentTime);
+      if (targetIdx !== state.idx) {
+        state.idx = targetIdx;
+        render();
+        updateAudioLiveUI();
+        return;
+      }
+    }
+    updateAudioLiveUI();
+  });
+
+  filePicker.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    audio.src = url;
+    audio.load();
+    state.audioSourceLabel = file.name;
+    state.audioError = '';
+    audio.currentTime = DATA.slides[state.idx].startSec;
+    render();
+  });
+
+  function renderAudioBar(isAula) {
+    const slide = DATA.slides[state.idx];
+    const total = state.duration || DATA.totalDurationSeconds;
+    return '<div class="audio-bar' + (isAula ? ' aula' : '') + '">' +
+      '<button id="audio-play-btn" class="btn-audio" data-action="audio-toggle">' + (state.playing ? '⏸ Pausar audio' : '▶ Reproducir') + '</button>' +
+      '<button class="btn-audio-sec" data-action="audio-replay-slide" title="Reiniciar el audio desde el comienzo de esta diapositiva">↺ Esta lámina</button>' +
+      '<div class="audio-seek-wrap">' +
+        '<input id="audio-seek" class="audio-seek" type="range" min="0" max="' + total.toFixed(2) + '" step="0.1" value="' + state.elapsed.toFixed(2) + '" data-action="audio-seek" />' +
+        '<div class="audio-meta-row">' +
+          '<span id="audio-time-label" class="mono">' + fmtTime(state.elapsed) + ' / ' + fmtTime(total) + '</span>' +
+          '<span class="mono">Lámina ' + String(slide.number).padStart(2,'0') + ': ' + esc(slide.timeRangeLabel) + ' (' + slide.durationSeconds + ' s)</span>' +
+        '</div>' +
+      '</div>' +
+      '<select class="audio-select" data-action="audio-rate" title="Velocidad de reproducción">' +
+        [0.75, 1, 1.25, 1.5].map(r => '<option value="' + r + '"' + (state.rate===r?' selected':'') + '>' + r + '×</option>').join('') +
+      '</select>' +
+      '<button class="btn-audio-sec' + (state.syncEnabled ? ' active' : '') + '" data-action="audio-sync" title="Activar o desactivar cambio automático de diapositivas">' + (state.syncEnabled ? '🔗 Sync ON' : '🔓 Sync OFF') + '</button>' +
+      '<button class="btn-audio-sec" data-action="audio-mute">' + (state.muted ? '🔇' : '🔊') + '</button>' +
+      '<button class="btn-audio-sec" data-action="audio-pick" title="Seleccionar archivo WAV/MP3 manualmente">📂 Audio</button>' +
+      (state.audioError ? '<span class="audio-status-pill err">' + esc(state.audioError) + '</span>' : '') +
+    '</div>';
+  }
+
+  function renderLab1() {
+    const p = DATA.econPresets.find(x => x.id === state.labPreset) || DATA.econPresets[0];
+    const r = p.rPct / 100;
+    const a = r > 0 ? (1 - Math.pow(1 + r, -p.T)) / r : p.T;
+    const bPrima = (state.labPi / 100) * p.I;
+    const bRet = (state.labRho / 100) * p.M;
+    const bSst = p.deltaLambda * (p.E / 100) * p.cAccident;
+    const B = bPrima + bRet + bSst;
+    const cf = B - p.Ct;
+    const van = cf * a - p.C0;
+    const rbc = (B * a) / (p.C0 + p.Ct * a);
+    const tau = cf > 0 ? p.C0 / cf : Infinity;
+    const bZero = p.C0 / a + p.Ct;
+    const rhoStar = p.M > 0 ? Math.max(0, ((bZero - bSst) / p.M) * 100) : 0;
+    const z = p.conf === 95 ? 1.96 : 1.645;
+    const n0 = Math.ceil((z*z*0.25)/0.0025);
+    const n = Math.ceil(n0 / (1 + (n0 - 1) / p.N));
+    const ph = p.x / n;
+    const fpc = Math.sqrt((p.N - n) / (p.N - 1));
+    const techo = Math.ceil(Math.min(1, ph + z * Math.sqrt(ph*(1-ph)/n) * fpc) * p.N);
+    const topMc = state.labWeight === 'comprador'
+      ? '★ SA8000 (0,7925) > B Corp (0,5333)'
+      : '★ B Corp (0,6283) > SA8000 (0,6200)';
+
+    return '<div class="visual-panel lab-box">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+        '<strong class="mono" style="color:#1e3a8a;font-size:10.5px">LAB 1 · 3 MODELOS DE DECISIÓN</strong>' +
+        '<select data-action="lab-preset">' +
+          DATA.econPresets.map(pr => '<option value="' + esc(pr.id) + '"' + (pr.id===p.id?' selected':'') + '>' + esc(pr.label) + '</option>').join('') +
+        '</select>' +
+      '</div>' +
+      '<div class="lab-grid-2">' +
+        '<div><div class="bar-head"><span>Prima π</span><strong class="mono">' + state.labPi.toFixed(1) + ' %</strong></div>' +
+        '<input type="range" min="0" max="3" step="0.1" value="' + state.labPi + '" data-action="lab-pi" style="width:100%" /></div>' +
+        '<div><div class="bar-head"><span>Retención ρ</span><strong class="mono">' + state.labRho.toFixed(1) + ' %</strong></div>' +
+        '<input type="range" min="0" max="12" step="0.5" value="' + state.labRho + '" data-action="lab-rho" style="width:100%" /></div>' +
+      '</div>' +
+      '<div class="lab-grid-2">' +
+        '<div class="lab-card ' + (van > 0 ? 'ok' : 'bad') + '">' +
+          '<div style="font-size:10px;font-weight:700">MODELO 1 · VAN</div>' +
+          '<div class="mono" style="font-size:14px;font-weight:800">' + fmtUsd(van) + '</div>' +
+          '<div style="font-size:10.5px">' + (van > 0 ? '✓ Aceptar (VAN > 0)' : '✕ Rechazar / asegurar ρ') + '</div>' +
+        '</div>' +
+        '<div class="lab-card mono" style="font-size:11px">' +
+          '<div>RBC: <strong>' + rbc.toFixed(2) + '</strong></div>' +
+          '<div>Payback τ: <strong>' + (isFinite(tau) ? tau.toFixed(2) + ' a' : 'No rec.') + '</strong></div>' +
+          '<div>ρ* (π=0): <strong>' + rhoStar.toFixed(2) + ' %</strong></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="lab-grid-2">' +
+        '<div class="lab-card mono" style="font-size:11px">' +
+          '<div style="font-family:var(--font-sans);font-size:10px;font-weight:700;color:#64748b">MODELO 2 · FPC</div>' +
+          'N=' + p.N + ' → <strong>n=' + n + '</strong><br/>Techo: <strong>' + techo + ' trab.</strong>' +
+        '</div>' +
+        '<div class="lab-card" style="font-size:11px">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">' +
+            '<span style="font-size:10px;font-weight:700;color:#64748b">MODELO 3</span>' +
+            '<span><button class="btn" style="padding:2px 6px;font-size:10px" data-action="lab-w" data-val="comprador">Comp.</button> ' +
+            '<button class="btn" style="padding:2px 6px;font-size:10px" data-action="lab-w" data-val="marca">Marca</button></span>' +
+          '</div>' +
+          '<div class="mono" style="font-weight:700;color:#1e3a8a">' + topMc + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderLab2() {
+    const ids = state.cronbachIds;
+    const k = ids.length;
+    const has4 = ids.includes(4);
+    const active = DATA.cronbachItems.filter(it => ids.includes(it.id));
+    const sumVar = active.reduce((s, it) => s + it.variance, 0);
+    let alpha = 0.679;
+    if (k === 6) alpha = 0.679;
+    else if (k === 5 && !has4) alpha = 0.873;
+    else if (k === 5 && has4) {
+      const miss = DATA.cronbachItems.find(it => !ids.includes(it.id));
+      alpha = miss ? miss.alphaDel : 0.56;
+    } else {
+      const meanR = active.reduce((s, it) => s + it.r, 0) / Math.max(1, k);
+      alpha = Math.max(0.15, Math.min(0.94, (k * Math.max(0.08, meanR)) / (1 + (k - 1) * Math.max(0.08, meanR)) + (has4 ? -0.18 : 0.04)));
+    }
+    const ok = alpha >= 0.7 && alpha <= 0.95;
+    return '<div class="visual-panel lab-box">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+        '<strong class="mono" style="color:#1e3a8a;font-size:10.5px">LAB 2 · CRONBACH (n = 30)</strong>' +
+        '<span><button class="btn" style="padding:2px 7px;font-size:10px" data-action="cron-reset">6 ítems</button> ' +
+        '<button class="btn-primary" style="padding:3px 7px;font-size:10px" data-action="cron-drop4">Retirar Ítem 4</button></span>' +
+      '</div>' +
+      '<div class="lab-grid-2">' +
+        '<div class="lab-card ' + (ok ? 'ok' : 'bad') + '"><div style="font-size:10px">Alfa de Cronbach</div><div class="mono" style="font-size:15px;font-weight:800">α = ' + alpha.toFixed(3) + '</div></div>' +
+        '<div class="lab-card mono" style="font-size:11px">Ítems activos: <strong>k = ' + k + '</strong><br/>ΣS² = ' + sumVar.toFixed(2) + '</div>' +
+      '</div>' +
+      DATA.cronbachItems.map(it => {
+        const checked = ids.includes(it.id);
+        return '<label style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border:1px solid ' + (it.bad && checked ? '#fecdd3' : '#e2e8f0') + ';background:' + (it.bad && checked ? '#fff1f2' : '#fff') + ';border-radius:7px;cursor:pointer">' +
+          '<span><input type="checkbox" data-action="cron-toggle" data-val="' + it.id + '"' + (checked?' checked':'') + ' /> ' + esc(it.label) + '</span>' +
+          '<span class="mono" style="font-size:10.5px">r=' + it.r.toFixed(3) + '</span>' +
+        '</label>';
+      }).join('') +
+    '</div>';
+  }
+
+  function renderLab3() {
+    const scoreA = DATA.examPartA.reduce((s, it) => s + (state.examAnsA[it.id] === it.correctKey ? it.points : 0), 0);
+    const scoreB = DATA.examPartB.reduce((s, it) => s + (state.examAnsB[it.id] === it.correct ? it.points : 0), 0);
+    const total = scoreA + scoreB;
+    let body = '';
+    if (state.examSec === 'A') {
+      const q = DATA.examPartA[state.examIdxA];
+      const picked = state.examAnsA[q.id];
+      body = '<div style="display:flex;gap:4px;flex-wrap:wrap">' +
+        DATA.examPartA.map((it, i) => '<button class="btn" style="padding:3px 7px;font-size:10.5px;' + (i===state.examIdxA ? 'background:#1e3a8a;color:#fff' : '') + '" data-action="exam-q" data-val="' + i + '">' + (i+1) + '</button>').join('') +
+      '</div>' +
+      '<div class="lab-card" style="font-weight:600;font-size:11.5px">' + esc(q.id + '. ' + q.stem) + '</div>' +
+      '<div>' + q.options.map(opt => {
+        let cls = 'exam-opt';
+        if (picked !== undefined) {
+          if (opt.key === q.correctKey) cls += ' right';
+          else if (opt.key === picked) cls += ' wrong';
+        }
+        return '<button class="' + cls + '" data-action="exam-a" data-id="' + q.id + '" data-val="' + opt.key + '"><strong>' + opt.key.toUpperCase() + ')</strong> ' + esc(opt.text) + '</button>';
+      }).join('') + '</div>' +
+      (picked !== undefined ? '<div class="lab-card ' + (picked===q.correctKey?'ok':'bad') + '" style="font-size:11px">' + (picked===q.correctKey?'✓ ':'✕ ') + esc(q.rationale) + '</div>' : '');
+    } else {
+      body = DATA.examPartB.map(it => {
+        const ans = state.examAnsB[it.id];
+        return '<div class="lab-card" style="font-size:11px">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:start">' +
+            '<span><strong>' + it.id + '.</strong> ' + esc(it.statement) + '</span>' +
+            '<span style="white-space:nowrap"><button class="btn" style="padding:2px 7px;font-size:10px;' + (ans===true?'background:#1e3a8a;color:#fff':'') + '" data-action="exam-b" data-id="' + it.id + '" data-val="true">V</button> ' +
+            '<button class="btn" style="padding:2px 7px;font-size:10px;' + (ans===false?'background:#1e3a8a;color:#fff':'') + '" data-action="exam-b" data-id="' + it.id + '" data-val="false">F</button></span>' +
+          '</div>' +
+          (ans !== undefined ? '<div style="margin-top:4px;color:' + (ans===it.correct?'#047857':'#be123c') + '">' + (ans===it.correct?'✓ ':'✕ ') + esc(it.rationale) + '</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+    return '<div class="visual-panel lab-box">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+        '<span><button class="btn" style="padding:3px 8px;font-size:10.5px;' + (state.examSec==='A'?'background:#1e3a8a;color:#fff':'') + '" data-action="exam-sec" data-val="A">Parte A (24 pts)</button> ' +
+        '<button class="btn" style="padding:3px 8px;font-size:10.5px;' + (state.examSec==='B'?'background:#1e3a8a;color:#fff':'') + '" data-action="exam-sec" data-val="B">Parte B (16 pts)</button></span>' +
+        '<strong class="mono" style="color:#1e3a8a">' + total + ' / 40 pts</strong>' +
+      '</div>' + body + '</div>';
+  }
+
+  function renderVisual(slide) {
+    if (slide.visualId === 'lab-modelos-decision') return renderLab1();
+    if (slide.visualId === 'lab-cronbach') return renderLab2();
+    if (slide.visualId === 'lab-examen-cap15') return renderLab3();
+    if (slide.visualId === 'contexto-exportador') {
+      return '<div class="visual-panel"><strong class="mono" style="color:#1e3a8a">EXPORTACIONES FLORÍCOLAS ECUADOR (USD M)</strong><div style="margin-top:10px">' +
+        [['Q1 2024 (+2 %)',287,15,'#0284c7'],['Cierre 2024',1000,50,'#1d4ed8'],['Proyección 2025',1085,54,'#1e3a8a'],['Meta 2035',2000,100,'#047857']].map(b =>
+          '<div class="bar-row"><div class="bar-head"><span>'+b[0]+'</span><strong class="mono">USD '+b[1]+' M</strong></div><div class="bar-track"><div class="bar-fill" style="width:'+b[2]+'%;background:'+b[3]+'"></div></div></div>'
+        ).join('') + '</div></div>';
+    }
+    if (slide.visualId === 'matriz-comparativa-4') {
+      return '<div class="visual-panel"><table class="data-table"><thead><tr><th>Esquema</th><th>Unidad</th><th>SST</th><th>Salida</th></tr></thead><tbody>' +
+        '<tr><td><strong>ISO 14001</strong></td><td>Alcance SGA</td><td>Indirecta</td><td>Cert. 3 a</td></tr>' +
+        '<tr><td><strong>SA8000</strong></td><td>Sitio físico</td><td>Central (El. 3)</td><td>SAAS 3 a</td></tr>' +
+        '<tr><td><strong>EMAS</strong></td><td>Sitio/Org.</td><td>Indirecta</td><td>Decl. UE</td></tr>' +
+        '<tr><td><strong>B Corp</strong></td><td>Entidad legal</td><td>Bloque BIA</td><td>≥ 80 pts</td></tr>' +
+        '<tr><td><strong>ISO 26000</strong></td><td>Guía</td><td>Referencia</td><td>NO cert.</td></tr>' +
+      '</tbody></table></div>';
+    }
+    if (slide.visualId === 'tornado-sensibilidad') {
+      return '<div class="visual-panel"><strong class="mono" style="color:#be123c">TORNADO · RANGO IMPACTO EN VAN (USD)</strong><div style="margin-top:10px">' +
+        [['Retención ρ',92789,100,'#be123c'],['Prima π',44185,48,'#1e3a8a'],['Tasa r',21334,23,'#0284c7'],['Inversión C₀',17000,18,'#b45309'],['Reducción Δλ',16546,18,'#047857'],['Costo C_t',7582,8,'#64748b']].map(b =>
+          '<div class="bar-row"><div class="bar-head"><span>'+b[0]+'</span><strong class="mono">USD '+b[1].toLocaleString('es-EC')+'</strong></div><div class="bar-track"><div class="bar-fill" style="width:'+b[2]+'%;background:'+b[3]+'"></div></div></div>'
+        ).join('') + '</div></div>';
+    }
+    if (slide.visualId === 'marpacifico-alternativas') {
+      return '<div class="visual-panel"><table class="data-table"><thead><tr><th>Alternativa</th><th>VAN 5 a</th><th>RBC</th><th>Caja 3 a</th></tr></thead><tbody>' +
+        '<tr><td><strong>A · SA8000 ★</strong></td><td class="mono">+$56.218,99</td><td class="mono">1,73</td><td class="mono">$72.700</td></tr>' +
+        '<tr><td><strong>B · SA8000+ISO</strong></td><td class="mono">+$68.527,12</td><td class="mono">1,65</td><td class="mono">$101.500</td></tr>' +
+        '<tr><td><strong>C · B Corp</strong></td><td class="mono" style="color:#be123c">−$32.791,10</td><td class="mono">0,40</td><td class="mono">$51.500</td></tr>' +
+      '</tbody></table></div>';
+    }
+    const metrics = slide.metrics || [];
+    return '<div class="visual-panel">' +
+      '<strong class="mono" style="font-size:10.5px;color:' + (slide.darkTheme ? '#7dd3fc' : '#1e3a8a') + '">DATOS VERIFICADOS · ' + esc(slide.chapterRef) + '</strong>' +
+      (metrics.length ? '<div class="metrics-grid">' + metrics.map(m => '<div class="metric-box"><div class="metric-label">'+esc(m.label)+'</div><div class="metric-value">'+esc(m.value)+'</div></div>').join('') + '</div>' : '') +
+      '<div style="margin-top:12px;font-size:11.5px;opacity:0.9">' + esc(slide.keyTakeaway) + '</div>' +
+    '</div>';
+  }
+
+  function renderSlideCard(slide) {
+    const block = getBlock(slide.blockId);
+    return '<section class="slide-card' + (slide.darkTheme ? ' dark' : '') + '">' +
+      '<div>' +
+        '<div class="slide-meta">' +
+          '<span>Bloque ' + block.order + ' · ' + esc(block.shortTitle) + ' · ' + esc(slide.chapterRef) + '</span>' +
+          '<span class="mono">' + String(slide.number).padStart(2,'0') + ' / 40 · ' + esc(slide.timeRangeLabel) + '</span>' +
+        '</div>' +
+        '<h1 class="slide-title">' + esc(slide.title) + '</h1>' +
+        '<p class="slide-subtitle">' + esc(slide.subtitle) + '</p>' +
+      '</div>' +
+      '<div class="slide-body">' +
+        '<div>' +
+          '<ul class="bullet-list">' + slide.bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' +
+        '</div>' +
+        renderVisual(slide) +
+      '</div>' +
+      '<div class="takeaway-bar"><strong>Idea fuerza:</strong> ' + esc(slide.keyTakeaway) + '</div>' +
+    '</section>';
+  }
+
+  function render() {
+    const root = document.getElementById('app');
+    const slide = DATA.slides[state.idx];
+    const total = state.duration || DATA.totalDurationSeconds;
+
+    if (state.tab === 'aula') {
+      root.innerHTML = '<div class="aula-wrap">' +
+        '<div class="aula-inner">' + renderSlideCard(slide) + '</div>' +
+        '<div class="aula-inner" style="display:flex;flex-direction:column;gap:10px">' +
+          renderAudioBar(true) +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">' +
+            '<span id="aula-time-label" class="mono" style="font-size:12px;color:#cbd5e1">Diapositiva ' + String(slide.number).padStart(2,'0') + ' / 40 · ' + esc(slide.timeRangeLabel) + ' · Audio ' + fmtTime(state.elapsed) + ' / ' + fmtTime(total) + '</span>' +
+            '<div class="control-group">' +
+              '<button class="btn" data-action="prev"' + (state.idx===0?' disabled':'') + '>← Anterior</button>' +
+              '<button class="btn-primary" data-action="next"' + (state.idx===DATA.slides.length-1?' disabled':'') + '>Siguiente →</button>' +
+              '<button class="btn" data-action="tab" data-val="presentacion">Salir</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+      updateAudioLiveUI();
+      return;
+    }
+
+    let content = '';
+    if (state.tab === 'presentacion') {
+      const pct = ((state.idx + 1) / DATA.slides.length) * 100;
+      content =
+        renderAudioBar(false) +
+        '<div class="control-bar">' +
+          '<div class="control-group">' +
+            '<button class="btn" data-action="prev"' + (state.idx===0?' disabled':'') + '>← Anterior</button>' +
+            '<button class="btn btn-dark" data-action="next"' + (state.idx===DATA.slides.length-1?' disabled':'') + '>Siguiente →</button>' +
+            '<select data-action="jump">' +
+              DATA.slides.map(s => '<option value="' + (s.number-1) + '"' + (s.number-1===state.idx?' selected':'') + '>' + String(s.number).padStart(2,'0') + '. ' + esc(s.title) + ' (' + esc(s.timeRangeLabel) + ')</option>').join('') +
+            '</select>' +
+          '</div>' +
+          '<div class="control-group">' +
+            '<button class="btn" data-action="dl-md">Guion .md</button>' +
+            '<button class="btn-primary" data-action="tab" data-val="aula">Proyectar (Modo Aula)</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="block-strip">' +
+          DATA.blocks.map(b => {
+            const first = DATA.slides.find(s => s.blockId === b.id);
+            return '<button class="block-btn' + (slide.blockId===b.id?' active':'') + '" data-action="goto" data-val="' + (first ? first.number-1 : 0) + '">' + b.order + '. ' + esc(b.shortTitle) + ' (' + esc(b.slideRange) + ')</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="stage-grid">' +
+          renderSlideCard(slide) +
+          '<aside class="narration-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center">' +
+              '<strong style="font-size:14px">Guion oral sincronizado</strong>' +
+              '<span class="mono" style="font-size:11px;color:#64748b">' + esc(slide.timeRangeLabel) + ' (' + slide.durationSeconds + ' s)</span>' +
+            '</div>' +
+            '<div class="slide-audio-progress"><div id="slide-audio-fill" class="slide-audio-fill"></div></div>' +
+            '<p class="narration-text">' + esc(slide.narration) + '</p>' +
+            (slide.participation ? '<div class="part-box"><strong>Participación (' + esc(slide.participation.dynamic) + '):</strong><br/>«' + esc(slide.participation.question) + '»<div style="margin-top:6px;font-size:11.5px"><em>Cierre esperado:</em> ' + esc(slide.participation.expectedCue) + '</div></div>' : '') +
+            '<div class="trans-box"><strong>Transición:</strong> «' + esc(slide.transition) + '»</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<button class="btn-primary" style="flex:1" data-action="audio-play-slide">▶ Escuchar esta diapositiva</button>' +
+              '<button class="btn" data-action="tab" data-val="guion">Ver guion .md</button>' +
+            '</div>' +
+          '</aside>' +
+        '</div>';
+    } else if (state.tab === 'indice') {
+      content = '<h2 style="margin:0 0 14px">Índice de 40 Diapositivas · Audio Sincronizado (' + fmtTime(total) + ')</h2>' +
+        '<div class="index-grid">' +
+          DATA.slides.map(s => '<button class="index-card' + (s.number-1===state.idx?' current':'') + '" data-action="goto-pres" data-val="' + (s.number-1) + '">' +
+            '<div class="mono" style="font-size:11px;color:#1e3a8a;font-weight:700">' + String(s.number).padStart(2,'0') + ' · ' + esc(s.timeRangeLabel) + ' (' + s.durationSeconds + ' s)' + (s.participation ? ' · ★ Pregunta' : '') + '</div>' +
+            '<div style="font-weight:700;font-size:13px;margin:4px 0">' + esc(s.title) + '</div>' +
+            '<div style="font-size:11.5px;color:#64748b">' + esc(s.chapterRef) + '</div>' +
+          '</button>').join('') +
+        '</div>';
+    } else if (state.tab === 'guion') {
+      content = '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">' +
+        '<div><h2 style="margin:0">Guion de Narración en Markdown (.md)</h2>' +
+        '<div class="mono" style="font-size:12px;color:#64748b">40 diapositivas · ' + fmtTime(total) + ' min · ' + DATA.totalWordCount + ' palabras · ' + DATA.totalParticipationCount + ' preguntas</div></div>' +
+        '<div class="control-group"><button class="btn" data-action="copy-md">Copiar .md</button><button class="btn-primary" data-action="dl-md">Descargar .md</button></div>' +
+      '</div>' +
+      '<pre class="md-code">' + esc(DATA.markdownScript) + '</pre>';
+    }
+
+    root.innerHTML =
+      '<header><div class="topbar">' +
+        '<button class="brand" data-action="tab" data-val="presentacion">Unidad Temática 3</button>' +
+        '<nav>' +
+          [['presentacion','Presentación'],['indice','Índice 40'],['guion','Guion .md'],['aula','Modo Aula']].map(t =>
+            '<button class="' + (state.tab===t[0]?'active':'') + '" data-action="tab" data-val="' + t[0] + '">' + t[1] + '</button>'
+          ).join('') +
+        '</nav>' +
+        '<button class="btn-primary" data-action="dl-md">Descargar Guion .md</button>' +
+      '</div></header>' +
+      '<main>' + content + '</main>' +
+      '<footer><div class="footer-inner">' +
+        '<span>Unidad Temática 3: Certificaciones y Auditorías Sociales · Audio sincronizado (40 diapositivas · ' + fmtTime(total) + ')</span>' +
+        '<span class="mono">Espacio: Reproducir/Pausar · ← / →: Cambiar lámina sincronizada</span>' +
+      '</div></footer>';
+    updateAudioLiveUI();
+  }
+
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const act = el.getAttribute('data-action');
+    const val = el.getAttribute('data-val');
+    if (act === 'tab') { state.tab = val; render(); }
+    else if (act === 'prev' && state.idx > 0) { seekToSlide(state.idx - 1, false); }
+    else if (act === 'next' && state.idx < DATA.slides.length - 1) { seekToSlide(state.idx + 1, false); }
+    else if (act === 'goto') { seekToSlide(Number(val), false); }
+    else if (act === 'goto-pres') { state.tab = 'presentacion'; seekToSlide(Number(val), false); }
+    else if (act === 'audio-toggle') { toggleAudioPlay(); }
+    else if (act === 'audio-replay-slide') { seekToSlide(state.idx, true); }
+    else if (act === 'audio-play-slide') { seekToSlide(state.idx, true); }
+    else if (act === 'audio-sync') { state.syncEnabled = !state.syncEnabled; render(); }
+    else if (act === 'audio-mute') { state.muted = !state.muted; audio.muted = state.muted; render(); }
+    else if (act === 'audio-pick') { filePicker.click(); }
+    else if (act === 'dl-md') { downloadMd(); }
+    else if (act === 'copy-md') { copyMd(); }
+    else if (act === 'lab-w') { state.labWeight = val; render(); }
+    else if (act === 'cron-reset') { state.cronbachIds = [1,2,3,4,5,6]; render(); }
+    else if (act === 'cron-drop4') { state.cronbachIds = [1,2,3,5,6]; render(); }
+    else if (act === 'exam-sec') { state.examSec = val; render(); }
+    else if (act === 'exam-q') { state.examIdxA = Number(val); render(); }
+    else if (act === 'exam-a') { state.examAnsA[el.getAttribute('data-id')] = val; render(); }
+    else if (act === 'exam-b') { state.examAnsB[el.getAttribute('data-id')] = (val === 'true'); render(); }
+  });
+
+  document.addEventListener('change', (e) => {
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const act = el.getAttribute('data-action');
+    if (act === 'jump') { seekToSlide(Number(el.value), false); }
+    else if (act === 'audio-rate') {
+      state.rate = Number(el.value) || 1;
+      audio.playbackRate = state.rate;
+      render();
+    } else if (act === 'lab-preset') {
+      const p = DATA.econPresets.find(x => x.id === el.value);
+      if (p) { state.labPreset = p.id; state.labPi = p.piPct; state.labRho = p.rhoPct; render(); }
+    } else if (act === 'cron-toggle') {
+      const id = Number(el.getAttribute('data-val'));
+      if (state.cronbachIds.includes(id)) {
+        if (state.cronbachIds.length > 2) state.cronbachIds = state.cronbachIds.filter(x => x !== id);
+      } else {
+        state.cronbachIds = state.cronbachIds.concat([id]).sort((a,b) => a - b);
+      }
+      render();
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const act = el.getAttribute('data-action');
+    if (act === 'audio-seek') {
+      const t = Number(el.value);
+      audio.currentTime = t;
+      state.elapsed = t;
+      if (state.syncEnabled) {
+        const targetIdx = findSlideIndexForTime(t);
+        if (targetIdx !== state.idx) {
+          state.idx = targetIdx;
+          render();
+          return;
+        }
+      }
+      updateAudioLiveUI();
+    }
+    else if (act === 'lab-pi') { state.labPi = Number(el.value); render(); }
+    else if (act === 'lab-rho') { state.labRho = Number(el.value); render(); }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
+      e.preventDefault();
+      toggleAudioPlay();
+    }
+    else if (e.key === 'ArrowRight' && state.idx < DATA.slides.length - 1) { seekToSlide(state.idx + 1, false); }
+    else if (e.key === 'ArrowLeft' && state.idx > 0) { seekToSlide(state.idx - 1, false); }
+    else if (e.key === 'Escape' && state.tab === 'aula') { state.tab = 'presentacion'; render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
