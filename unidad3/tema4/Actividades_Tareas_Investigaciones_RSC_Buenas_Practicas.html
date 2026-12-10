@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Actividades, Tareas e Investigaciones — RSC y Seguridad Industrial (Unidad 3)</title>
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #163A63;
+    --teal: #0F766E;
+    --teal-soft: #CCFBF1;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --indigo: #4338CA;
+    --crimson: #B91C1C;
+    --crimson-soft: #FEE2E2;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #CBD5E1;
+    --shadow: 0 6px 22px rgba(11, 31, 58, 0.08);
+  }
+  body.dark {
+    --bg: #0B1220;
+    --card: #131E33;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --border: #26354D;
+    --teal-soft: rgba(20, 184, 166, 0.16);
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --crimson-soft: rgba(239, 68, 68, 0.18);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+  }
+  a { color: inherit; }
+
+  /* TOP NAV */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: #081629; color: #F8FAFC; border-bottom: 2px solid var(--teal);
+    padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .tb-brand { display: flex; align-items: center; gap: 12px; }
+  .tb-pill { background: var(--amber); color: #FFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; letter-spacing: 0.6px; }
+  .tb-title { font-weight: 800; font-size: 15px; }
+  .tb-sub { font-size: 11.5px; color: #93C5FD; }
+  .tb-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tb-btn {
+    background: rgba(255,255,255,0.10); color: #FFF; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 7px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .tb-btn:hover { background: var(--navy-mid); border-color: #38BDF8; }
+  .tb-btn.cta { background: linear-gradient(135deg, #0F766E, #14B8A6); border-color: #5EEAD4; }
+  .tb-btn.cta:hover { filter: brightness(1.1); }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(130deg, #081629 0%, #0F2A4A 58%, #0F5E59 100%);
+    color: #FFFFFF; border-radius: 16px; padding: 28px 32px; border-left: 7px solid var(--amber);
+    box-shadow: var(--shadow); margin-bottom: 22px;
+  }
+  .hero-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 1px; color: #FDE68A; text-transform: uppercase; }
+  .hero h1 { margin: 6px 0 10px; font-size: 27px; line-height: 1.22; }
+  .hero p { margin: 0 0 16px; color: #E2E8F0; max-width: 920px; font-size: 14.5px; }
+  .hero-url-box {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px;
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .hero-url-text { font-family: Consolas, monospace; font-size: 12.2px; color: #93C5FD; word-break: break-all; }
+  .hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-btn {
+    padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 800; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 7px; border: 1px solid transparent; cursor: pointer;
+  }
+  .hero-btn.primary { background: var(--amber); color: #FFF; box-shadow: 0 4px 14px rgba(217,119,6,0.35); }
+  .hero-btn.primary:hover { filter: brightness(1.08); }
+  .hero-btn.secondary { background: rgba(255,255,255,0.12); color: #FFF; border-color: rgba(255,255,255,0.28); }
+  .hero-btn.secondary:hover { background: rgba(255,255,255,0.22); }
+
+  /* KPI + PROGRESS STRIP */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px;
+    box-shadow: var(--shadow); transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .kpi-card.kpi-click { cursor: pointer; }
+  .kpi-card.kpi-click:hover { transform: translateY(-2px); border-color: var(--teal); }
+  .kpi-num { font-size: 25px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+  body.dark .kpi-num { color: #38BDF8; }
+  .kpi-lbl { font-size: 12.2px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .progress-bar-wrap { margin-top: 8px; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0F766E, #14B8A6, #D97706); transition: width 0.3s ease; }
+
+  /* FILTER TOOLBAR */
+  .filter-panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    margin-bottom: 24px; box-shadow: var(--shadow);
+  }
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .filter-row:last-child { margin-bottom: 0; }
+  .search-input {
+    flex: 1; min-width: 240px; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 13.5px;
+  }
+  .pill {
+    padding: 5.5px 11px; border-radius: 99px; font-size: 11.8px; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .pill .pill-sub { font-size: 10.2px; font-weight: 600; opacity: 0.78; }
+  .pill:hover { border-color: var(--teal); }
+  .pill.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+  body.dark .pill.active { background: var(--teal); border-color: #5EEAD4; }
+  .filter-count { font-size: 12px; color: var(--muted); font-weight: 700; margin-left: auto; }
+  .reset-btn {
+    background: var(--amber); color: #FFF; border: none; border-radius: 8px;
+    padding: 7px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .reset-btn:hover { filter: brightness(1.08); }
+  .copy-link-btn {
+    background: var(--navy); color: #FFF; border: 1px solid var(--navy); border-radius: 8px;
+    padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .copy-link-btn:hover { background: var(--teal); border-color: var(--teal); }
+
+  /* LIVE LOCATOR BOX (PDF + CLASE INTERACTIVA FOR ACTIVE TAB) */
+  .locator-panel {
+    margin-top: 12px; padding: 12px 15px; border-radius: 10px;
+    background: linear-gradient(90deg, rgba(11,31,58,0.05), rgba(15,118,110,0.07));
+    border: 1px solid var(--border); border-left: 5px solid var(--teal);
+  }
+  body.dark .locator-panel { background: rgba(15, 118, 110, 0.14); }
+  .loc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .loc-title { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+  body.dark .loc-title { color: #FDE68A; }
+  .route-code {
+    font-family: Consolas, monospace; font-size: 11.8px; background: var(--card);
+    padding: 2.5px 8px; border-radius: 6px; border: 1px solid var(--border); color: var(--navy); font-weight: 700;
+  }
+  body.dark .route-code { color: #7DD3FC; }
+  .loc-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; }
+  .loc-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
+    font-size: 12.4px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .loc-box-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
+  .loc-box-lbl.pdf { color: var(--crimson); }
+  body.dark .loc-box-lbl.pdf { color: #FCA5A5; }
+  .loc-box-lbl.cls { color: var(--teal); }
+  body.dark .loc-box-lbl.cls { color: #5EEAD4; }
+  .loc-box-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+
+  .empty-state {
+    display: none; text-align: center; padding: 36px 24px; margin: 16px 0 28px;
+    background: var(--card); border: 2px dashed var(--border); border-radius: 14px;
+  }
+  .empty-state h3 { margin: 0 0 8px; color: var(--navy); font-size: 18px; }
+  body.dark .empty-state h3 { color: #F8FAFC; }
+  .empty-state p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
+
+  /* SECTION HEADERS */
+  .sec-block { margin-bottom: 34px; }
+  .sec-header {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    border-bottom: 2.5px solid var(--navy); padding-bottom: 8px; margin-bottom: 16px;
+  }
+  body.dark .sec-header { border-bottom-color: var(--teal); }
+  .sec-header h2 { margin: 0; font-size: 21px; color: var(--navy); }
+  body.dark .sec-header h2 { color: #F8FAFC; }
+  .sec-header p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* CARDS */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(540px, 1fr)); gap: 15px; }
+  @media (max-width: 620px) { .cards-grid { grid-template-columns: 1fr; } }
+
+  .item-card {
+    background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--teal);
+    border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 9px; transition: transform 0.15s ease, opacity 0.2s ease;
+  }
+  .item-card:hover { transform: translateY(-2px); }
+  .item-card.task-variant { border-left-color: var(--navy-mid); }
+  .item-card.project-variant { border-left-color: var(--amber); }
+  .item-card.eval-variant { border-left-color: var(--indigo); }
+  .item-card.is-done { opacity: 0.76; border-left-color: #16A34A; }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .card-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge { font-size: 11px; font-weight: 800; padding: 2.5px 8px; border-radius: 6px; letter-spacing: 0.2px; }
+  .code-badge { background: var(--teal); color: #FFF; }
+  .task-badge { background: var(--navy); color: #FFF; }
+  .proj-badge { background: var(--amber); color: #FFF; }
+  .q-badge { background: #7C3AED; color: #FFF; }
+  .cap-badge { background: #E0F2FE; color: #0369A1; }
+  body.dark .cap-badge { background: rgba(56,189,248,0.18); color: #7DD3FC; }
+  .meta-badge { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+  .level-badge { background: var(--amber-soft); color: #92400E; }
+  body.dark .level-badge { color: #FDE68A; }
+  .weight-badge { background: #DCFCE7; color: #166534; }
+  body.dark .weight-badge { background: rgba(34,197,94,0.18); color: #86EFAC; }
+  .oe-badge { background: #EEF2FF; color: #3730A3; }
+  body.dark .oe-badge { background: rgba(99,102,241,0.22); color: #C7D2FE; }
+
+  /* PER-CARD EXACT LOCATION STRIP */
+  .loc-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+  .loc-chip {
+    font-size: 11.4px; font-weight: 700; padding: 3.5px 9px; border-radius: 6px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .pdf-chip { background: var(--crimson-soft); color: var(--crimson); border: 1px solid rgba(185,28,28,0.25); }
+  body.dark .pdf-chip { color: #FCA5A5; border-color: rgba(252,165,165,0.3); }
+  .pdf-chip:hover { filter: brightness(0.95); text-decoration: underline; }
+  .class-chip { background: rgba(15, 118, 110, 0.10); color: var(--teal); border: 1px solid rgba(15,118,110,0.25); }
+  body.dark .class-chip { background: rgba(20, 184, 166, 0.16); color: #5EEAD4; border-color: rgba(94,234,212,0.3); }
+
+  .done-toggle {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap;
+    background: var(--bg); padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border);
+  }
+  .done-toggle input { width: 15px; height: 15px; accent-color: #16A34A; cursor: pointer; }
+
+  .item-card h3 { margin: 0; font-size: 16px; color: var(--navy); line-height: 1.3; }
+  body.dark .item-card h3 { color: #F8FAFC; }
+  .card-desc { margin: 0; font-size: 13.4px; color: var(--text); }
+  .evidence-box, .checkpoint-box {
+    font-size: 12.6px; padding: 9px 12px; border-radius: 8px;
+    background: var(--teal-soft); border-left: 3.5px solid var(--teal); color: var(--text);
+  }
+  .checkpoint-box { background: var(--amber-soft); border-left-color: var(--amber); }
+
+  .card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 4px; }
+  .gh-btn {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5.5px 10.5px; border-radius: 7px;
+    font-size: 12px; font-weight: 700; text-decoration: none;
+    background: var(--bg); color: var(--navy); border: 1px solid var(--border);
+  }
+  body.dark .gh-btn { color: #E2E8F0; }
+  .gh-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .gh-btn.primary { background: var(--navy); color: #FFF; border-color: var(--navy); }
+  body.dark .gh-btn.primary { background: var(--teal); border-color: #5EEAD4; }
+  .gh-btn.primary:hover { filter: brightness(1.12); color: #FFF; }
+  .gh-btn.pdf-btn { background: var(--crimson-soft); color: var(--crimson); border-color: rgba(185,28,28,0.28); }
+  body.dark .gh-btn.pdf-btn { color: #FCA5A5; border-color: rgba(252,165,165,0.3); }
+
+  /* RESEARCH BOX */
+  .research-box {
+    background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--amber);
+    border-radius: 14px; padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .research-box h3 { margin: 0 0 8px; font-size: 18px; color: var(--navy); }
+  body.dark .research-box h3 { color: #FDE68A; }
+  .pico-quote {
+    background: var(--bg); border-left: 4px solid var(--navy); padding: 12px 16px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; margin: 12px 0;
+  }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0; }
+  .res-mini { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; font-size: 12.8px; }
+  .res-mini strong { display: block; margin-bottom: 4px; color: var(--navy); }
+  body.dark .res-mini strong { color: #7DD3FC; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.8px; background: var(--card); }
+  th { background: var(--navy); color: #FFF; text-align: left; padding: 9px 12px; font-weight: 700; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  /* PARTICIPATION QUESTIONS */
+  .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 13px; }
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid #7C3AED;
+    border-radius: 11px; padding: 14px 16px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .q-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .q-text { margin: 0; font-size: 13.8px; font-weight: 700; color: var(--text); }
+  .q-foot { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .q-cue { font-size: 12px; color: var(--muted); font-style: italic; }
+
+  .hidden-item { display: none !important; }
+
+  footer {
+    margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border);
+    font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  @media print {
+    .topbar, .filter-panel, .hero-cta-row { display: none !important; }
+    .container { padding: 0; }
+    .item-card, .research-box, .q-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-brand">
+    <span class="tb-pill">UNIDAD TEMÁTICA 3</span>
+    <div>
+      <div class="tb-title">Guía de Actividades, Tareas e Investigaciones</div>
+      <div class="tb-sub">Responsabilidad Social y Corporativa · Ing. en Seguridad Industrial (Ecuador)</div>
+    </div>
+  </div>
+  <div class="tb-actions">
+    <a class="tb-btn cta" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html" target="_blank" rel="noopener">🎧 Clase Sincronizada (GitHub) ↗</a>
+    <a class="tb-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf" target="_blank" rel="noopener">📄 PDF Completo (66 págs.) ↗</a>
+    <button class="tb-btn" onclick="toggleTheme()" id="themeBtn">🌙 Oscuro</button>
+    <button class="tb-btn" onclick="window.print()">🖨 Imprimir</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-kicker">PORTAL ESTUDIANTIL · REFERENCIA CRUZADA PDF (66 PÁGS.) + CLASE INTERACTIVA EN GITHUB</div>
+    <h1>Actividades, Tareas, Talleres e Investigación Aplicada</h1>
+    <p>
+      Aquí están consolidadas <strong>todas las actividades formativas, tareas guiadas, talleres cuantitativos, datasets de laboratorio, el protocolo de investigación aplicada, los entregables del proyecto final y las evaluaciones</strong> del Tema 4. Cada pestaña y cada tarjeta indica exactamente <strong>en qué página del PDF</strong> y <strong>en qué capítulo, simulador o escena de audio de la Clase Interactiva Sincronizada</strong> se encuentra el contenido.
+    </p>
+    <div class="hero-url-box">
+      <span class="hero-url-text">🔗 Clase Interactiva en GitHub: https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html</span>
+      <a class="hero-btn secondary" style="padding:5px 11px;font-size:12px" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html" target="_blank" rel="noopener">Abrir página principal ↗</a>
+    </div>
+    <div class="hero-cta-row">
+      <a class="hero-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html" target="_blank" rel="noopener">▶ Iniciar Clase con Audio (19:16) ↗</a>
+      <a class="hero-btn secondary" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf" target="_blank" rel="noopener">📄 Abrir PDF Completo (66 págs.) ↗</a>
+      <a class="hero-btn secondary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs" target="_blank" rel="noopener">🧮 Simuladores (ROP · AHP · DiD · ITV) ↗</a>
+      <a class="hero-btn secondary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-quiz" target="_blank" rel="noopener">🎯 Autoevaluación OE1–OE6 (12 ítems) ↗</a>
+      <a class="hero-btn secondary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-rubric" target="_blank" rel="noopener">📋 Rúbrica Proyecto Final ↗</a>
+    </div>
+  </section>
+
+  <!-- KPI & PROGRESS STRIP -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-num" id="progressPct">0%</div>
+      <div class="kpi-lbl" id="progressLbl">0 / 26 tareas completadas (guardado local)</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+    </div>
+    <div class="kpi-card kpi-click" onclick="jumpToCat('actividades')" title="Filtrar Actividades">
+      <div class="kpi-num">12</div>
+      <div class="kpi-lbl">Actividades (PDF págs. 7–57 · C1–C13)</div>
+    </div>
+    <div class="kpi-card kpi-click" onclick="jumpToCat('tareas')" title="Filtrar Tareas y Talleres">
+      <div class="kpi-num">7</div>
+      <div class="kpi-lbl">Tareas, taller, Python y datasets (PDF págs. 25–65)</div>
+    </div>
+    <div class="kpi-card kpi-click" onclick="jumpToCat('investigacion')" title="Filtrar Investigación y Proyecto Final">
+      <div class="kpi-num">60% + 40%</div>
+      <div class="kpi-lbl">Investigación/Proyecto (PDF p. 45–53) y Examen (p. 56)</div>
+    </div>
+    <div class="kpi-card kpi-click" onclick="jumpToCat('preguntas')" title="Filtrar Preguntas en Aula">
+      <div class="kpi-num">11</div>
+      <div class="kpi-lbl">Preguntas en aula (Escenas 3–37 con audio)</div>
+    </div>
+  </section>
+
+  <!-- FILTER PANEL WITH INDEPENDENT URL HASHES + LIVE PDF & CLASS LOCATOR -->
+  <section class="filter-panel">
+    <div class="filter-row">
+      <input type="search" id="searchInput" class="search-input" placeholder="Buscar por caso (Alcoa, TextilSur, Anditec, MinerSub, ConstraAndes...), página PDF, capítulo o tema..." oninput="applyFilters(false)">
+      <span class="filter-count" id="visibleCount">Mostrando todo el catálogo</span>
+      <button class="reset-btn" id="resetFiltersBtn" style="display:none" onclick="resetAllFilters()">↺ Limpiar filtros</button>
+    </div>
+
+    <div class="filter-row" id="catRow">
+      <strong style="font-size:12px;color:var(--muted)">Categoría:</strong>
+      <a class="pill active" href="#todas" data-val="all" title="PDF págs. 1–66 | Clase Interactiva: C1–C15 y Escenas 1–40" onclick="return navTab(event, 'cat', 'all')">Todas <span class="pill-sub">(p. 1–66)</span></a>
+      <a class="pill" href="#actividades" data-val="actividades" title="PDF págs. 7–57 | Clase Interactiva: C1–C13" onclick="return navTab(event, 'cat', 'actividades')">Actividades (12) <span class="pill-sub">p. 7–57 · C1–C13</span></a>
+      <a class="pill" href="#tareas" data-val="tareas" title="PDF págs. 25–43, 62–65 | Clase Interactiva: C6–C10, C15 y Simuladores" onclick="return navTab(event, 'cat', 'tareas')">Tareas y Talleres (7) <span class="pill-sub">p. 25–65 · C6–C15</span></a>
+      <a class="pill" href="#investigacion" data-val="investigacion" title="PDF págs. 45–53, 60 | Clase Interactiva: C11–C12, C14 y Rúbrica" onclick="return navTab(event, 'cat', 'investigacion')">Investigación y Proyecto <span class="pill-sub">p. 45–53 · C11–C12</span></a>
+      <a class="pill" href="#evaluacion" data-val="evaluacion" title="PDF págs. 52–66 | Clase Interactiva: Simuladores, Quiz, Rúbrica" onclick="return navTab(event, 'cat', 'evaluacion')">Evaluaciones y Labs <span class="pill-sub">p. 52–66 · LAB/TEST</span></a>
+      <a class="pill" href="#preguntas" data-val="preguntas" title="PDF Caps. 1–15 | Clase Interactiva: Director de Clase (Escenas 3–37)" onclick="return navTab(event, 'cat', 'preguntas')">Preguntas Aula (11) <span class="pill-sub">Esc. 3–37</span></a>
+    </div>
+
+    <div class="filter-row" id="subFilterRow">
+      <strong style="font-size:12px;color:var(--muted)">Fase:</strong>
+      <a class="pill phase-pill active" href="#todas-fases" data-val="all" onclick="return navTab(event, 'phase', 'all')">Todas</a>
+      <a class="pill phase-pill" href="#fase1" data-val="f1" title="PDF págs. 4–24 | Clase Interactiva: C1–C5 y Escenas 1–19" onclick="return navTab(event, 'phase', 'f1')">Fase 1 (C1–C5) <span class="pill-sub">p. 4–24 · Esc. 1–19</span></a>
+      <a class="pill phase-pill" href="#fase2" data-val="f2" title="PDF págs. 25–44 | Clase Interactiva: C6–C10 y Escenas 20–29" onclick="return navTab(event, 'phase', 'f2')">Fase 2 (C6–C10) <span class="pill-sub">p. 25–44 · Esc. 20–29</span></a>
+      <a class="pill phase-pill" href="#fase3" data-val="f3" title="PDF págs. 45–66 | Clase Interactiva: C11–C15 y Escenas 30–40" onclick="return navTab(event, 'phase', 'f3')">Fase 3 (C11–C15) <span class="pill-sub">p. 45–66 · Esc. 30–40</span></a>
+    </div>
+
+    <div class="filter-row" id="oeFilterRow">
+      <strong style="font-size:12px;color:var(--muted)">Objetivo (Bloom):</strong>
+      <a class="pill oe-pill active" href="#todos-oe" data-val="all" onclick="return navTab(event, 'oe', 'all')">Todos OE</a>
+      <a class="pill oe-pill" href="#oe1" data-val="OE1" title="PDF p. 7–11, 25, 50 | Clase: C1–C2, C6, C12, Quiz 1–2" onclick="return navTab(event, 'oe', 'OE1')">OE1 <span class="pill-sub">p. 7–11 · C1–C2</span></a>
+      <a class="pill oe-pill" href="#oe2" data-val="OE2" title="PDF p. 8–14, 49–50 | Clase: C2–C3, C11–C12, Quiz 3–4" onclick="return navTab(event, 'oe', 'OE2')">OE2 <span class="pill-sub">p. 12–14 · C3</span></a>
+      <a class="pill oe-pill" href="#oe3" data-val="OE3" title="PDF p. 14, 36, 53–57 | Clase: C3, C8, C13, LAB ITV" onclick="return navTab(event, 'oe', 'OE3')">OE3 <span class="pill-sub">p. 14, 54–57 · ITV</span></a>
+      <a class="pill oe-pill" href="#oe4" data-val="OE4" title="PDF p. 15–16, 21, 25–43, 62 | Clase: C4–C10, LAB ROP" onclick="return navTab(event, 'oe', 'OE4')">OE4 <span class="pill-sub">p. 15, 25–43 · ROP</span></a>
+      <a class="pill oe-pill" href="#oe5" data-val="OE5" title="PDF p. 16–21, 29–30, 63–64 | Clase: C4–C5, C7, LAB AHP" onclick="return navTab(event, 'oe', 'OE5')">OE5 <span class="pill-sub">p. 16–18, 29, 63 · AHP</span></a>
+      <a class="pill oe-pill" href="#oe6" data-val="OE6" title="PDF p. 17, 23, 31–32, 45–49, 62–64 | Clase: C4–C5, C7, C11, LAB DiD" onclick="return navTab(event, 'oe', 'OE6')">OE6 <span class="pill-sub">p. 17, 31, 45–49 · DiD</span></a>
+    </div>
+
+    <!-- DYNAMIC EXACT LOCATION PANEL FOR ACTIVE TAB -->
+    <div class="locator-panel" id="locatorPanel">
+      <div class="loc-head">
+        <span class="loc-title" id="locHeading">📍 Ubicación exacta: Todo el catálogo (40 elementos)</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <code class="route-code" id="activeRouteCode">#todas</code>
+          <button class="copy-link-btn" id="copyRouteBtn" onclick="copyCurrentTabUrl()">📋 Copiar enlace de esta pestaña</button>
+        </div>
+      </div>
+      <div class="loc-rows">
+        <div class="loc-box">
+          <span class="loc-box-lbl pdf">📄 Dónde está en el PDF (Material Didáctico · 66 págs.)</span>
+          <div id="locPdfText">Págs. 1–66 (Portada/Mapa p. 1–3 · Fase 1 p. 4–24 · Fase 2 p. 25–44 · Fase 3 p. 45–66)</div>
+          <div class="loc-box-actions">
+            <a class="gh-btn pdf-btn" id="locPdfLink" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=1" target="_blank" rel="noopener">📄 Abrir PDF en esta sección ↗</a>
+          </div>
+        </div>
+        <div class="loc-box">
+          <span class="loc-box-lbl cls">🎧 Dónde está en Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas</span>
+          <div id="locClassText">Menú lateral completo (Inicio, C1–C15, Simuladores, Quiz, Rúbrica, Galería y Glosario) · Escenas 1–40 (00:00–19:16)</div>
+          <div class="loc-box-actions">
+            <a class="gh-btn primary" id="locClassLink" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html" target="_blank" rel="noopener">🎧 Abrir esta ubicación en Clase Interactiva (GitHub) ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPTY STATE NOTICE WHEN COMBINED FILTERS RETURN 0 RESULTS -->
+  <div class="empty-state" id="emptyStateBox">
+    <h3>No hay resultados para esta combinación exacta de filtros</h3>
+    <p id="emptyStateHint">Prueba quitar el filtro de Fase u Objetivo (OE) para ver todos los elementos de esta categoría.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="reset-btn" onclick="resetSubFilters()">Ver toda la categoría seleccionada</button>
+      <button class="gh-btn" onclick="resetAllFilters()">↺ Mostrar todo el catálogo (40)</button>
+    </div>
+  </div>
+
+  <!-- SECTION 1: ACTIVITIES -->
+  <section class="sec-block" id="sec-actividades">
+    <div class="sec-header">
+      <div>
+        <h2>1. Actividades Formativas de Aula y Asincrónicas (Portafolio OE1–OE6)</h2>
+        <p>PDF: <strong>págs. 7, 11, 12–14, 18, 23, 36, 39, 43, 49, 53 y 57</strong> · Clase Interactiva: <strong>Capítulos C1–C13 y Escenas 4–36</strong>.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=9" target="_blank" rel="noopener">📄 Tabla Alineación PDF pág. 9 ↗</a>
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-2" target="_blank" rel="noopener">📖 Abrir Cap. 2 en GitHub ↗</a>
+      </div>
+    </div>
+    <div class="cards-grid">
+      
+  <article class="item-card" data-cat="actividades" data-phase="f1" data-oes="OE1" data-search="actividad 1.1 cap. 1 pág. 7 (cap. 1: págs. 4–7) menú c1 (introducción) · escena 4 (01:36) del titular a la estructura del problema (siniestralidad juvenil en ecuador) con el artículo de la hora (2026) (+22.000 accidentes laborales en 2024; +51 % de sobresiniestralidad en hombres de 15–24 años) y el decreto ejecutivo 255 a la vista, construyan un cuadro de dos columnas: (1) factores de exposición que explican la sobresiniestralidad juvenil y (2) instrumentos del nuevo reglamento de sst que actúan sobre cada factor. al menos cuatro pares factor–instrumento fundamentados, incluyendo obligatoriamente uno formativo (inducción y capacitación gratuita antes de la exposición al puesto). oe1">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 1.1</span>
+        <span class="badge cap-badge">Cap. 1</span>
+        <span class="badge meta-badge">⏱ 15 min</span>
+        <span class="badge meta-badge">👥 Pares · Presencial</span>
+        <span class="badge oe-badge">OE1</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-1-1" onchange="toggleDone('act-1-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=7" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 7 (Cap. 1: págs. 4–7)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C1 (Introducción) · Escena 4 (01:36)</span>
+  </div>
+    <h3>Del titular a la estructura del problema (Siniestralidad juvenil en Ecuador)</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Con el artículo de La Hora (2026) (+22.000 accidentes laborales en 2024; +51 % de sobresiniestralidad en hombres de 15–24 años) y el Decreto Ejecutivo 255 a la vista, construyan un cuadro de dos columnas: (1) factores de exposición que explican la sobresiniestralidad juvenil y (2) instrumentos del nuevo Reglamento de SST que actúan sobre cada factor.</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Al menos cuatro pares factor–instrumento fundamentados, incluyendo obligatoriamente uno formativo (inducción y capacitación gratuita antes de la exposición al puesto).</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-1" target="_blank" rel="noopener">📖 Cap. 1 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=4" target="_blank" rel="noopener">🎧 Escena 4 (01:36) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=7" target="_blank" rel="noopener">📄 PDF Pág. 7 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f1" data-oes="OE1" data-search="actividad 2.1 cap. 2 pág. 11 (cap. 2: págs. 8–11) menú c2 (objetivos) · escena 6 (02:35) desagregar una buena práctica: caso alcoa (paul o’neill) a partir del caso real alcoa (1987–2000; duhigg, 2012), completa un cuadro de cinco filas: problema inicial, práctica (mecanismo operativo), evidencia (indicador y magnitud), contexto facilitador y condición de transferencia a una pyme industrial ecuatoriana de 80 trabajadores. cuadro de 5 componentes donde la caída de 1,86 a 0,2 días perdidos/100 trab. esté clasificada como evidencia (no como práctica) e incluya al menos una condición explícita de transferencia (p. ej., autoridad directiva). oe1">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 2.1</span>
+        <span class="badge cap-badge">Cap. 2</span>
+        <span class="badge meta-badge">⏱ 20 min</span>
+        <span class="badge meta-badge">👥 Individual · Sincrónica</span>
+        <span class="badge oe-badge">OE1</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-2-1" onchange="toggleDone('act-2-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=11" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 11 (Cap. 2: págs. 8–11)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C2 (Objetivos) · Escena 6 (02:35)</span>
+  </div>
+    <h3>Desagregar una buena práctica: Caso Alcoa (Paul O’Neill)</h3>
+    <p class="card-desc"><strong>Consigna:</strong> A partir del caso real Alcoa (1987–2000; Duhigg, 2012), completa un cuadro de cinco filas: problema inicial, práctica (mecanismo operativo), evidencia (indicador y magnitud), contexto facilitador y condición de transferencia a una PYME industrial ecuatoriana de 80 trabajadores.</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Cuadro de 5 componentes donde la caída de 1,86 a 0,2 días perdidos/100 trab. esté clasificada como evidencia (no como práctica) e incluya al menos una condición explícita de transferencia (p. ej., autoridad directiva).</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-2" target="_blank" rel="noopener">📖 Cap. 2 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=6" target="_blank" rel="noopener">🎧 Escena 6 (02:35) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=11" target="_blank" rel="noopener">📄 PDF Pág. 11 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f1" data-oes="OE2" data-search="actividad 3.0 cap. 3 págs. 9 y 12–14 (cap. 3) menú c3 (marco teórico) · escena 10 (04:31) matriz comparativa nacional–internacional (alcoa · lundin gold · florecuador) construye la matriz comparativa entre el referente internacional (alcoa) y los dos casos ecuatorianos ancla (lundin gold – fruta del norte y floricultura certificada florecuador 4.0), analizando mecanismo operativo, contexto institucional y condiciones de transferibilidad. matriz completa con justificación analítica en cada celda y detección explícita de al menos una condición de contexto que bloquea la copia mimética directa. oe2">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 3.0</span>
+        <span class="badge cap-badge">Cap. 3</span>
+        <span class="badge meta-badge">⏱ 25 min</span>
+        <span class="badge meta-badge">👥 Individual / Pares · Híbrida</span>
+        <span class="badge oe-badge">OE2</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-3-0" onchange="toggleDone('act-3-0', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=12" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 9 y 12–14 (Cap. 3)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C3 (Marco teórico) · Escena 10 (04:31)</span>
+  </div>
+    <h3>Matriz comparativa nacional–internacional (Alcoa · Lundin Gold · FlorEcuador)</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Construye la matriz comparativa entre el referente internacional (Alcoa) y los dos casos ecuatorianos ancla (Lundin Gold – Fruta del Norte y floricultura certificada FlorEcuador 4.0), analizando mecanismo operativo, contexto institucional y condiciones de transferibilidad.</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Matriz completa con justificación analítica en cada celda y detección explícita de al menos una condición de contexto que bloquea la copia mimética directa.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-3" target="_blank" rel="noopener">📖 Cap. 3 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=10" target="_blank" rel="noopener">🎧 Escena 10 (04:31) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=12" target="_blank" rel="noopener">📄 PDF Pág. 12 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f1" data-oes="OE3" data-search="actividad 3.1 cap. 3 pág. 14 (cap. 3: págs. 12–14) menú c3 + lab auditor itv · escena 12 (05:25) auditoría de señales de lavado verde (greenwashing) revisen dos comunicaciones reales: (a) la descripción de florecuador 4.0 con auditoría de tercera parte (bureau veritas) y (b) una campaña corporativa de «empresa verde» autodeclarada provista por el docente. apliquen ≥ 4 señales de delmas y burbano (2011): desempeño vs. comunicación, verificación externa, selectividad informativa y especificidad de datos. cuadro señal a señal con cita del dato que activa o desactiva cada señal y veredicto diferenciado en una frase por comunicación. oe3">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 3.1</span>
+        <span class="badge cap-badge">Cap. 3</span>
+        <span class="badge meta-badge">⏱ 25 min</span>
+        <span class="badge meta-badge">👥 Pares · Presencial</span>
+        <span class="badge oe-badge">OE3</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-3-1" onchange="toggleDone('act-3-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=14" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 14 (Cap. 3: págs. 12–14)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C3 + LAB Auditor ITV · Escena 12 (05:25)</span>
+  </div>
+    <h3>Auditoría de señales de lavado verde (Greenwashing)</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Revisen dos comunicaciones reales: (a) la descripción de FlorEcuador 4.0 con auditoría de tercera parte (Bureau Veritas) y (b) una campaña corporativa de «empresa verde» autodeclarada provista por el docente. Apliquen ≥ 4 señales de Delmas y Burbano (2011): desempeño vs. comunicación, verificación externa, selectividad informativa y especificidad de datos.</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Cuadro señal a señal con cita del dato que activa o desactiva cada señal y veredicto diferenciado en una frase por comunicación.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-3" target="_blank" rel="noopener">📖 Cap. 3 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-itv&amp;preset=cert" target="_blank" rel="noopener">🧮 Auditor ITV ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=12" target="_blank" rel="noopener">🎧 Escena 12 (05:25) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=14" target="_blank" rel="noopener">📄 PDF Pág. 14 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f1" data-oes="OE5" data-search="actividad 4.1 cap. 4 pág. 18 (cap. 4: págs. 15–19) menú c4 + lab simulador ahp · escena 15 (06:51) cazando la inconsistencia en la matriz ahp un comité jerarquizó eficacia, costo y transferibilidad con la matriz 3×3: fila 1 = [1, 5, 3], fila 2 = [1/5, 1, 7], fila 3 = [1/3, 1/7, 1]. calcula los pesos w, λ_max, ci y cr, determina si la matriz es admisible (&lt; 0,10) e identifica el juicio responsable de la contradicción. cálculo completo verificando cr = 0,611 (inadmisible) y diagnóstico del juicio contradictorio a₂₃ = 7. oe5">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 4.1</span>
+        <span class="badge cap-badge">Cap. 4</span>
+        <span class="badge meta-badge">⏱ 20 min</span>
+        <span class="badge meta-badge">👥 Individual · Asincrónica</span>
+        <span class="badge oe-badge">OE5</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-4-1" onchange="toggleDone('act-4-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=18" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 18 (Cap. 4: págs. 15–19)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C4 + LAB Simulador AHP · Escena 15 (06:51)</span>
+  </div>
+    <h3>Cazando la inconsistencia en la matriz AHP</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Un comité jerarquizó eficacia, costo y transferibilidad con la matriz 3×3: fila 1 = [1, 5, 3], fila 2 = [1/5, 1, 7], fila 3 = [1/3, 1/7, 1]. Calcula los pesos w, λ_max, CI y CR, determina si la matriz es admisible (&lt; 0,10) e identifica el juicio responsable de la contradicción.</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Cálculo completo verificando CR = 0,611 (inadmisible) y diagnóstico del juicio contradictorio a₂₃ = 7.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-4" target="_blank" rel="noopener">📖 Cap. 4 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-ahp" target="_blank" rel="noopener">🧮 Simulador AHP ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=15" target="_blank" rel="noopener">🎧 Escena 15 (06:51) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=18" target="_blank" rel="noopener">📄 PDF Pág. 18 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f1" data-oes="OE6" data-search="actividad 5.1 cap. 5 pág. 23 (cap. 5: págs. 20–24) menú c5 + lab simulador did · escena 19 (08:34) diferencias en diferencias con datos públicos de alcoa con los datos de alcoa (días perdidos por lesión de 1,86 en 1987 a 0,2 en 2000; 1/20 del promedio manufacturero de ee. uu.): (a) calcula la reducción porcentual de alcoa, (b) estima el promedio manufacturero implícito y (c) analiza qué capturaría did si el sector también cayó 10 %. checkpoints validados: (a) 89,25 %, (b) 4,0 días perdidos/100 trab., y (c) discusión formal del supuesto de tendencias paralelas. oe6">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 5.1</span>
+        <span class="badge cap-badge">Cap. 5</span>
+        <span class="badge meta-badge">⏱ 25 min</span>
+        <span class="badge meta-badge">👥 Pares · Presencial</span>
+        <span class="badge oe-badge">OE6</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-5-1" onchange="toggleDone('act-5-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=23" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 23 (Cap. 5: págs. 20–24)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C5 + LAB Simulador DiD · Escena 19 (08:34)</span>
+  </div>
+    <h3>Diferencias en diferencias con datos públicos de Alcoa</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Con los datos de Alcoa (días perdidos por lesión de 1,86 en 1987 a 0,2 en 2000; 1/20 del promedio manufacturero de EE. UU.): (a) calcula la reducción porcentual de Alcoa, (b) estima el promedio manufacturero implícito y (c) analiza qué capturaría DiD si el sector también cayó 10 %.</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Checkpoints validados: (a) 89,25 %, (b) 4,0 días perdidos/100 trab., y (c) discusión formal del supuesto de tendencias paralelas.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-5" target="_blank" rel="noopener">📖 Cap. 5 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-did&amp;preset=rosa" target="_blank" rel="noopener">🧮 Simulador DiD ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=19" target="_blank" rel="noopener">🎧 Escena 19 (08:34) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=23" target="_blank" rel="noopener">📄 PDF Pág. 23 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f2" data-oes="OE3" data-search="actividad 8.1 cap. 8 pág. 36 (cap. 8: págs. 33–36) menú c8 (herramientas y software) · escena 25 (11:13) auditar a la máquina: ia generativa con disciplina académica solicita a un asistente de ia generativa tres referencias académicas sobre «retorno de la prevención en seguridad y salud». verifica cada una en google scholar, scielo o redalyc (existencia, autores, año y resolución real del doi/url). cuadro de verificación bibliográfica con al menos una discrepancia/alucinación documentada y justificación escrita de la regla [verificar fuente]. oe3">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 8.1</span>
+        <span class="badge cap-badge">Cap. 8</span>
+        <span class="badge meta-badge">⏱ 20 min</span>
+        <span class="badge meta-badge">👥 Individual · Asincrónica</span>
+        <span class="badge oe-badge">OE3</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-8-1" onchange="toggleDone('act-8-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=36" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 36 (Cap. 8: págs. 33–36)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C8 (Herramientas y software) · Escena 25 (11:13)</span>
+  </div>
+    <h3>Auditar a la máquina: IA generativa con disciplina académica</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Solicita a un asistente de IA generativa tres referencias académicas sobre «retorno de la prevención en seguridad y salud». Verifica cada una en Google Scholar, SciELO o Redalyc (existencia, autores, año y resolución real del DOI/URL).</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Cuadro de verificación bibliográfica con al menos una discrepancia/alucinación documentada y justificación escrita de la regla [VERIFICAR FUENTE].</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-8" target="_blank" rel="noopener">📖 Cap. 8 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=25" target="_blank" rel="noopener">🎧 Escena 25 (11:13) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=36" target="_blank" rel="noopener">📄 PDF Pág. 36 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f2" data-oes="OE4" data-search="actividad 9.1 cap. 9 pág. 39 (tornado en pág. 37) menú c9 + lab tornado anditec · escena 27 (12:12) del diagrama de tornado a la nota gerencial (anditec s.a.) convierte la tabla de sensibilidad de anditec (tabla 9: ω controla el rango rop 0,90–1,42; umbral de quiebre ω &lt; 0,39) en una nota ejecutiva de cinco líneas: hallazgo, evidencia, sensibilidad, recomendación condicionada y próximo paso verificable. nota de 5 líneas que cite el rango 0,90–1,42, condicione la fase 2 a un umbral observable y no prometa el referente 2,2 de la issa. oe4">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 9.1</span>
+        <span class="badge cap-badge">Cap. 9</span>
+        <span class="badge meta-badge">⏱ 15 min</span>
+        <span class="badge meta-badge">👥 Individual · Sincrónica</span>
+        <span class="badge oe-badge">OE4</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-9-1" onchange="toggleDone('act-9-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=39" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 39 (Tornado en pág. 37)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C9 + LAB Tornado Anditec · Escena 27 (12:12)</span>
+  </div>
+    <h3>Del diagrama de tornado a la nota gerencial (Anditec S.A.)</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Convierte la tabla de sensibilidad de Anditec (Tabla 9: ω controla el rango ROP 0,90–1,42; umbral de quiebre ω &lt; 0,39) en una nota ejecutiva de cinco líneas: hallazgo, evidencia, sensibilidad, recomendación condicionada y próximo paso verificable.</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Nota de 5 líneas que cite el rango 0,90–1,42, condicione la fase 2 a un umbral observable y no prometa el referente 2,2 de la ISSA.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-9" target="_blank" rel="noopener">📖 Cap. 9 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-rop&amp;preset=anditec" target="_blank" rel="noopener">🧮 Tornado Anditec ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=27" target="_blank" rel="noopener">🎧 Escena 27 (12:12) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=39" target="_blank" rel="noopener">📄 PDF Pág. 39 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f2" data-oes="OE4,OE6" data-search="actividad 10.1 cap. 10 pág. 43 (caso minersub: págs. 40–44) menú c10 (caso senior) · escena 29 (13:13) defensa ante el gerente escéptico (caso minersub s.a.) simulación de directorio: un integrante asume el rol de gerente de minersub y objeta comprar una decisión de usd 85.000 con datos de otro contratista. el consultor senior defiende la alternativa escalonada a2 usando la hipótesis h6, su método de verificación y los umbrales trimestrales (30 % / 50 %). argumentación que distingue respaldo legítimo de hipótesis frente a prueba concluyente y propone la verificación concreta de h1–h6. oe4 oe6">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 10.1</span>
+        <span class="badge cap-badge">Cap. 10</span>
+        <span class="badge meta-badge">⏱ 30 min</span>
+        <span class="badge meta-badge">👥 Grupos de 3 · Presencial</span>
+        <span class="badge oe-badge">OE4</span><span class="badge oe-badge">OE6</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-10-1" onchange="toggleDone('act-10-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=43" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 43 (Caso MinerSub: págs. 40–44)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C10 (Caso senior) · Escena 29 (13:13)</span>
+  </div>
+    <h3>Defensa ante el gerente escéptico (Caso MinerSub S.A.)</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Simulación de directorio: un integrante asume el rol de gerente de MinerSub y objeta comprar una decisión de USD 85.000 con datos de otro contratista. El consultor senior defiende la alternativa escalonada A2 usando la hipótesis H6, su método de verificación y los umbrales trimestrales (30 % / 50 %).</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Argumentación que distingue respaldo legítimo de hipótesis frente a prueba concluyente y propone la verificación concreta de H1–H6.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-10" target="_blank" rel="noopener">📖 Cap. 10 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=29" target="_blank" rel="noopener">🎧 Escena 29 (13:13) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=43" target="_blank" rel="noopener">📄 PDF Pág. 43 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f3" data-oes="OE2,OE6" data-search="actividad 11.1 cap. 11 pág. 49 (cap. 11: págs. 45–49) menú c11 (investigación) · escena 30 (13:45) del caso real al protocolo de investigación (fruta del norte) contrasten la memoria de sostenibilidad de lundin gold (2023) con el estudio independiente de tene-gonzález (2022) en zamora chinchipe. redacten: (a) pregunta causal pico sobre contratistas mineros y sst, (b) 2 variables que exigen triangulación externa y (c) 1 amenaza de validez interna mitigada. protocolo de 1 página con pregunta pico verificable, matriz de triangulación y estrategia concreta de control de sesgo. oe2 oe6">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 11.1</span>
+        <span class="badge cap-badge">Cap. 11</span>
+        <span class="badge meta-badge">⏱ 30 min</span>
+        <span class="badge meta-badge">👥 Grupos de 3 · Presencial</span>
+        <span class="badge oe-badge">OE2</span><span class="badge oe-badge">OE6</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-11-1" onchange="toggleDone('act-11-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=49" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 49 (Cap. 11: págs. 45–49)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C11 (Investigación) · Escena 30 (13:45)</span>
+  </div>
+    <h3>Del caso real al protocolo de investigación (Fruta del Norte)</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Contrasten la Memoria de Sostenibilidad de Lundin Gold (2023) con el estudio independiente de Tene-González (2022) en Zamora Chinchipe. Redacten: (a) pregunta causal PICO sobre contratistas mineros y SST, (b) 2 variables que exigen triangulación externa y (c) 1 amenaza de validez interna mitigada.</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Protocolo de 1 página con pregunta PICO verificable, matriz de triangulación y estrategia concreta de control de sesgo.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-11" target="_blank" rel="noopener">📖 Cap. 11 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=30" target="_blank" rel="noopener">🎧 Escena 30 (13:45) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=49" target="_blank" rel="noopener">📄 PDF Pág. 49 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f3" data-oes="OE1,OE3" data-search="actividad 12.1 cap. 12 pág. 53 (rúbrica en pág. 52) menú c12 + rub rúbrica · escena 34 (15:46) calibración de la rúbrica analítica con caso real apliquen los criterios 1, 3 y 5 de la rúbrica analítica (tabla 14) a dos textos: (a) reseña laudatoria de alcoa sin controles ni límites y (b) el informe ejecutivo de minersub s.a. del cap. 10. asignen nivel de desempeño y redacten 2 líneas de retroalimentación accionable por texto. ficha comparativa que demuestre por qué el texto laudatorio no supera el nivel «en desarrollo» frente al informe sobrio de consultoría. oe1 oe3">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 12.1</span>
+        <span class="badge cap-badge">Cap. 12</span>
+        <span class="badge meta-badge">⏱ 25 min</span>
+        <span class="badge meta-badge">👥 Pares · Sincrónica</span>
+        <span class="badge oe-badge">OE1</span><span class="badge oe-badge">OE3</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-12-1" onchange="toggleDone('act-12-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=53" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 53 (Rúbrica en pág. 52)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C12 + RUB Rúbrica · Escena 34 (15:46)</span>
+  </div>
+    <h3>Calibración de la rúbrica analítica con caso real</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Apliquen los criterios 1, 3 y 5 de la Rúbrica Analítica (Tabla 14) a dos textos: (a) reseña laudatoria de Alcoa sin controles ni límites y (b) el informe ejecutivo de MinerSub S.A. del Cap. 10. Asignen nivel de desempeño y redacten 2 líneas de retroalimentación accionable por texto.</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Ficha comparativa que demuestre por qué el texto laudatorio no supera el nivel «En desarrollo» frente al informe sobrio de consultoría.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-12" target="_blank" rel="noopener">📖 Cap. 12 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-rubric" target="_blank" rel="noopener">📋 Rúbrica Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=34" target="_blank" rel="noopener">🎧 Escena 34 (15:46) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=53" target="_blank" rel="noopener">📄 PDF Pág. 53 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card" data-cat="actividades" data-phase="f3" data-oes="OE3" data-search="actividad 13.1 cap. 13 pág. 57 (kpis/itv: págs. 54–55) menú c13 + lab auditor itv · escena 36 (16:45) auditoría de tablero de kpis y cálculo de itv en caso real accedan a la memoria de sostenibilidad de lundin gold (2023) o a los indicadores públicos de una empresa certificada en ecuador. apliquen la ecuación (20) con los 5 criterios ponderados (0,25 / 0,25 / 0,20 / 0,15 / 0,15) para calcular el itv y detectar brechas en siniestralidad juvenil y subcontratistas. cálculo paso a paso del itv y nota con tres recomendaciones concretas para cerrar las brechas de transparencia detectadas. oe3">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge code-badge">Actividad 13.1</span>
+        <span class="badge cap-badge">Cap. 13</span>
+        <span class="badge meta-badge">⏱ 25 min</span>
+        <span class="badge meta-badge">👥 Pares · Presencial / Sincrónica</span>
+        <span class="badge oe-badge">OE3</span>
+      </div>
+      <label class="done-toggle" title="Marcar actividad como completada">
+        <input type="checkbox" class="task-check" data-id="act-13-1" onchange="toggleDone('act-13-1', this.checked)">
+        <span>Completada</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=57" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 57 (KPIs/ITV: págs. 54–55)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C13 + LAB Auditor ITV · Escena 36 (16:45)</span>
+  </div>
+    <h3>Auditoría de tablero de KPIs y cálculo de ITV en caso real</h3>
+    <p class="card-desc"><strong>Consigna:</strong> Accedan a la Memoria de Sostenibilidad de Lundin Gold (2023) o a los indicadores públicos de una empresa certificada en Ecuador. Apliquen la ecuación (20) con los 5 criterios ponderados (0,25 / 0,25 / 0,20 / 0,15 / 0,15) para calcular el ITV y detectar brechas en siniestralidad juvenil y subcontratistas.</p>
+    <div class="evidence-box"><strong>Evidencia esperada / Verificación:</strong> Cálculo paso a paso del ITV y nota con tres recomendaciones concretas para cerrar las brechas de transparencia detectadas.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-13" target="_blank" rel="noopener">📖 Cap. 13 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-itv&amp;preset=cert" target="_blank" rel="noopener">🧮 Auditor ITV ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=36" target="_blank" rel="noopener">🎧 Escena 36 (16:45) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=57" target="_blank" rel="noopener">📄 PDF Pág. 57 ↗</a>
+    </div>
+  </article>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: PRACTICAL TASKS, WORKSHOPS & DATASETS -->
+  <section class="sec-block" id="sec-tareas">
+    <div class="sec-header">
+      <div>
+        <h2>2. Tareas Prácticas Guiadas, Taller Aplicativo, Python y Datasets de Práctica</h2>
+        <p>PDF: <strong>págs. 25–35, 40–43 y 62–65</strong> · Clase Interactiva: <strong>C6, C7, C8, C10, C15 + LAB Simuladores en Vivo</strong>.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=25" target="_blank" rel="noopener">📄 PDF Cap. 6–7 (pág. 25) ↗</a>
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs" target="_blank" rel="noopener">🧮 Abrir los 4 Simuladores en GitHub ↗</a>
+      </div>
+    </div>
+    <div class="cards-grid">
+      
+  <article class="item-card task-variant" data-cat="tareas" data-phase="f2" data-oes="OE1,OE4,OE6" data-search="tarea guiada · cap. 6 cap. 6 págs. 25–28 menú c6 + lab rop (textilsur) · escenas 20–21 (08:59) caso textilsur c.a. (ambato, 95 trabajadores) — ruta completa con checkpoints evalúa un piloto de 12 meses de pausas activas e higiene postural (λ: 9,4 → 6,1; control cantonal: 9,8 → 9,2; c₀ = usd 22.500; cₒ = usd 5.200/año; r = 9 %; t = 4 años; ω = 0,38). ejecuta los 8 pasos obligatorios, supera cada checkpoint y redacta la nota técnica de una página. 8,93 acc/año · e[c_acc] = usd 31.255 · cₐ = usd 12.145,04 · rop = 0,98 (&lt; 1) · τ = 3,37 años · δ̂ = −2,7 (−28,7 %). incluye variantes a (c₀ = 18.000), b (ω = 0,45 → rop = 1,16) y c (sin control). oe1 oe4 oe6">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge task-badge">Tarea Guiada · Cap. 6</span>
+        <span class="badge cap-badge">Cap. 6</span>
+        <span class="badge level-badge">🎯 Guiada (8 pasos · 100 min)</span>
+        <span class="badge oe-badge">OE1</span><span class="badge oe-badge">OE4</span><span class="badge oe-badge">OE6</span>
+      </div>
+      <label class="done-toggle" title="Marcar tarea como resuelta">
+        <input type="checkbox" class="task-check" data-id="task-cap6" onchange="toggleDone('task-cap6', this.checked)">
+        <span>Resuelta</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=25" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 25–28</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C6 + LAB ROP (TextilSur) · Escenas 20–21 (08:59)</span>
+  </div>
+    <h3>Caso TextilSur C.A. (Ambato, 95 trabajadores) — Ruta completa con checkpoints</h3>
+    <p class="card-desc">Evalúa un piloto de 12 meses de pausas activas e higiene postural (λ: 9,4 → 6,1; control cantonal: 9,8 → 9,2; C₀ = USD 22.500; Cₒ = USD 5.200/año; r = 9 %; T = 4 años; ω = 0,38). Ejecuta los 8 pasos obligatorios, supera cada checkpoint y redacta la nota técnica de una página.</p>
+    <div class="checkpoint-box"><strong>Checkpoints / Resultados verificables:</strong> 8,93 acc/año · E[C_acc] = USD 31.255 · Cₐ = USD 12.145,04 · ROP = 0,98 (&lt; 1) · τ = 3,37 años · δ̂ = −2,7 (−28,7 %). Incluye Variantes A (C₀ = 18.000), B (ω = 0,45 → ROP = 1,16) y C (sin control).</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-6" target="_blank" rel="noopener">📖 Cap. 6 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-rop&amp;preset=textil" target="_blank" rel="noopener">🧮 Simulador ROP TextilSur ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=20" target="_blank" rel="noopener">🎧 Escenas 20–21 (08:59) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=25" target="_blank" rel="noopener">📄 PDF Págs. 25–28 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card task-variant" data-cat="tareas" data-phase="f2" data-oes="OE4" data-search="taller · problema 1 cap. 7 pág. 29 (cap. 7) menú c7 + lab rop (anditec) · escena 26 (11:44) anditec s.a. (ambato, 240 trab.) — rop de resguardo de máquinas y bloqueo loto resuelve operación por operación el retorno de la prevención y la recuperación de un programa de resguardo/loto (λ = 6,8; c_d = 1.980; c_i = 2.420; c₀ = 58.000; cₒ = 12.500; r = 10 %; t = 5; ω = 0,45) e interpreta la brecha frente al 2,2 de la issa. 16,32 acc/año · e[c_acc] = usd 71.808 · a = usd 32.313,60 · cₐ = usd 27.800,25 · rop = 1,16 · τ = 2,93 años (35,1 meses). oe4">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge task-badge">Taller · Problema 1</span>
+        <span class="badge cap-badge">Cap. 7</span>
+        <span class="badge level-badge">🎯 Básico</span>
+        <span class="badge oe-badge">OE4</span>
+      </div>
+      <label class="done-toggle" title="Marcar tarea como resuelta">
+        <input type="checkbox" class="task-check" data-id="task-taller1" onchange="toggleDone('task-taller1', this.checked)">
+        <span>Resuelta</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=29" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 29 (Cap. 7)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C7 + LAB ROP (Anditec) · Escena 26 (11:44)</span>
+  </div>
+    <h3>Anditec S.A. (Ambato, 240 trab.) — ROP de resguardo de máquinas y bloqueo LOTO</h3>
+    <p class="card-desc">Resuelve operación por operación el retorno de la prevención y la recuperación de un programa de resguardo/LOTO (λ = 6,8; c_d = 1.980; c_i = 2.420; C₀ = 58.000; Cₒ = 12.500; r = 10 %; T = 5; ω = 0,45) e interpreta la brecha frente al 2,2 de la ISSA.</p>
+    <div class="checkpoint-box"><strong>Checkpoints / Resultados verificables:</strong> 16,32 acc/año · E[C_acc] = USD 71.808 · A = USD 32.313,60 · Cₐ = USD 27.800,25 · ROP = 1,16 · τ = 2,93 años (35,1 meses).</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-7" target="_blank" rel="noopener">📖 Cap. 7 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-rop&amp;preset=anditec" target="_blank" rel="noopener">🧮 Simulador ROP Anditec ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=26" target="_blank" rel="noopener">🎧 Escena 26 (11:44) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=29" target="_blank" rel="noopener">📄 PDF Pág. 29 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card task-variant" data-cat="tareas" data-phase="f2" data-oes="OE5" data-search="taller · problema 2 cap. 7 págs. 29–30 (cap. 7) menú c7 + lab ahp (bananera) · escena 22 (09:49) bananera del oro — jerarquización ahp 4×4 y análisis de sensibilidad construye la matriz recíproca 4×4 (eficacia, aceptación, costo, rapidez), calcula pesos por media geométrica, audita consistencia (ri = 0,90), puntúa p1 agroquímicos, p2 reporte visible y p3 certificación, y somete la decisión a sensibilidad fijando w′_e = 0,35. cr = 0,0323 (&lt; 0,10) · gana p2 reporte visible (7,73 vs. 7,07 y 5,56). con w′_e = 0,35 sube a 7,95 → decisión robusta. oe5">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge task-badge">Taller · Problema 2</span>
+        <span class="badge cap-badge">Cap. 7</span>
+        <span class="badge level-badge">🎯 Intermedio</span>
+        <span class="badge oe-badge">OE5</span>
+      </div>
+      <label class="done-toggle" title="Marcar tarea como resuelta">
+        <input type="checkbox" class="task-check" data-id="task-taller2" onchange="toggleDone('task-taller2', this.checked)">
+        <span>Resuelta</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=29" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 29–30 (Cap. 7)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C7 + LAB AHP (Bananera) · Escena 22 (09:49)</span>
+  </div>
+    <h3>Bananera del Oro — Jerarquización AHP 4×4 y análisis de sensibilidad</h3>
+    <p class="card-desc">Construye la matriz recíproca 4×4 (Eficacia, Aceptación, Costo, Rapidez), calcula pesos por media geométrica, audita consistencia (RI = 0,90), puntúa P1 Agroquímicos, P2 Reporte visible y P3 Certificación, y somete la decisión a sensibilidad fijando w′_E = 0,35.</p>
+    <div class="checkpoint-box"><strong>Checkpoints / Resultados verificables:</strong> CR = 0,0323 (&lt; 0,10) · Gana P2 Reporte visible (7,73 vs. 7,07 y 5,56). Con w′_E = 0,35 sube a 7,95 → decisión robusta.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-7" target="_blank" rel="noopener">📖 Cap. 7 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-ahp&amp;preset=bananera" target="_blank" rel="noopener">🧮 Simulador AHP Bananera ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=22" target="_blank" rel="noopener">🎧 Escena 22 (09:49) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=30" target="_blank" rel="noopener">📄 PDF Págs. 29–30 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card task-variant" data-cat="tareas" data-phase="f2" data-oes="OE4,OE6" data-search="taller · problema 3 cap. 7 págs. 31–32 (cap. 7) menú c7 + lab did (alimentos) · escena 23 (10:15) grupo alimenticio (plantas norte y sur) — did, rop contrafactual y decisión de extensión atribuye el efecto del programa integral en planta norte (160 trab., 9,0 → 5,4) contra planta sur (150 trab., 8,8 → 8,4), calcula el rop contrafactual original y evalúa financieramente extender el programa a planta sur (c₀ = 32.000; cₒ = 8.000). δ̂ = −3,2 (−35,6 %) · rop original = 1,05 (τ = 3,48 años) · extensión a sur: rop = 1,23 (τ = 2,63 años) + cautela por pérdida de control futuro. oe4 oe6">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge task-badge">Taller · Problema 3</span>
+        <span class="badge cap-badge">Cap. 7</span>
+        <span class="badge level-badge">🎯 Avanzado</span>
+        <span class="badge oe-badge">OE4</span><span class="badge oe-badge">OE6</span>
+      </div>
+      <label class="done-toggle" title="Marcar tarea como resuelta">
+        <input type="checkbox" class="task-check" data-id="task-taller3" onchange="toggleDone('task-taller3', this.checked)">
+        <span>Resuelta</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=31" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 31–32 (Cap. 7)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C7 + LAB DiD (Alimentos) · Escena 23 (10:15)</span>
+  </div>
+    <h3>Grupo Alimenticio (Plantas Norte y Sur) — DiD, ROP contrafactual y decisión de extensión</h3>
+    <p class="card-desc">Atribuye el efecto del programa integral en Planta Norte (160 trab., 9,0 → 5,4) contra Planta Sur (150 trab., 8,8 → 8,4), calcula el ROP contrafactual original y evalúa financieramente extender el programa a Planta Sur (C₀ = 32.000; Cₒ = 8.000).</p>
+    <div class="checkpoint-box"><strong>Checkpoints / Resultados verificables:</strong> δ̂ = −3,2 (−35,6 %) · ROP original = 1,05 (τ = 3,48 años) · Extensión a Sur: ROP = 1,23 (τ = 2,63 años) + cautela por pérdida de control futuro.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-7" target="_blank" rel="noopener">📖 Cap. 7 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-did&amp;preset=alimentos" target="_blank" rel="noopener">🧮 Simulador DiD Alimentos ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=23" target="_blank" rel="noopener">🎧 Escena 23 (10:15) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=31" target="_blank" rel="noopener">📄 PDF Págs. 31–32 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card task-variant" data-cat="tareas" data-phase="f2" data-oes="OE4,OE5,OE6" data-search="laboratorio python · cap. 8 cap. 8 págs. 33–35 (cap. 8) menú c8 (código ejecutable) · escena 24 (10:42) ejecución y auditoría del script reproducible ahp_rop_did.py copia y ejecuta en python 3 (sin librerías externas) el script ahp_rop_did.py del capítulo 8. contrasta los 3 bloques de salida contra tus cálculos manuales del taller y valida la regla de control cruzado (si rop &gt; 1 pero τ &gt; t, existe un error de código o unidades). salida exacta verificada: cr = 0,0323; s(p2) = 7,7312; rop anditec = 1,16 (τ = 2,93); δ̂ = −3,20 (−35,6 %). oe4 oe5 oe6">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge task-badge">Laboratorio Python · Cap. 8</span>
+        <span class="badge cap-badge">Cap. 8</span>
+        <span class="badge level-badge">🎯 Reproducibilidad</span>
+        <span class="badge oe-badge">OE4</span><span class="badge oe-badge">OE5</span><span class="badge oe-badge">OE6</span>
+      </div>
+      <label class="done-toggle" title="Marcar tarea como resuelta">
+        <input type="checkbox" class="task-check" data-id="task-python" onchange="toggleDone('task-python', this.checked)">
+        <span>Resuelta</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=33" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 33–35 (Cap. 8)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C8 (Código ejecutable) · Escena 24 (10:42)</span>
+  </div>
+    <h3>Ejecución y auditoría del script reproducible ahp_rop_did.py</h3>
+    <p class="card-desc">Copia y ejecuta en Python 3 (sin librerías externas) el script ahp_rop_did.py del Capítulo 8. Contrasta los 3 bloques de salida contra tus cálculos manuales del Taller y valida la regla de control cruzado (si ROP &gt; 1 pero τ &gt; T, existe un error de código o unidades).</p>
+    <div class="checkpoint-box"><strong>Checkpoints / Resultados verificables:</strong> Salida exacta verificada: CR = 0,0323; S(P2) = 7,7312; ROP Anditec = 1,16 (τ = 2,93); δ̂ = −3,20 (−35,6 %).</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-8" target="_blank" rel="noopener">📖 Código Python en Cap. 8 ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=24" target="_blank" rel="noopener">🎧 Escena 24 (10:42) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=33" target="_blank" rel="noopener">📄 PDF Págs. 33–35 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card task-variant" data-cat="tareas" data-phase="f2" data-oes="OE4,OE6" data-search="caso senior · cap. 10 cap. 10 págs. 40–43 (cap. 10) menú c10 (caso senior) · escenas 28–29 (12:41) minersub s.a. (zamora chinchipe) — incertidumbre, hipótesis h1–h7 e informe ejecutivo ordena datos incompletos de un subcontratista minero (~190–225 trab., 27–34 accidentes/año, sin registro de costos ni hht). formula la tabla de 7 hipótesis verificables, calcula los 3 escenarios (pesimista/base/optimista), compara alternativas a1–a3 y redacta el informe ejecutivo de 1 página. cₐ = usd 45.579,83 · rop pesimista = 0,94 | base = 1,42 | optimista = 1,98 · comparable zona: δ̂ = −5,2 (−37 %) · recomendación: a2 escalonada. oe4 oe6">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge task-badge">Caso Senior · Cap. 10</span>
+        <span class="badge cap-badge">Cap. 10</span>
+        <span class="badge level-badge">🎯 Consultoría Senior</span>
+        <span class="badge oe-badge">OE4</span><span class="badge oe-badge">OE6</span>
+      </div>
+      <label class="done-toggle" title="Marcar tarea como resuelta">
+        <input type="checkbox" class="task-check" data-id="task-minersub" onchange="toggleDone('task-minersub', this.checked)">
+        <span>Resuelta</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=40" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 40–43 (Cap. 10)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C10 (Caso senior) · Escenas 28–29 (12:41)</span>
+  </div>
+    <h3>MinerSub S.A. (Zamora Chinchipe) — Incertidumbre, hipótesis H1–H7 e informe ejecutivo</h3>
+    <p class="card-desc">Ordena datos incompletos de un subcontratista minero (~190–225 trab., 27–34 accidentes/año, sin registro de costos ni HHT). Formula la tabla de 7 hipótesis verificables, calcula los 3 escenarios (Pesimista/Base/Optimista), compara alternativas A1–A3 y redacta el informe ejecutivo de 1 página.</p>
+    <div class="checkpoint-box"><strong>Checkpoints / Resultados verificables:</strong> Cₐ = USD 45.579,83 · ROP Pesimista = 0,94 | Base = 1,42 | Optimista = 1,98 · Comparable zona: δ̂ = −5,2 (−37 %) · Recomendación: A2 escalonada.</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-10" target="_blank" rel="noopener">📖 Cap. 10 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=28" target="_blank" rel="noopener">🎧 Escenas 28–29 (12:41) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=40" target="_blank" rel="noopener">📄 PDF Págs. 40–43 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card task-variant" data-cat="tareas" data-phase="f3" data-oes="OE4,OE5,OE6" data-search="anexo b · 3 datasets cap. 15 págs. 62–65 (b.1 p. 62 · b.2 p. 63–64 · b.3 p. 64) menú c15 + lab ahp constraandes + lab did panel 8 · escena 39 (18:16) datasets resueltos: camaronsur (b.1), constraandes (b.2) y mini-panel florícola (b.3) resuelve de forma autónoma antes del examen integrador los tres conjuntos de datos del anexo b: (b.1) did + rop contrafactual en empacadora camaronera del guayas; (b.2) ahp 3×3 en constructora de quito y umbral exacto de indiferencia; (b.3) panel de 8 fincas florícolas y suficiencia muestral. b.1: δ̂ = −3,60, rop = 1,14, τ = 3,00 años · b.2: cr = 0,0559, p1 = 8,02, cruce exacto en w′_e = 0,40 (7,3230) · b.3: δ̂ = −2,90 (−34,12 %, n_g = 4 &lt; 31). oe4 oe5 oe6">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge task-badge">Anexo B · 3 Datasets</span>
+        <span class="badge cap-badge">Cap. 15</span>
+        <span class="badge level-badge">🎯 Práctica Autónoma / Examen</span>
+        <span class="badge oe-badge">OE4</span><span class="badge oe-badge">OE5</span><span class="badge oe-badge">OE6</span>
+      </div>
+      <label class="done-toggle" title="Marcar tarea como resuelta">
+        <input type="checkbox" class="task-check" data-id="task-datasets" onchange="toggleDone('task-datasets', this.checked)">
+        <span>Resuelta</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=62" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 62–65 (B.1 p. 62 · B.2 p. 63–64 · B.3 p. 64)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C15 + LAB AHP ConstraAndes + LAB DiD Panel 8 · Escena 39 (18:16)</span>
+  </div>
+    <h3>Datasets resueltos: CamaronSur (B.1), ConstraAndes (B.2) y Mini-panel Florícola (B.3)</h3>
+    <p class="card-desc">Resuelve de forma autónoma antes del Examen Integrador los tres conjuntos de datos del Anexo B: (B.1) DiD + ROP contrafactual en empacadora camaronera del Guayas; (B.2) AHP 3×3 en constructora de Quito y umbral exacto de indiferencia; (B.3) panel de 8 fincas florícolas y suficiencia muestral.</p>
+    <div class="checkpoint-box"><strong>Checkpoints / Resultados verificables:</strong> B.1: δ̂ = −3,60, ROP = 1,14, τ = 3,00 años · B.2: CR = 0,0559, P1 = 8,02, cruce exacto en w′_E = 0,40 (7,3230) · B.3: δ̂ = −2,90 (−34,12 %, n_g = 4 &lt; 31).</div>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-15" target="_blank" rel="noopener">📖 Cap. 15 en Clase Interactiva ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-ahp&amp;preset=constra" target="_blank" rel="noopener">🧮 AHP ConstraAndes ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-did&amp;preset=panel8" target="_blank" rel="noopener">🧮 DiD Panel 8 Fincas ↗</a><a class="gh-btn " href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=39" target="_blank" rel="noopener">🎧 Escena 39 (18:16) ↗</a><a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=62" target="_blank" rel="noopener">📄 PDF Págs. 62–64 ↗</a>
+    </div>
+  </article>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3: APPLIED RESEARCH & FINAL PROJECT -->
+  <section class="sec-block" id="sec-investigacion">
+    <div class="sec-header">
+      <div>
+        <h2>3. Investigación Aplicada y Proyecto Final Integrador (60 % de la Unidad)</h2>
+        <p>PDF: <strong>págs. 45–53 y 60</strong> · Clase Interactiva: <strong>C11, C12, C14 + RUB Rúbrica + LAB DiD/Potencia (Escenas 30–34, 38)</strong>.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=45" target="_blank" rel="noopener">📄 PDF Cap. 11–12 (pág. 45) ↗</a>
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-11" target="_blank" rel="noopener">📖 Abrir Cap. 11 en GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="research-box" data-cat="investigacion" data-phase="f3" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="investigacion aplicada pregunta pico florecuador iso 45001 cotopaxi pichincha twfe potencia muestral 31 fincas fuentes verificar vf-01 vf-05 pag 45 49 60">
+      <div style="margin-bottom:8px">
+        <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=45" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 45–49 (Metodología Cap. 11) y Pág. 60 (Fuentes VF-01–VF-05)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C11 + C14 + LAB DiD/Potencia · Escenas 30–32 y 38</span>
+  </div>
+      </div>
+      <h3>🔬 Propuesta de Investigación Aplicada del Curso (Cap. 11)</h3>
+      <div class="pico-quote">
+        Pregunta principal (PICO): «¿En qué medida la adopción y renovación de certificaciones verificables de RSC y SST —FlorEcuador 4.0 o ISO 45001— reduce la tasa anual de accidentes laborales con baja en fincas florícolas de Cotopaxi y Pichincha, frente a fincas no certificadas comparables, durante 2022–2026?»
+      </div>
+      <div class="res-grid">
+        <div class="res-mini">
+          <strong>Líneas sectoriales transferibles (PDF pág. 45)</strong>
+          (a) Contratistas de gran minería en Zamora Chinchipe (entorno Fruta del Norte / Lundin Gold); (b) Empacadoras camaroneras y bananeras de la Costa auditadas por compradores.
+        </div>
+        <div class="res-mini">
+          <strong>Diseño y Especificación Formal (PDF págs. 46–47)</strong>
+          Cuasiexperimental longitudinal de panel TWFE (ec. 15) + Estudio de Eventos para tendencias paralelas (ec. 16) + fase cualitativa secuencial en 4–6 empresas (Yin, 2018).
+        </div>
+        <div class="res-mini">
+          <strong>Tamaño Muestral y Potencia (PDF pág. 47)</strong>
+          Con α = 0,05, potencia 80 %, σ_Δ = 2,8 y δ_min = 2,0: se requieren <strong>n_g = 31 empresas por grupo (62 totales)</strong>. Si se accede a menos, declarar alcance exploratorio.
+        </div>
+        <div class="res-mini">
+          <strong>Validez, Ética y Reproducibilidad (PDF pág. 48)</strong>
+          Controlar sesgo de selección (PSM), subregistro diferencial, contaminación (spillover), choque DE 255, anonimización estricta y publicación del script reproducible.
+        </div>
+      </div>
+
+      <strong style="font-size:13.5px;display:block;margin-top:12px">📌 Registro de fuentes primarias por verificar antes de redactar E1–E3 (Cap. 14 · PDF pág. 60):</strong>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Fuente / Dato por verificar directamente</th><th>Capítulos y PDF</th><th>Portal oficial sugerido</th></tr></thead>
+          <tbody>
+  <tr>
+    <td><strong>VF-01</strong></td>
+    <td>Serie histórica de siniestralidad laboral por actividad económica (CIIU A0119 floricultura, minería, manufactura) y grupo etario</td>
+    <td>Caps. 1, 5, 10, 11, 13 (PDF p. 60)</td>
+    <td>IESS — Seguro General de Riesgos del Trabajo</td>
+  </tr>
+
+  <tr>
+    <td><strong>VF-02</strong></td>
+    <td>Suplemento del Registro Oficial del Decreto Ejecutivo 255 y acuerdos ministeriales reglamentarios del SUT</td>
+    <td>Caps. 1, 11, 13, 14 (PDF p. 60)</td>
+    <td>Registro Oficial y Ministerio del Trabajo (trabajo.gob.ec)</td>
+  </tr>
+
+  <tr>
+    <td><strong>VF-03</strong></td>
+    <td>Padrón vigente de fincas certificadas FlorEcuador 4.0 y reporte anual de exportaciones 2024</td>
+    <td>Caps. 1, 5, 11, 14 (PDF p. 60)</td>
+    <td>Expoflores (expoflores.com) y Bureau Veritas</td>
+  </tr>
+
+  <tr>
+    <td><strong>VF-04</strong></td>
+    <td>Memoria de Sostenibilidad 2023 de Lundin Gold y datos bibliográficos completos de Tene-González (2022)</td>
+    <td>Caps. 1, 3, 10, 11, 13, 14 (PDF p. 60)</td>
+    <td>Lundin Gold y Polo del Conocimiento / Google Scholar</td>
+  </tr>
+
+  <tr>
+    <td><strong>VF-05</strong></td>
+    <td>Artículos indexados recientes (2020–2026) sobre RSC y SST en agroexportación ecuatoriana</td>
+    <td>Caps. 11, 12 (PDF p. 60)</td>
+    <td>SciELO, Redalyc y Scopus</td>
+  </tr>
+</tbody>
+        </table>
+      </div>
+      <div class="card-actions" style="margin-top:12px">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-11" target="_blank" rel="noopener">📖 Cap. 11 en Clase Interactiva ↗</a>
+        <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-14" target="_blank" rel="noopener">📚 Cap. 14 Bibliografía y VF-01–VF-05 ↗</a>
+        <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-did&amp;preset=panel8" target="_blank" rel="noopener">🧮 Simulador Potencia y DiD ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=45" target="_blank" rel="noopener">📄 PDF Cap. 11 (pág. 45) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=60" target="_blank" rel="noopener">📄 PDF VF-01–VF-05 (pág. 60) ↗</a>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      
+  <article class="item-card project-variant" data-cat="investigacion" data-phase="f3" data-oes="OE1,OE2" data-search="hito s1 semana 1 págs. 50–51 (cap. 12) menú c12 (proyecto final) · escena 33 (15:18) conformación de equipo y ficha de propuesta (1 página) seleccionar una organización ecuatoriana real con información verificable (florícola, contratista minero, manufactura o agroindustria sujeta al de 255) y un caso internacional ancla documentado (alcoa, iso 45001 o gri 403), entregando fuentes preliminares. proyecto final entregable">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge proj-badge">Hito S1</span>
+        <span class="badge cap-badge">📅 Semana 1</span>
+        <span class="badge weight-badge">⚖ Aprobación alcance</span>
+        <span class="badge meta-badge">Sincrónica + Asincrónica · Equipos de 3</span>
+        <span class="badge oe-badge">OE1</span><span class="badge oe-badge">OE2</span>
+      </div>
+      <label class="done-toggle">
+        <input type="checkbox" class="task-check" data-id="proj-s1" onchange="toggleDone('proj-s1', this.checked)">
+        <span>Entregado</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=50" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 50–51 (Cap. 12)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C12 (Proyecto Final) · Escena 33 (15:18)</span>
+  </div>
+    <h3>Conformación de equipo y Ficha de Propuesta (1 página)</h3>
+    <p class="card-desc">Seleccionar una organización ecuatoriana real con información verificable (florícola, contratista minero, manufactura o agroindustria sujeta al DE 255) y un caso internacional ancla documentado (Alcoa, ISO 45001 o GRI 403), entregando fuentes preliminares.</p>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-12" target="_blank" rel="noopener">📖 Abrir en Clase Interactiva ↗</a>
+      <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-rubric" target="_blank" rel="noopener">📋 Auditar con Rúbrica ↗</a>
+      <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=50" target="_blank" rel="noopener">📄 PDF Pág. 50 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card project-variant" data-cat="investigacion" data-phase="f3" data-oes="OE1,OE2,OE3" data-search="entregable e1 semana 2 págs. 50–51 y 65 (plantilla c.1) menú c12 + c3 + c15 · escena 33 (15:18) diagnóstico sectorial, matriz comparativa y auditoría anti-greenwashing desagregación en 5 componentes verificables de ambos casos (nacional e internacional), matriz de condiciones de transferibilidad a ecuador, auditoría con ≥ 4 señales de delmas y burbano (2011) y citas apa 7 verificadas. proyecto final entregable">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge proj-badge">Entregable E1</span>
+        <span class="badge cap-badge">📅 Semana 2</span>
+        <span class="badge weight-badge">⚖ 20 % del Proyecto</span>
+        <span class="badge meta-badge">Asincrónica con tutoría · 4–5 páginas</span>
+        <span class="badge oe-badge">OE1</span><span class="badge oe-badge">OE2</span><span class="badge oe-badge">OE3</span>
+      </div>
+      <label class="done-toggle">
+        <input type="checkbox" class="task-check" data-id="proj-e1" onchange="toggleDone('proj-e1', this.checked)">
+        <span>Entregado</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=50" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 50–51 y 65 (Plantilla C.1)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C12 + C3 + C15 · Escena 33 (15:18)</span>
+  </div>
+    <h3>Diagnóstico sectorial, matriz comparativa y auditoría anti-greenwashing</h3>
+    <p class="card-desc">Desagregación en 5 componentes verificables de ambos casos (nacional e internacional), matriz de condiciones de transferibilidad a Ecuador, auditoría con ≥ 4 señales de Delmas y Burbano (2011) y citas APA 7 verificadas.</p>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-12" target="_blank" rel="noopener">📖 Abrir en Clase Interactiva ↗</a>
+      <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-rubric" target="_blank" rel="noopener">📋 Auditar con Rúbrica ↗</a>
+      <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=50" target="_blank" rel="noopener">📄 PDF Pág. 50 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card project-variant" data-cat="investigacion" data-phase="f3" data-oes="OE4,OE5" data-search="entregable e2 semana 4 págs. 33–35, 50–51 menú c12 + lab simuladores + c8 · escena 33 (15:18) cuaderno de modelado cuantitativo (ahp, rop, sensibilidad) y script python cálculos paso a paso (cr &lt; 0,10, anualización completa con cₒ, tabla/tornado de sensibilidad sobre la variable dominante), archivo .py adaptado y ejecutable sin errores, captura textual de salida y etiquetado estricto de datos ilustrativos/hipótesis. proyecto final entregable">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge proj-badge">Entregable E2</span>
+        <span class="badge cap-badge">📅 Semana 4</span>
+        <span class="badge weight-badge">⚖ 25 % del Proyecto</span>
+        <span class="badge meta-badge">Taller S3 + Entrega S4 · Informe + .py</span>
+        <span class="badge oe-badge">OE4</span><span class="badge oe-badge">OE5</span>
+      </div>
+      <label class="done-toggle">
+        <input type="checkbox" class="task-check" data-id="proj-e2" onchange="toggleDone('proj-e2', this.checked)">
+        <span>Entregado</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=50" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 33–35, 50–51</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C12 + LAB Simuladores + C8 · Escena 33 (15:18)</span>
+  </div>
+    <h3>Cuaderno de modelado cuantitativo (AHP, ROP, sensibilidad) y script Python</h3>
+    <p class="card-desc">Cálculos paso a paso (CR &lt; 0,10, anualización completa con Cₒ, tabla/tornado de sensibilidad sobre la variable dominante), archivo .py adaptado y ejecutable sin errores, captura textual de salida y etiquetado estricto de datos ilustrativos/hipótesis.</p>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs" target="_blank" rel="noopener">📖 Abrir en Clase Interactiva ↗</a>
+      <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-rubric" target="_blank" rel="noopener">📋 Auditar con Rúbrica ↗</a>
+      <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=50" target="_blank" rel="noopener">📄 PDF Pág. 50 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card project-variant" data-cat="investigacion" data-phase="f3" data-oes="OE6" data-search="entregable e3 semana 5 págs. 45–51 y 60 (vf-01–vf-05) menú c11 + c12 + lab did/potencia · escenas 31–32 (14:15) anteproyecto de investigación aplicada (twfe, potencia, instrumentos y validez) protocolo cuasiexperimental longitudinal con pregunta pico, especificación twfe y estudio de eventos (ecs. 15–16), cálculo paso a paso de tamaño muestral/potencia (ec. 17), matriz de triangulación en 4 familias de fuentes y mitigación de ≥ 3 amenazas de validez interna y ética. proyecto final entregable">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge proj-badge">Entregable E3</span>
+        <span class="badge cap-badge">📅 Semana 5</span>
+        <span class="badge weight-badge">⚖ 25 % del Proyecto</span>
+        <span class="badge meta-badge">Sincrónica + Asincrónica · 5–6 páginas</span>
+        <span class="badge oe-badge">OE6</span>
+      </div>
+      <label class="done-toggle">
+        <input type="checkbox" class="task-check" data-id="proj-e3" onchange="toggleDone('proj-e3', this.checked)">
+        <span>Entregado</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=45" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 45–51 y 60 (VF-01–VF-05)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C11 + C12 + LAB DiD/Potencia · Escenas 31–32 (14:15)</span>
+  </div>
+    <h3>Anteproyecto de investigación aplicada (TWFE, potencia, instrumentos y validez)</h3>
+    <p class="card-desc">Protocolo cuasiexperimental longitudinal con pregunta PICO, especificación TWFE y estudio de eventos (ecs. 15–16), cálculo paso a paso de tamaño muestral/potencia (ec. 17), matriz de triangulación en 4 familias de fuentes y mitigación de ≥ 3 amenazas de validez interna y ética.</p>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-11" target="_blank" rel="noopener">📖 Abrir en Clase Interactiva ↗</a>
+      <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-rubric" target="_blank" rel="noopener">📋 Auditar con Rúbrica ↗</a>
+      <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=45" target="_blank" rel="noopener">📄 PDF Pág. 45 ↗</a>
+    </div>
+  </article>
+
+
+  <article class="item-card project-variant" data-cat="investigacion" data-phase="f3" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="entregable e4 semana 6 págs. 50–53 (rúbrica pág. 52) menú c12 + rub rúbrica interactiva · escena 34 (15:46) informe ejecutivo gerencial y defensa ante «directorio escéptico» nota ejecutiva de 1 página con recomendación condicionada a umbrales observables + sustentación oral de 12 min + 8 min de réplica técnica (cualquier integrante debe defender el script y ecuaciones) + registro de contribución técnica firmado. proyecto final entregable">
+    <div class="card-top">
+      <div class="card-badges">
+        <span class="badge proj-badge">Entregable E4</span>
+        <span class="badge cap-badge">📅 Semana 6</span>
+        <span class="badge weight-badge">⚖ 30 % del Proyecto</span>
+        <span class="badge meta-badge">Presencial / Sincrónica · 1 pág. + Defensa 20 min</span>
+        <span class="badge oe-badge">OE1</span><span class="badge oe-badge">OE2</span><span class="badge oe-badge">OE3</span><span class="badge oe-badge">OE4</span><span class="badge oe-badge">OE5</span><span class="badge oe-badge">OE6</span>
+      </div>
+      <label class="done-toggle">
+        <input type="checkbox" class="task-check" data-id="proj-e4" onchange="toggleDone('proj-e4', this.checked)">
+        <span>Entregado</span>
+      </label>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=52" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 50–53 (Rúbrica pág. 52)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C12 + RUB Rúbrica Interactiva · Escena 34 (15:46)</span>
+  </div>
+    <h3>Informe ejecutivo gerencial y defensa ante «directorio escéptico»</h3>
+    <p class="card-desc">Nota ejecutiva de 1 página con recomendación condicionada a umbrales observables + sustentación oral de 12 min + 8 min de réplica técnica (cualquier integrante debe defender el script y ecuaciones) + Registro de Contribución Técnica firmado.</p>
+    <div class="card-actions">
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-rubric" target="_blank" rel="noopener">📖 Abrir en Clase Interactiva ↗</a>
+      <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-rubric" target="_blank" rel="noopener">📋 Auditar con Rúbrica ↗</a>
+      <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=52" target="_blank" rel="noopener">📄 PDF Pág. 52 ↗</a>
+    </div>
+  </article>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: EVALUATIONS & INTERACTIVE SIMULATORS -->
+  <section class="sec-block" id="sec-evaluacion">
+    <div class="sec-header">
+      <div>
+        <h2>4. Evaluaciones Oficiales y Módulos Interactivos en GitHub</h2>
+        <p>PDF: <strong>págs. 52, 54–57 y 61–66</strong> · Clase Interactiva: <strong>TEST Autoevaluación, LAB Simuladores (4), RUB Rúbrica, FIG Galería y GLO Glosario</strong>.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=56" target="_blank" rel="noopener">📄 PDF Evaluación (pág. 56) ↗</a>
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-13" target="_blank" rel="noopener">📖 Abrir Cap. 13 en GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <article class="item-card eval-variant" data-cat="evaluacion" data-phase="f3" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="autoevaluacion quiz 12 items interactivo oe1 oe6 diagnostica pag 56">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge code-badge">Formativa Online</span>
+            <span class="badge cap-badge">12 ítems · OE1–OE6</span>
+            <span class="badge meta-badge">Retroalimentación inmediata</span>
+          </div>
+          <label class="done-toggle">
+            <input type="checkbox" class="task-check" data-id="eval-quiz" onchange="toggleDone('eval-quiz', this.checked)">
+            <span>Completado</span>
+          </label>
+        </div>
+        <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=56" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 56 (Sistema de evaluación Cap. 13)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú TEST Autoevaluación (12 ítems) · Escena 37 (17:16)</span>
+  </div>
+        <h3>Autoevaluación Interactiva Online OE1–OE6 (y Diagnóstica de entrada)</h3>
+        <p class="card-desc">Resuelve los 12 ítems analíticos en la plataforma interactiva (2 por cada objetivo OE1–OE6) para verificar dominio antes del Examen Integrador. Recuerda también completar la prueba diagnóstica de entrada de 6 ítems en Semana 1 (0 %).</p>
+        <div class="evidence-box"><strong>Meta formativa:</strong> Alcanzar ≥ 80 % (10/12 respuestas correctas) revisando la explicación de cada error común.</div>
+        <div class="card-actions">
+          <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-quiz" target="_blank" rel="noopener">🎯 Resolver Quiz Online ↗</a>
+          <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=37" target="_blank" rel="noopener">🎧 Escena 37 (17:16) ↗</a>
+          <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=56" target="_blank" rel="noopener">📄 PDF Pág. 56 ↗</a>
+        </div>
+      </article>
+
+      <article class="item-card eval-variant" data-cat="evaluacion" data-phase="f3" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="examen integrador analitico individual 40 por ciento plantilla c3 bloques pag 56 66">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge proj-badge">Sumativa · 40 %</span>
+            <span class="badge cap-badge">Cap. 13 + Plantilla C.3</span>
+            <span class="badge meta-badge">⏱ 120 min · Individual</span>
+          </div>
+          <label class="done-toggle">
+            <input type="checkbox" class="task-check" data-id="eval-exam" onchange="toggleDone('eval-exam', this.checked)">
+            <span>Preparado</span>
+          </label>
+        </div>
+        <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=66" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 56 (Cap. 13) y Pág. 66 (Plantilla C.3)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú C13 (Evaluación) + C15 (Anexo C) · Escena 37 (17:16)</span>
+  </div>
+        <h3>Examen Integrador Analítico Individual (Componente B — 40 % de la Unidad)</h3>
+        <p class="card-desc">Evaluación individual con calculadora científica o script limpio sin internet ni IA generativa. <strong>Bloque 1 (30 %, OE1–OE3):</strong> desagregación y lavado verde; <strong>Bloque 2 (40 %, OE4–OE5):</strong> ROP anualizado con Cₒ + AHP 3×3 con CR y sensibilidad; <strong>Bloque 3 (30 %, OE6):</strong> DiD de dos plantas, 2 supuestos y nota gerencial de 5 líneas.</p>
+        <div class="checkpoint-box"><strong>Preparación recomendada:</strong> Practicar Plantillas C.1–C.3 (PDF págs. 65–66) + Datasets B.1–B.3 (PDF págs. 62–64).</div>
+        <div class="card-actions">
+          <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-13" target="_blank" rel="noopener">📖 Detalle Examen (C13) ↗</a>
+          <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-15" target="_blank" rel="noopener">📄 Plantillas C.1–C.3 (C15) ↗</a>
+          <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=66" target="_blank" rel="noopener">📄 PDF Plantilla C.3 (pág. 66) ↗</a>
+        </div>
+      </article>
+
+      <article class="item-card eval-variant" data-cat="evaluacion" data-phase="f2" data-oes="OE3,OE4,OE5,OE6" data-search="simuladores en vivo rop tornado ahp cr did potencia itv laboratorio pag 15 20 55">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge task-badge">4 Simuladores en Vivo</span>
+            <span class="badge cap-badge">Plataforma GitHub</span>
+            <span class="badge oe-badge">OE3</span><span class="badge oe-badge">OE4</span><span class="badge oe-badge">OE5</span><span class="badge oe-badge">OE6</span>
+          </div>
+        </div>
+        <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=15" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Págs. 15–19 (Modelos), 20–32 (Casos) y 54–55 (ITV)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú LAB Simuladores en Vivo (4 pestañas) · Escenas 17–20, 22–23, 26, 32, 36 y 39</span>
+  </div>
+        <h3>Accesos directos a los 4 Simuladores Interactivos en GitHub</h3>
+        <p class="card-desc">Utiliza los simuladores en línea para validar tus cálculos manuales, explorar sensibilidad en tiempo real y auditar tus casos del Proyecto Final.</p>
+        <div class="card-actions">
+          <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-rop&amp;preset=rosa" target="_blank" rel="noopener">📊 Simulador ROP + Tornado ↗</a>
+          <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-ahp&amp;preset=bananera" target="_blank" rel="noopener">⚖ Simulador AHP + CR ↗</a>
+          <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-did&amp;preset=alimentos" target="_blank" rel="noopener">📈 Simulador DiD + Potencia ↗</a>
+          <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&amp;lab=lab-itv&amp;preset=cert" target="_blank" rel="noopener">🛡 Auditor ITV ↗</a>
+        </div>
+      </article>
+
+      <article class="item-card eval-variant" data-cat="evaluacion" data-phase="f3" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="rubrica analitica interactiva proyecto final criterios 6 glosario galeria pag 52 61">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge code-badge">Herramientas de Apoyo</span>
+            <span class="badge cap-badge">Rúbrica · Glosario · Galería</span>
+          </div>
+        </div>
+        <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=52" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 52 (Rúbrica) · Pág. 61 (Glosario 25 términos)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Menú RUB Rúbrica + FIG Galería (15) + GLO Glosario (25)</span>
+  </div>
+        <h3>Rúbrica Analítica Interactiva, Galería de 15 Gráficas y Glosario Bilingüe</h3>
+        <p class="card-desc">Antes de entregar cada hito (E1–E4), autoevalúa tu equipo con la rúbrica interactiva (6 criterios) y consulta los 25 términos técnicos español–inglés y las 15 gráficas vectoriales.</p>
+        <div class="card-actions">
+          <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-rubric" target="_blank" rel="noopener">📋 Rúbrica Interactiva ↗</a>
+          <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-gallery" target="_blank" rel="noopener">🖼 Galería 15 Gráficas ↗</a>
+          <a class="gh-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-glossary" target="_blank" rel="noopener">🔤 Glosario Bilingüe ↗</a>
+          <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=61" target="_blank" rel="noopener">📄 PDF Glosario pág. 61 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 11 CLASSROOM PARTICIPATION QUESTIONS -->
+  <section class="sec-block" id="sec-preguntas">
+    <div class="sec-header">
+      <div>
+        <h2>5. Las 11 Preguntas de Participación en Aula (Sincronizadas con el Audio 19:16)</h2>
+        <p>PDF: <strong>Caps. 1–15 (págs. 4–66)</strong> · Clase Interactiva: <strong>Barra inferior Director de Clase (marcas ámbar · Escenas 3–37)</strong>.</p>
+      </div>
+      <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html" target="_blank" rel="noopener">🎧 Abrir Clase Narrada Completa ↗</a>
+    </div>
+    <div class="q-grid">
+      
+  <article class="q-card" data-cat="preguntas" data-phase="f1" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cap. 1 ¿celebrar casos o analizarlos con evidencia? levanten la mano: ¿cuántos han visto campañas de «empresa segura o verde» que nunca muestran sus tasas reales de accidentes? respuesta esperada (5 s): casi toda la clase reconoce la brecha entre publicidad y datos verificables.">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 1 / 11</span>
+      <span class="badge cap-badge">Escena 2 · 00:24</span>
+      <span class="badge meta-badge">Cap. 1 — ¿Celebrar casos o analizarlos con evidencia?</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=4" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 4 (Cap. 1)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 2 (00:24)</span>
+  </div>
+    <p class="q-text">«Levanten la mano: ¿cuántos han visto campañas de «empresa segura o verde» que nunca muestran sus tasas reales de accidentes?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Respuesta esperada (5 s): casi toda la clase reconoce la brecha entre publicidad y datos verificables.</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=2" target="_blank" rel="noopener">🎧 Ir a Escena 2 (00:24) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=4" target="_blank" rel="noopener">📄 PDF Pág. 4 ↗</a>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="q-card" data-cat="preguntas" data-phase="f1" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cap. 1 tres modos clásicos de fracaso en rsc–sst ¿cuál de estos tres fracasos creen que ocurre con más frecuencia en las pymes ecuatorianas y por qué? respuesta esperada (5 s): copia acrítica de matrices genéricas para cumplir trámites sin presupuesto de ejecución.">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 2 / 11</span>
+      <span class="badge cap-badge">Escena 6 · 02:06</span>
+      <span class="badge meta-badge">Cap. 1 — Tres modos clásicos de fracaso en RSC–SST</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=4" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 4 (Cap. 1)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 6 (02:06)</span>
+  </div>
+    <p class="q-text">«¿Cuál de estos tres fracasos creen que ocurre con más frecuencia en las PYMES ecuatorianas y por qué?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Respuesta esperada (5 s): copia acrítica de matrices genéricas para cumplir trámites sin presupuesto de ejecución.</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=6" target="_blank" rel="noopener">🎧 Ir a Escena 6 (02:06) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=4" target="_blank" rel="noopener">📄 PDF Pág. 4 ↗</a>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="q-card" data-cat="preguntas" data-phase="f1" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cap. 3 tres tensiones que estructuran la unidad si una medida de seguridad obligatoria por el decreto 255 arroja un rop de 0,85, ¿recomendarían cancelarla? respuesta esperada (5 s): no; el modelo económico ordena prioridades y presupuestos, pero el piso legal y constitucional es obligatorio.">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 3 / 11</span>
+      <span class="badge cap-badge">Escena 12 · 04:57</span>
+      <span class="badge meta-badge">Cap. 3 — Tres Tensiones que Estructuran la Unidad</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=12" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 12 (Cap. 3)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 12 (04:57)</span>
+  </div>
+    <p class="q-text">«Si una medida de seguridad obligatoria por el Decreto 255 arroja un ROP de 0,85, ¿recomendarían cancelarla?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Respuesta esperada (5 s): no; el modelo económico ordena prioridades y presupuestos, pero el piso legal y constitucional es obligatorio.</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=12" target="_blank" rel="noopener">🎧 Ir a Escena 12 (04:57) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=12" target="_blank" rel="noopener">📄 PDF Pág. 12 ↗</a>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="q-card" data-cat="preguntas" data-phase="f1" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cap. 4 modelo 3: diferencias en diferencias (did) si nuestra planta redujo accidentes en 3 puntos y el sector sin programa bajó 1 punto, ¿cuánto atribuimos realmente al programa? respuesta esperada (5 s): exactamente −2 puntos netos; el otro punto era tendencia general del sector.">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 4 / 11</span>
+      <span class="badge cap-badge">Escena 16 · 06:48</span>
+      <span class="badge meta-badge">Cap. 4 — Modelo 3: Diferencias en Diferencias (DiD)</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=15" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 15 (Cap. 4)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 16 (06:48)</span>
+  </div>
+    <p class="q-text">«Si nuestra planta redujo accidentes en 3 puntos y el sector sin programa bajó 1 punto, ¿cuánto atribuimos realmente al programa?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Respuesta esperada (5 s): exactamente −2 puntos netos; el otro punto era tendencia general del sector.</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=16" target="_blank" rel="noopener">🎧 Ir a Escena 16 (06:48) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=15" target="_blank" rel="noopener">📄 PDF Pág. 15 ↗</a>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="q-card" data-cat="preguntas" data-phase="f2" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cap. 6 textilsur c.a. (ambato): eficacia sin rop &gt; 1 en textilsur, si un colega dice «rechacemos el programa porque rop = 0,98 da pérdida», ¿qué dos argumentos le responderían? respuesta esperada (5 s): (1) rop no es pérdida contable y excluye ausentismo/rotación; (2) el piloto fue eficaz (−28,7 %) y el de 255 exige gestión preventiva.">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 5 / 11</span>
+      <span class="badge cap-badge">Escena 20 · 08:45</span>
+      <span class="badge meta-badge">Cap. 6 — TextilSur C.A. (Ambato): Eficacia sin ROP &gt; 1</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=25" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 25 (Cap. 6)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 20 (08:45)</span>
+  </div>
+    <p class="q-text">«En TextilSur, si un colega dice «rechacemos el programa porque ROP = 0,98 da pérdida», ¿qué dos argumentos le responderían?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Respuesta esperada (5 s): (1) ROP no es pérdida contable y excluye ausentismo/rotación; (2) el piloto fue eficaz (−28,7 %) y el DE 255 exige gestión preventiva.</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=20" target="_blank" rel="noopener">🎧 Ir a Escena 20 (08:45) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=25" target="_blank" rel="noopener">📄 PDF Pág. 25 ↗</a>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="q-card" data-cat="preguntas" data-phase="f2" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cap. 8 ia generativa con disciplina profesional en la actividad 8.1 («auditar a la máquina»), ¿qué es lo primero que deben revisar cuando una ia les sugiere una referencia académica? respuesta esperada (5 s): abrir el artículo real en google scholar, scielo o redalyc y comprobar autores, año y que el doi resuelva.">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 6 / 11</span>
+      <span class="badge cap-badge">Escena 25 · 11:12</span>
+      <span class="badge meta-badge">Cap. 8 — IA Generativa con Disciplina Profesional</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=33" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 33 (Cap. 8)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 25 (11:12)</span>
+  </div>
+    <p class="q-text">«En la Actividad 8.1 («Auditar a la máquina»), ¿qué es lo primero que deben revisar cuando una IA les sugiere una referencia académica?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Respuesta esperada (5 s): abrir el artículo real en Google Scholar, SciELO o Redalyc y comprobar autores, año y que el DOI resuelva.</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=25" target="_blank" rel="noopener">🎧 Ir a Escena 25 (11:12) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=33" target="_blank" rel="noopener">📄 PDF Pág. 33 ↗</a>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="q-card" data-cat="preguntas" data-phase="f2" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cap. 10 minersub s.a.: escenarios y estrategia escalonada a2 si el gerente de minersub objeta que el subcontratista comparable «no es comparable», ¿cómo lo defienden sin ocultar la debilidad del dato? respuesta esperada (5 s): distinguir usar el comparable como respaldo inicial de hipótesis (legítimo) frente a evidencia concluyente (ilegítimo), activando la verificación en fase 1.">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 7 / 11</span>
+      <span class="badge cap-badge">Escena 29 · 13:07</span>
+      <span class="badge meta-badge">Cap. 10 — MinerSub S.A.: Escenarios y Estrategia Escalonada A2</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=40" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 40 (Cap. 10)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 29 (13:07)</span>
+  </div>
+    <p class="q-text">«Si el gerente de MinerSub objeta que el subcontratista comparable «no es comparable», ¿cómo lo defienden sin ocultar la debilidad del dato?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Respuesta esperada (5 s): distinguir usar el comparable como respaldo inicial de hipótesis (legítimo) frente a evidencia concluyente (ilegítimo), activando la verificación en Fase 1.</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=29" target="_blank" rel="noopener">🎧 Ir a Escena 29 (13:07) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=40" target="_blank" rel="noopener">📄 PDF Pág. 40 ↗</a>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="q-card" data-cat="preguntas" data-phase="f3" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cap. 11 tamaño muestral, triangulación y amenazas de validez al implantar un sistema serio de sst, ¿por qué los accidentes leves reportados suelen subir durante los primeros meses? respuesta esperada (5 s): por efecto reporte (disminuye el subregistro previo, como ocurrió inicialmente en alcoa); por eso se distinguen accidentes graves.">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 8 / 11</span>
+      <span class="badge cap-badge">Escena 32 · 14:40</span>
+      <span class="badge meta-badge">Cap. 11 — Tamaño Muestral, Triangulación y Amenazas de Validez</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=45" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 45 (Cap. 11)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 32 (14:40)</span>
+  </div>
+    <p class="q-text">«Al implantar un sistema serio de SST, ¿por qué los accidentes leves reportados suelen SUBIR durante los primeros meses?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Respuesta esperada (5 s): por efecto reporte (disminuye el subregistro previo, como ocurrió inicialmente en Alcoa); por eso se distinguen accidentes graves.</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=32" target="_blank" rel="noopener">🎧 Ir a Escena 32 (14:40) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=45" target="_blank" rel="noopener">📄 PDF Pág. 45 ↗</a>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="q-card" data-cat="preguntas" data-phase="f3" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cap. 13 índice de transparencia y verificabilidad (itv · ec. 20) ¿por qué le asignamos un 20 % del itv específicamente a la cobertura de subcontratistas en sectores como minería o agroindustria? respuesta esperada (5 s): porque es frecuente tercerizar las tareas más peligrosas (caso minersub) y maquillar las tasas reportando solo personal de nómina directa.">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 9 / 11</span>
+      <span class="badge cap-badge">Escena 36 · 16:37</span>
+      <span class="badge meta-badge">Cap. 13 — Índice de Transparencia y Verificabilidad (ITV · Ec. 20)</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=54" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 54 (Cap. 13)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 36 (16:37)</span>
+  </div>
+    <p class="q-text">«¿Por qué le asignamos un 20 % del ITV específicamente a la cobertura de subcontratistas en sectores como minería o agroindustria?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Respuesta esperada (5 s): porque es frecuente tercerizar las tareas más peligrosas (caso MinerSub) y maquillar las tasas reportando solo personal de nómina directa.</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=36" target="_blank" rel="noopener">🎧 Ir a Escena 36 (16:37) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=54" target="_blank" rel="noopener">📄 PDF Pág. 54 ↗</a>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="q-card" data-cat="preguntas" data-phase="f3" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cap. 15 anexos prácticos: datasets resueltos y plataforma html en constraandes (gráfica derecha), si la gerencia redujera el peso de la eficacia por debajo del 40 % para ahorrar presupuesto, ¿qué riesgo técnico se activaría? respuesta esperada (5 s): elegiría inducción virtual (p3) sobre líneas de vida certificadas (p1), violando la jerarquía de controles de ingeniería en trabajo en alturas.">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 10 / 11</span>
+      <span class="badge cap-badge">Escena 39 · 18:13</span>
+      <span class="badge meta-badge">Cap. 15 — Anexos Prácticos: Datasets Resueltos y Plataforma HTML</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=61" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 61 (Cap. 15)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 39 (18:13)</span>
+  </div>
+    <p class="q-text">«En ConstraAndes (gráfica derecha), si la gerencia redujera el peso de la eficacia por debajo del 40 % para ahorrar presupuesto, ¿qué riesgo técnico se activaría?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Respuesta esperada (5 s): elegiría inducción virtual (P3) sobre líneas de vida certificadas (P1), violando la jerarquía de controles de ingeniería en trabajo en alturas.</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=39" target="_blank" rel="noopener">🎧 Ir a Escena 39 (18:13) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=61" target="_blank" rel="noopener">📄 PDF Pág. 61 ↗</a>
+      </div>
+    </div>
+  </article>
+
+
+  <article class="q-card" data-cat="preguntas" data-phase="f3" data-oes="OE1,OE2,OE3,OE4,OE5,OE6" data-search="pregunta cierre cinco reglas del ingeniero en sst ante la rsc pregunta de cierre: de los tres modelos vistos hoy (ahp, rop y did), ¿cuál consideran más urgente aplicar primero en una empresa ecuatoriana real y por qué? cierre abierto (transición al foro asincrónico / conformación de equipos de semana 1).">
+    <div class="q-meta">
+      <span class="badge q-badge">Pregunta 11 / 11</span>
+      <span class="badge cap-badge">Escena 40 · 18:44</span>
+      <span class="badge meta-badge">Cierre — Cinco Reglas del Ingeniero en SST ante la RSC</span>
+    </div>
+    <div class="loc-strip">
+    <a class="loc-chip pdf-chip" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=4" target="_blank" rel="noopener" title="Abrir PDF directamente en esta página">📄 PDF: Pág. 4 (Cierre)</a>
+    <span class="loc-chip class-chip">🎧 Clase Interactiva: Barra Director de Clase · Escena 40 (18:44)</span>
+  </div>
+    <p class="q-text">«Pregunta de cierre: de los tres modelos vistos hoy (AHP, ROP y DiD), ¿cuál consideran más urgente aplicar primero en una empresa ecuatoriana real y por qué?»</p>
+    <div class="q-foot">
+      <span class="q-cue">💡 Dinámica sugerida: Cierre abierto (transición al foro asincrónico / conformación de equipos de Semana 1).</span>
+      <div class="card-actions">
+        <a class="gh-btn primary" href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=40" target="_blank" rel="noopener">🎧 Ir a Escena 40 (18:44) ↗</a>
+        <a class="gh-btn pdf-btn" href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf#page=4" target="_blank" rel="noopener">📄 PDF Pág. 4 ↗</a>
+      </div>
+    </div>
+  </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>Asignatura:</strong> Responsabilidad Social y Corporativa · Unidad Temática 3 · Tema 4: Buenas prácticas empresariales y casos reales</span>
+    <span><strong>GitHub:</strong> <a href="https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html" target="_blank" rel="noopener" style="text-decoration:underline">Clase Interactiva</a> · <a href="https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf" target="_blank" rel="noopener" style="text-decoration:underline">PDF Completo (66 págs.)</a></span>
+  </footer>
+
+</main>
+
+<script>
+  const STORE_KEY = 'rsc_ut3_actividades_done_v1';
+  const BASE_PDF_URL = "https://gorach80.github.io/respon/unidad3/tema4/Material_Didactico_Buenas_Practicas_RSC_Completo.pdf";
+  const LOCATOR_MAP = {"cat":{"all":{"title":"Todo el catálogo (40 elementos)","pdfText":"Págs. 1–66 (Portada/Mapa p. 1–3 · Fase 1 p. 4–24 · Fase 2 p. 25–44 · Fase 3 p. 45–66)","pdfPage":1,"classText":"Menú lateral completo (Inicio, C1–C15, Simuladores, Quiz, Rúbrica, Galería y Glosario) · Escenas 1–40 (00:00–19:16)","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html"},"actividades":{"title":"Categoría: Actividades Formativas (12)","pdfText":"Págs. 7, 11, 12–14, 18, 23, 36, 39, 43, 49, 53 y 57 (Tabla de alineación OE1–OE6 en pág. 9)","pdfPage":9,"classText":"Capítulos C1, C2, C3, C4, C5, C8, C9, C10, C11, C12 y C13 · Escenas 4, 6, 10, 12, 15, 19, 25, 27, 29, 30, 34 y 36","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-2"},"tareas":{"title":"Categoría: Tareas y Talleres (7)","pdfText":"Págs. 25–35, 40–43 y 62–65 (TextilSur p. 25–28 · Taller P1–P3 p. 29–32 · Python p. 33–35 · MinerSub p. 40–43 · Datasets B.1–B.3 p. 62–65)","pdfPage":25,"classText":"Capítulos C6, C7, C8, C10 y C15 + LAB Simuladores en Vivo (ROP, AHP, DiD) · Escenas 20–24, 26, 28–29 y 39","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-6"},"investigacion":{"title":"Categoría: Investigación Aplicada y Proyecto Final (60 %)","pdfText":"Págs. 45–53 y 60 (Cap. 11 Metodología TWFE/Potencia p. 45–49 · Cap. 12 Proyecto y Rúbrica p. 50–53 · Fuentes VF-01–VF-05 p. 60)","pdfPage":45,"classText":"Capítulos C11, C12 y C14 + RUB Rúbrica Proyecto Final + LAB DiD/Potencia · Escenas 30–34 y 38","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-11"},"evaluacion":{"title":"Categoría: Evaluaciones y Simuladores (40 % + Online)","pdfText":"Págs. 52, 54–57 y 61–66 (Rúbrica p. 52 · KPIs/ITV y Examen p. 54–57 · Glosario y Plantillas C.1–C.3 p. 61–66)","pdfPage":56,"classText":"Módulos interactivos LAB Simuladores (4), TEST Autoevaluación (12 ítems), RUB Rúbrica, FIG Galería (15), GLO Glosario (25) y C13/C15","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs"},"preguntas":{"title":"Categoría: Preguntas de Participación en Aula (11)","pdfText":"Distribuidas en Caps. 1–15 (págs. 4–66) + Guion de narración (40 diapositivas)","pdfPage":4,"classText":"Barra inferior Director de Clase (marcas ámbar en la línea de tiempo + botón «💬 Pausa preguntas») · Escenas 3, 6, 9, 12, 16, 19, 23, 27, 30, 34 y 37","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?scene=3"}},"phase":{"f1":{"title":"Fase 1 · Fundamentos y Modelado (Caps. 1–5)","pdfText":"Págs. 4–24 (Cap. 1 p. 4–7 · Cap. 2 p. 8–11 · Cap. 3 p. 12–14 · Cap. 4 p. 15–19 · Cap. 5 p. 20–24)","pdfPage":4,"classText":"Menú lateral FASE 1 (C1–C5) + Simuladores RosaEcuador · Escenas 1–19 (00:00–08:59)","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-1"},"f2":{"title":"Fase 2 · Aplicación Práctica (Caps. 6–10)","pdfText":"Págs. 25–44 (Cap. 6 p. 25–28 · Cap. 7 p. 29–32 · Cap. 8 p. 33–36 · Cap. 9 p. 37–39 · Cap. 10 p. 40–44)","pdfPage":25,"classText":"Menú lateral FASE 2 (C6–C10) + Simuladores TextilSur, Anditec, Bananera y Alimentos · Escenas 20–29 (08:59–13:45)","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-6"},"f3":{"title":"Fase 3 · Investigación y Evaluación (Caps. 11–15)","pdfText":"Págs. 45–66 (Cap. 11 p. 45–49 · Cap. 12 p. 50–53 · Cap. 13 p. 54–57 · Cap. 14 p. 58–60 · Cap. 15 p. 61–66)","pdfPage":45,"classText":"Menú lateral FASE 3 (C11–C15) + RUB Rúbrica, LAB ITV, LAB Panel 8, LAB ConstraAndes y TEST Quiz · Escenas 30–40 (13:45–19:16)","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-11"}},"oe":{"OE1":{"title":"Objetivo OE1 · Desagregar casos reales en 5 componentes","pdfText":"Págs. 7, 8–11, 25–28, 50–53 y 65 (Act. 1.1 p. 7 · Cap. 2 y Act. 2.1 p. 8–11 · TextilSur p. 25 · E1 p. 50 · Plantilla C.1 p. 65)","pdfPage":8,"classText":"Capítulos C1, C2, C6, C12 + TEST Quiz (ítems 1–2) · Escenas 4, 6, 9, 20 y 34","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-2"},"OE2":{"title":"Objetivo OE2 · Contrastar casos nacionales e internacionales y transferibilidad","pdfText":"Págs. 8–14, 45–51 y 65 (Cap. 2–3 · Matriz comparativa p. 12–14 · Act. 11.1 p. 49 · E1 p. 50)","pdfPage":12,"classText":"Capítulos C2, C3, C11, C12 + TEST Quiz (ítems 3–4) · Escenas 7, 10–11, 30 y 33","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-cap-3"},"OE3":{"title":"Objetivo OE3 · Examinar evidencia y diagnosticar lavado verde / ITV","pdfText":"Págs. 12–14, 36, 50–57 y 65 (Act. 3.1 p. 14 · Act. 8.1 p. 36 · Act. 12.1 p. 53 · KPIs/ITV p. 54–55 · Act. 13.1 p. 57)","pdfPage":14,"classText":"Capítulos C3, C8, C12, C13 + LAB Auditor ITV + TEST Quiz (ítems 5–6) · Escenas 12, 25, 34 y 36","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&lab=lab-itv&preset=cert"},"OE4":{"title":"Objetivo OE4 · Modelar Retorno de la Prevención (ROP), τ y sensibilidad","pdfText":"Págs. 15–16, 21–22, 25–35, 37–43, 50 y 62 (Modelo 1 p. 15 · RosaEcuador p. 21 · TextilSur p. 25 · Anditec p. 29 · Tornado p. 37–39 · MinerSub p. 40 · B.1 p. 62)","pdfPage":15,"classText":"Capítulos C4, C5, C6, C7, C8, C9, C10, C15 + LAB Simulador ROP + Tornado + TEST Quiz (ítems 7–8) · Escenas 14, 18, 20, 23–24, 26–28","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&lab=lab-rop&preset=anditec"},"OE5":{"title":"Objetivo OE5 · Jerarquizar con AHP, auditar CR < 0,10 y sensibilidad de pesos","pdfText":"Págs. 16–18, 20–21, 29–30, 33–35, 50 y 63–64 (Modelo 2 y Act. 4.1 p. 16–18 · RosaEcuador p. 20 · Bananera p. 29–30 · Python p. 33 · Dataset B.2 ConstraAndes p. 63–64)","pdfPage":16,"classText":"Capítulos C4, C5, C7, C8, C15 + LAB Simulador AHP + CR + TEST Quiz (ítems 9–10) · Escenas 15, 17, 22, 24 y 39","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&lab=lab-ahp&preset=bananera"},"OE6":{"title":"Objetivo OE6 · Atribuir causalidad con DiD, tendencias paralelas y diseño TWFE","pdfText":"Págs. 17, 22–23, 27, 31–32, 40–49, 50–51, 62 y 64 (Modelo 3 p. 17 · Act. 5.1 p. 23 · TextilSur p. 27 · Alimentos p. 31–32 · Cap. 11 TWFE/Potencia p. 45–49 · B.1 y B.3 p. 62, 64)","pdfPage":17,"classText":"Capítulos C4, C5, C6, C7, C10, C11, C15 + LAB Simulador DiD + Potencia + TEST Quiz (ítems 11–12) · Escenas 16, 19, 21, 23, 28–32","classUrl":"https://gorach80.github.io/respon/unidad3/tema4/Clase_Interactiva_Sincronizada_RSC_Buenas_Practicas.html?view=view-labs&lab=lab-did&preset=alimentos"}}};
+
+  let doneMap = {};
+  let activeCat = 'all';
+  let activePhase = 'all';
+  let activeOe = 'all';
+
+  try { doneMap = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { doneMap = {}; }
+
+  function updateProgress() {
+    const boxes = document.querySelectorAll('.task-check');
+    let count = 0;
+    boxes.forEach(cb => {
+      const id = cb.dataset.id;
+      const checked = !!doneMap[id];
+      cb.checked = checked;
+      const card = cb.closest('.item-card');
+      if (card) card.classList.toggle('is-done', checked);
+      if (checked) count++;
+    });
+    const total = boxes.length || 1;
+    const pct = Math.round((count / total) * 100);
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressLbl').textContent = count + ' / ' + total + ' tareas completadas (guardado local)';
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  window.toggleDone = function (id, val) {
+    doneMap[id] = !!val;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+    updateProgress();
+  };
+
+  const PHASE_TO_HASH = { f1: 'fase1', f2: 'fase2', f3: 'fase3' };
+  const HASH_TO_PHASE = { fase1: 'f1', fase2: 'f2', fase3: 'f3', f1: 'f1', f2: 'f2', f3: 'f3' };
+  const VALID_CATS = ['actividades', 'tareas', 'investigacion', 'evaluacion', 'preguntas'];
+  const VALID_OES = ['OE1', 'OE2', 'OE3', 'OE4', 'OE5', 'OE6'];
+
+  function buildHashFromState() {
+    const parts = [];
+    if (activeCat !== 'all') parts.push(activeCat);
+    if (activePhase !== 'all') parts.push(PHASE_TO_HASH[activePhase] || activePhase);
+    if (activeOe !== 'all') parts.push(activeOe.toLowerCase());
+    return '#' + (parts.length ? parts.join('/') : 'todas');
+  }
+
+  function updateLocatorPanel() {
+    // Priority for primary display: most specific active filter (OE -> Phase -> Category -> All),
+    // and if multiple are combined, merge their titles clearly!
+    const parts = [];
+    let primary = LOCATOR_MAP.cat.all;
+    if (activeCat !== 'all' && LOCATOR_MAP.cat[activeCat]) {
+      primary = LOCATOR_MAP.cat[activeCat];
+      parts.push(primary.title);
+    }
+    if (activePhase !== 'all' && LOCATOR_MAP.phase[activePhase]) {
+      primary = LOCATOR_MAP.phase[activePhase];
+      parts.push(primary.title);
+    }
+    if (activeOe !== 'all' && LOCATOR_MAP.oe[activeOe]) {
+      primary = LOCATOR_MAP.oe[activeOe];
+      parts.push(primary.title);
+    }
+    const heading = parts.length ? parts.join(' + ') : LOCATOR_MAP.cat.all.title;
+    document.getElementById('locHeading').textContent = '📍 Ubicación exacta: ' + heading;
+    document.getElementById('locPdfText').textContent = primary.pdfText;
+    document.getElementById('locPdfLink').href = BASE_PDF_URL + '#page=' + (primary.pdfPage || 1);
+    document.getElementById('locPdfLink').textContent = '📄 Abrir PDF (pág. ' + (primary.pdfPage || 1) + ') ↗';
+    document.getElementById('locClassText').textContent = primary.classText;
+    document.getElementById('locClassLink').href = primary.classUrl;
+    document.getElementById('activeRouteCode').textContent = buildHashFromState();
+  }
+
+  function updateAddressHash(pushHistory) {
+    const h = buildHashFromState();
+    const codeEl = document.getElementById('activeRouteCode');
+    if (codeEl) codeEl.textContent = h;
+    if (window.location.hash !== h) {
+      try {
+        if (pushHistory && history.pushState) history.pushState(null, '', h);
+        else if (history.replaceState) history.replaceState(null, '', h);
+        else window.location.hash = h;
+      } catch (e) { window.location.hash = h; }
+    }
+  }
+
+  function applyHashRoute(rawHash) {
+    const clean = (rawHash || window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+    if (!clean || clean === 'todas' || clean === 'all') {
+      activeCat = 'all'; activePhase = 'all'; activeOe = 'all';
+    } else if (clean === 'todas-fases') {
+      activePhase = 'all';
+    } else if (clean === 'todos-oe') {
+      activeOe = 'all';
+    } else {
+      const tokens = clean.split(/[\/&+,]+/).filter(Boolean);
+      let newCat = 'all', newPhase = 'all', newOe = 'all';
+      tokens.forEach(tk => {
+        if (VALID_CATS.includes(tk)) newCat = tk;
+        else if (HASH_TO_PHASE[tk]) newPhase = HASH_TO_PHASE[tk];
+        else if (VALID_OES.includes(tk.toUpperCase())) newOe = tk.toUpperCase();
+      });
+      activeCat = newCat;
+      activePhase = newPhase;
+      activeOe = newOe;
+    }
+    syncSubFilterPills();
+    applyFilters(false);
+  }
+
+  function syncSubFilterPills() {
+    document.querySelectorAll('.phase-pill').forEach(p => p.classList.toggle('active', p.dataset.val === activePhase));
+    document.querySelectorAll('.oe-pill').forEach(p => p.classList.toggle('active', p.dataset.val === activeOe));
+    document.querySelectorAll('#catRow .pill').forEach(p => p.classList.toggle('active', p.dataset.val === activeCat));
+  }
+
+  window.navTab = function (ev, kind, val) {
+    if (ev && (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button === 1)) return true;
+    if (ev) ev.preventDefault();
+    if (kind === 'cat') {
+      activeCat = val;
+      activePhase = 'all';
+      activeOe = 'all';
+    } else if (kind === 'phase') {
+      activePhase = val;
+    } else if (kind === 'oe') {
+      activeOe = val;
+    }
+    syncSubFilterPills();
+    applyFilters(true);
+    return false;
+  };
+
+  window.jumpToCat = function (cat) {
+    activeCat = cat;
+    activePhase = 'all';
+    activeOe = 'all';
+    document.getElementById('searchInput').value = '';
+    syncSubFilterPills();
+    applyFilters(true);
+    const sec = document.getElementById('sec-' + cat);
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  window.resetSubFilters = function () {
+    activePhase = 'all';
+    activeOe = 'all';
+    document.getElementById('searchInput').value = '';
+    syncSubFilterPills();
+    applyFilters(true);
+  };
+
+  window.resetAllFilters = function () {
+    activeCat = 'all';
+    activePhase = 'all';
+    activeOe = 'all';
+    document.getElementById('searchInput').value = '';
+    syncSubFilterPills();
+    applyFilters(true);
+  };
+
+  window.copyCurrentTabUrl = function () {
+    const h = buildHashFromState();
+    const fullUrl = window.location.href.split('#')[0] + h;
+    const btn = document.getElementById('copyRouteBtn');
+    const doneMsg = () => {
+      if (!btn) return;
+      const orig = btn.textContent;
+      btn.textContent = '✓ Enlace copiado: ' + h;
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(fullUrl).then(doneMsg).catch(() => {
+        window.prompt('Copia el enlace directo de esta pestaña:', fullUrl);
+      });
+    } else {
+      window.prompt('Copia el enlace directo de esta pestaña:', fullUrl);
+    }
+  };
+
+  window.applyFilters = function (syncUrl) {
+    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    const items = document.querySelectorAll('[data-cat]');
+    let shown = 0;
+    items.forEach(el => {
+      const cat = el.dataset.cat;
+      const ph = el.dataset.phase || '';
+      const oes = (el.dataset.oes || '').split(',');
+      const txt = el.dataset.search || '';
+      const okCat = (activeCat === 'all' || cat === activeCat);
+      const okPh = (activePhase === 'all' || ph === activePhase);
+      const okOe = (activeOe === 'all' || oes.includes(activeOe));
+      const okQ = (!q || txt.includes(q));
+      const show = okCat && okPh && okOe && okQ;
+      el.classList.toggle('hidden-item', !show);
+      if (show) shown++;
+    });
+
+    ['sec-actividades', 'sec-tareas', 'sec-investigacion', 'sec-evaluacion', 'sec-preguntas'].forEach(sid => {
+      const sec = document.getElementById(sid);
+      if (!sec) return;
+      const visibleInSec = sec.querySelectorAll('[data-cat]:not(.hidden-item)').length;
+      sec.classList.toggle('hidden-item', visibleInSec === 0);
+    });
+
+    document.getElementById('visibleCount').textContent = 'Mostrando ' + shown + ' de ' + items.length + ' elementos';
+    const hasFilters = (activeCat !== 'all' || activePhase !== 'all' || activeOe !== 'all' || q.length > 0);
+    document.getElementById('resetFiltersBtn').style.display = hasFilters ? 'inline-block' : 'none';
+    document.getElementById('emptyStateBox').style.display = (shown === 0) ? 'block' : 'none';
+    updateLocatorPanel();
+    if (syncUrl !== false) updateAddressHash(true);
+  };
+
+  window.toggleTheme = function () {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    document.getElementById('themeBtn').textContent = isDark ? '☀ Claro' : '🌙 Oscuro';
+  };
+
+  window.addEventListener('hashchange', () => applyHashRoute(window.location.hash));
+  window.addEventListener('popstate', () => applyHashRoute(window.location.hash));
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateProgress();
+    if (window.location.hash) {
+      applyHashRoute(window.location.hash);
+    } else {
+      applyFilters(false);
+    }
+  });
+</script>
+</body>
+</html>
