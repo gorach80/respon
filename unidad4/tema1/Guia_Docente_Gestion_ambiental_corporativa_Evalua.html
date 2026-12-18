@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía del Docente — Gestión Ambiental Corporativa Integrada a RSC (UPSE 2026-2)</title>
+<style>
+  :root {
+    --bg: #f1f5f9; --surface: #ffffff; --surface2: #f8fafc; --text: #0f172a; --muted: #475569;
+    --primary: #0f5132; --accent: #0d9488; --warn: #d97706; --border: #cbd5e1;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --surface2: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+    --primary: #34d399; --accent: #38bdf8; --warn: #fbbf24; --border: #334155;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+  .topbar { position: sticky; top: 0; z-index: 60; background: var(--surface); border-bottom: 2px solid var(--primary); padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+  .nav-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .nav-a, .btn { text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.8rem; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface2); cursor: pointer; }
+  .nav-a:hover, .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary { background: #0f5132; color: #fff; border-color: #0f5132; }
+  .btn-accent { background: #059669; color: #fff; border-color: #059669; }
+  .timer-pill { display: inline-flex; align-items: center; gap: 6px; background: #0f172a; color: #34d399; padding: 5px 11px; border-radius: 8px; font-family: Consolas, monospace; font-weight: 800; font-size: 0.9rem; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 20px 18px 60px; }
+  .hero { background: linear-gradient(135deg, #064e3b, #0f5132 55%, #1e3a8a); color: #fff; padding: 24px 28px; border-radius: 16px; margin-bottom: 18px; }
+  .hero h1 { margin: 6px 0 8px; font-size: 1.7rem; }
+  .hero p { margin: 0; color: #e2e8f0; }
+
+  .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .res-link { display: block; text-decoration: none; background: var(--surface); border: 1.5px solid var(--border); border-radius: 11px; padding: 12px 14px; color: var(--text); transition: border-color 0.15s; }
+  .res-link:hover { border-color: var(--accent); }
+  .res-link strong { display: block; color: var(--primary); font-size: 0.92rem; margin-bottom: 2px; }
+  .res-link small { color: var(--muted); font-size: 0.78rem; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 10px; color: var(--primary); font-size: 1.3rem; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+  .card h3 { color: var(--primary); margin-top: 16px; }
+
+  .chk-grid { display: grid; gap: 7px; }
+  .chk-row { display: flex; gap: 9px; align-items: flex-start; padding: 8px 11px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 0.88rem; }
+
+  .moment-card { background: var(--surface2); border: 1.5px solid var(--border); border-left: 5px solid var(--primary); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  .m-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .m-badge { display: inline-block; background: #059669; color: #fff; font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .m-head h3 { margin: 5px 0 3px; color: var(--primary); font-size: 1.12rem; }
+  .m-res { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  .m-done-lbl { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.84rem; background: var(--surface); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
+  .m-steps { margin: 0 0 10px 18px; padding: 0; font-size: 0.9rem; }
+  .m-steps li { margin-bottom: 7px; }
+  .m-steps a { color: var(--accent); font-weight: 700; }
+  .m-tip { background: rgba(217,119,6,0.1); border-left: 4px solid #d97706; padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 0.85rem; }
+
+  .table-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th { background: #0f5132; color: #fff; padding: 8px 10px; text-align: left; border: 1px solid #0f5132; }
+  td { padding: 7px 10px; border: 1px solid var(--border); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: var(--surface2); }
+
+  .keys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+  .key-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.84rem; }
+  .key-box h4 { margin: 0 0 6px; color: var(--accent); }
+  .key-box ul { margin: 0 0 0 16px; padding: 0; }
+  code { background: rgba(15,81,50,0.1); padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.84em; }
+
+  @media print {
+    .topbar, .m-done-lbl { display: none !important; }
+    body { background: #fff; color: #000; font-size: 9.6pt; }
+    .card, .moment-card { break-inside: avoid; border: 1px solid #999; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="nav-group">
+    <a class="nav-a" href="#sec-prep">0. Preparación</a>
+    <a class="nav-a" href="#sec-guion">1. Clase 120 min</a>
+    <a class="nav-a" href="#sec-claves">2. Claves y Preguntas</a>
+    <a class="nav-a" href="#sec-semanas">3. Plan 6 Semanas</a>
+  </div>
+  <div class="nav-group">
+    <span class="timer-pill" id="live-timer">⏱ 00:00 / 120:00</span>
+    <button type="button" class="btn btn-accent" id="timer-btn" onclick="toggleTimer()">▶ Iniciar Clase</button>
+    <button type="button" class="btn" onclick="resetTimer()">↺</button>
+    <button type="button" class="btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Imprimir / PDF</button>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <div><strong>UPSE · Período 2026-2 · Manual Operativo del Docente · Modalidad Virtual</strong></div>
+    <h1>Guía del Docente — Preparación e Impartición de Clase Paso a Paso</h1>
+    <p><strong>Asignatura:</strong> Responsabilidad Social y Corporativa · <strong>Unidad #4:</strong> RSC, Medioambiente y Sostenibilidad · <strong>Tema:</strong> Gestión ambiental corporativa (Evalúa políticas de gestión ambiental integradas al sistema de responsabilidad social) · <strong>Nivel Bloom:</strong> Análisis.</p>
+  </section>
+
+  <!-- ACCESO DIRECTO A TODOS LOS RECURSOS DE AULA -->
+  <section class="resource-grid">
+    <a class="res-link" href="Material_Didactico_Gestion_ambiental_corporativa_Evalua.pdf" target="_blank" rel="noopener noreferrer"><strong>📘 Libro Editorial PDF</strong><small>15 capítulos, MathML y 17 SVGs</small></a>
+    <a class="res-link" href="Presentacion_40_Diapositivas_Gestion_ambiental_corporativa_Evalua.html" target="_blank" rel="noopener noreferrer"><strong>🎞 Presentación 40 Diapositivas (HTML)</strong><small>Audio Charon sincronizado 15:32 min</small></a>
+    <a class="res-link" href="Presentacion_40_Diapositivas_Gestion_ambiental_corporativa_Evalua.pptx" target="_blank" rel="noopener noreferrer"><strong>📊 PowerPoint Nativo (.pptx)</strong><small>40 slides con F5 y audio Charon automático</small></a>
+    <a class="res-link" href="Plataforma_Interactiva_Gestion_ambiental_corporativa_Evalua1.html" target="_blank" rel="noopener noreferrer"><strong>🎬 Plataforma Sincronizada</strong><small>26 escenas, 4 Simuladores, CPs y Quiz</small></a>
+    <a class="res-link" href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html" target="_blank" rel="noopener noreferrer"><strong>📋 Guía Maestra de Actividades</strong><small>12 audios Charon, pestañas #tab-* y Rúbrica 5×4</small></a>
+  </section>
+
+  <!-- FASE 0: PREPARACIÓN PREVIA -->
+  <section class="card" id="sec-prep">
+    <h2>0. Lista de Preparación Previa del Docente (Antes de Iniciar la Sesión)</h2>
+    <p>Complete estos 6 puntos al menos 15 minutos antes de la clase síncrona. Su avance se guarda automáticamente en este navegador.</p>
+    <div class="chk-grid">
+      <label class="chk-row">
+        <input type="checkbox" class="pre-chk" data-idx="0" onchange="saveDocState()"/>
+        <span><strong>1.</strong> Abrir y probar <code>Presentacion_40_Diapositivas_Gestion_ambiental_corporativa_Evalua.pptx</code> (tecla F5) o la versión HTML sincronizada para confirmar audio Charon y proyección 16:9.</span>
+      </label>
+      <label class="chk-row">
+        <input type="checkbox" class="pre-chk" data-idx="1" onchange="saveDocState()"/>
+        <span><strong>2.</strong> Abrir <code>Plataforma_Interactiva_Gestion_ambiental_corporativa_Evalua1.html</code> en el navegador y verificar el funcionamiento de los 4 Simuladores (<code>#sim-1</code> a <code>#sim-4</code>) y la barra docente inferior.</span>
+      </label>
+      <label class="chk-row">
+        <input type="checkbox" class="pre-chk" data-idx="2" onchange="saveDocState()"/>
+        <span><strong>3.</strong> Tener abierto <code>Material_Didactico_Gestion_ambiental_corporativa_Evalua.pdf</code> para consultas puntuales de las 5 ecuaciones (Cap. 4) y el marco normativo ecuatoriano (Cap. 1).</span>
+      </label>
+      <label class="chk-row">
+        <input type="checkbox" class="pre-chk" data-idx="3" onchange="saveDocState()"/>
+        <span><strong>4.</strong> Compartir con los estudiantes el archivo <code>Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html</code> (con sus 12 audios guía Charon y direcciones <code>#tab-*</code>).</span>
+      </label>
+      <label class="chk-row">
+        <input type="checkbox" class="pre-chk" data-idx="4" onchange="saveDocState()"/>
+        <span><strong>5.</strong> Verificar micrófono, compartir pantalla con audio del sistema activado (Zoom/Teams) y habilitar el chat para las 10 preguntas de participación en vivo.</span>
+      </label>
+      <label class="chk-row">
+        <input type="checkbox" class="pre-chk" data-idx="5" onchange="saveDocState()"/>
+        <span><strong>6.</strong> Revisar el Solucionario Express de esta guía (Caso Base Pacífico Verde, 5 Checkpoints Cacaotera, 3 Problemas de Taller, Anexo B y Quiz P1–P12) para dar retroalimentación inmediata.</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 1: GUION DIDÁCTICO MINUTO A MINUTO -->
+  <section class="card" id="sec-guion">
+    <h2>1. Secuencia Didáctica Paso a Paso para Impartir la Clase (120 Minutos · 5 Momentos)</h2>
+    <p>Utilice el cronómetro superior para mantener el ritmo de la sesión. Cada momento indica exactamente qué diapositivas proyectar, qué escena de la plataforma abrir, qué preguntas lanzar y qué actividad asignar.</p>
+
+    <article class="moment-card" id="moment-M1">
+      <div class="m-head">
+        <div>
+          <span class="m-badge">Min 0 – 10 (10 min)</span>
+          <h3>Momento 1 · Apertura, Contexto Normativo Ecuador y Activación Diagnóstica</h3>
+          <div class="m-res">📂 Recursos vinculados: Diapositivas 1–6 · Caps. 1 y 2 del PDF · Escenas SC-01 a SC-03 · ACT-01 (0 %)</div>
+        </div>
+        <label class="m-done-lbl"><input type="checkbox" class="mom-chk" data-idx="0" onchange="saveDocState()"/> Impartido</label>
+      </div>
+      <ol class="m-steps">
+        <li><strong>Bienvenida y mapa curricular (3 min):</strong> Proyecte las Diapositivas 1 y 2. Presente los 15 capítulos en 3 fases y explique que la unidad articula Ingeniería Industrial, Seguridad Industrial y Psicología Organizacional en el nivel <strong>Análisis</strong> de Bloom.</li>
+        <li><strong>Contexto productivo y normativo Ecuador (4 min):</strong> En Diapositivas 3–5 contraste los casos Dieselgate, Brumadinho y el Programa Ecuador Carbono Cero (PECC) con el marco legal obligatorio: Constitución, COA/RCOA, AM 061 y 097-A (MAATE), Decreto Ejecutivo 255 (2024), MDT-2017-0082, IESS C.D. 513, ISO 14001/26000/45003 y LOPDP (2021).</li>
+        <li><strong>Activación en vivo y evaluación 100 % (3 min):</strong> Lance la <strong>Pregunta de Participación #1</strong> (Diap. 3) sobre el riesgo comercial ante EUDR/CBAM de mantener políticas ambientales decorativas. Presente la coherencia evaluativa <strong>0 % Diagnóstica + 40 % Formativa + 60 % Sumativa = 100 %</strong> (Diap. 6) y asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-actividades" target="_blank" rel="noopener noreferrer">ACT-01 (0 %)</a>.</li>
+      </ol>
+      <div class="m-tip"><strong>💡 Recomendación pedagógica para el docente:</strong> Destaque desde el inicio que hoy demostrarán con cálculos exactos por qué una política ambiental integrada genera un VPN Verde positivo (+USD 31 878.47) y actúa como cobertura ante crisis energéticas en Ecuador.</div>
+    </article>
+
+    <article class="moment-card" id="moment-M2">
+      <div class="m-head">
+        <div>
+          <span class="m-badge">Min 10 – 35 (25 min)</span>
+          <h3>Momento 2 · Exposición Magistral: Marco Teórico RSC, 5 Ecuaciones y Caso Base Pacífico Verde</h3>
+          <div class="m-res">📂 Recursos vinculados: Diapositivas 7–18 · Caps. 3, 4 y 5 del PDF · Escenas SC-04 a SC-06</div>
+        </div>
+        <label class="m-done-lbl"><input type="checkbox" class="mom-chk" data-idx="1" onchange="saveDocState()"/> Impartido</label>
+      </div>
+      <ol class="m-steps">
+        <li><strong>Marco teórico y factor humano (8 min):</strong> Proyecte Diapositivas 7–11. Recorra las 5 generaciones desde Bowen (1953) y la Hipótesis de Porter hasta la Doble Materialidad, la taxonomía Niveles 1–4 (<strong>Pregunta #2</strong> en Diap. 9) y el puente con OCB-E (Boiral &amp; Paillé) y seguridad psicológica ISO 45003.</li>
+        <li><strong>5 Modelos Matemáticos (8 min):</strong> Con Diapositivas 12–15 explique Alcances 1, 2 y 3 del GHG Protocol, Intensidad de Carbono (IIC), Ecoeficiencia (EE), Matriz Conesa-Fernández (<strong>Pregunta #3</strong> en Diap. 14: I = −56 → Severo), Índice I_GA-RSC y VPN Verde con riesgo COA evitado.</li>
+        <li><strong>Caso Base Agroindustrial Pacífico Verde S.A. (9 min):</strong> En Diapositivas 16–18 muestre el desglose de <strong>1 127.27 tCO₂e/año</strong> (subraye que 35 kg de fuga R-404A equivalen al 12.2 % del total), Conesa = <strong>−56 (Severo)</strong>, I_GA-RSC = <strong>56.60 %</strong>, riesgo COA = USD 15 800/año y portafolio de mejora con <strong>VPN Verde = +USD 31 878.47</strong> (Payback 2.60 años).</li>
+      </ol>
+      <div class="m-tip"><strong>💡 Recomendación pedagógica para el docente:</strong> Reproduzca el audio Charon de las Diapositivas 16–17 y pause sobre el gráfico nativo de emisiones para preguntar a los estudiantes por qué atacar el Alcance 1 rinde más que comprar bonos externos.</div>
+    </article>
+
+    <article class="moment-card" id="moment-M3">
+      <div class="m-head">
+        <div>
+          <span class="m-badge">Min 35 – 75 (40 min)</span>
+          <h3>Momento 3 · Práctica Guiada (5 Checkpoints) y Demostración en Vivo de los 4 Simuladores</h3>
+          <div class="m-res">📂 Recursos vinculados: Plataforma_Interactiva_...1.html (Escenas SC-07 a SC-09, SC-11, SC-20 a SC-23) · Caps. 6 y 8 · ACT-02, ACT-04 a ACT-06</div>
+        </div>
+        <label class="m-done-lbl"><input type="checkbox" class="mom-chk" data-idx="2" onchange="saveDocState()"/> Impartido</label>
+      </div>
+      <ol class="m-steps">
+        <li><strong>Práctica Guiada — 5 Checkpoints (12 min):</strong> Abra el Cap. 6 (<code>#view-cap-6</code>) con el caso <em>Procesadora Cacaotera del Litoral</em>. Resuelva con el grupo <code>#cp-1</code> (367.92 tCO₂e) y <code>#cp-2</code> (−92.592 tCO₂e), y pida calcular en el chat <code>#cp-3</code> (+USD 56 934.74), <code>#cp-4</code> (−40 Moderado) y <code>#cp-5</code> (67.60 %, lance <strong>Pregunta #4</strong>). Asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-actividades" target="_blank" rel="noopener noreferrer">ACT-02 (8 %)</a>.</li>
+        <li><strong>Simuladores 1 y 2 en Vivo (12 min):</strong> Navegue a <code>#view-labs</code>. En <code>#sim-1</code> contraste <em>Agroindustria Empacadora Guayas</em> vs. <em>Planta Eco-Eficiente ISO 14001</em> llevando solar fotovoltaica al 55 %. En <code>#sim-2</code> alterne <em>Línea Base Regulatoria (COA)</em> vs. <em>Transición ISO 14001 + ISO 26000</em> mostrando el cruce a terreno positivo del flujo acumulado y la caída de la Brecha Greenwashing.</li>
+        <li><strong>Simuladores 3, 4 y Python 3 LOPDP (16 min):</strong> En <code>#sim-3</code> cargue <em>Residuos Peligrosos (RCOA/AM 061)</em> y reduzca intensidad (IN) para bajar el semáforo de Crítico a Moderado. En <code>#sim-4</code> contraste <em>Fiscalización MAATE + IESS</em> vs. <em>Plan Mitigación 180 Días</em> observando el desplome del <strong>VaR 95 %</strong>. Muestre el script Python 3 del Cap. 8 (Monte Carlo + hash SHA-256 LOPDP) y asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-laboratorios" target="_blank" rel="noopener noreferrer">ACT-04, ACT-05 y ACT-06 (17 %)</a>.</li>
+      </ol>
+      <div class="m-tip"><strong>💡 Recomendación pedagógica para el docente:</strong> Active «🎬 Auto: ON» en las Escenas SC-20 a SC-23 de la Plataforma Sincronizada para que la web mueva los deslizadores automáticamente mientras usted comenta las gráficas en tiempo real.</div>
+    </article>
+
+    <article class="moment-card" id="moment-M4">
+      <div class="m-head">
+        <div>
+          <span class="m-badge">Min 75 – 105 (30 min)</span>
+          <h3>Momento 4 · Taller Aplicativo, Sensibilidad, Consultoría Senior e Investigación</h3>
+          <div class="m-res">📂 Recursos vinculados: Diapositivas 20–34 · Caps. 7, 9, 10, 11 y 12 · ACT-03, ACT-08 a ACT-11</div>
+        </div>
+        <label class="m-done-lbl"><input type="checkbox" class="mom-chk" data-idx="3" onchange="saveDocState()"/> Impartido</label>
+      </div>
+      <ol class="m-steps">
+        <li><strong>Taller de 3 Problemas Progresivos (8 min):</strong> Con Diapositivas 20–22 revise la curva MACC (LED −$100/t vs. recirculación +$65.63/t), el Riesgo Dual Conesa/IESS (B/C = 1.004) y la Brecha Greenwashing (Alfa 5.8 vs. Beta 44.7 — <strong>Pregunta #5</strong>). Asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-talleres" target="_blank" rel="noopener noreferrer">ACT-03 (10 %)</a>.</li>
+        <li><strong>Sensibilidad, Memorando y Consultoría 30–90–180d (12 min):</strong> Con Diapositivas 27–31 muestre el Diagrama Tornado ±20 % y el efecto cobertura en estiaje SNI (+$66 747 — <strong>Pregunta #6</strong>), el Memorando Ejecutivo y el caso <em>Consorcio Empacador del Estuario</em> (Alt. 3 = 9.01/10 — <strong>Pregunta #7</strong>). Asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-tareas" target="_blank" rel="noopener noreferrer">ACT-08 y ACT-09 (18 %)</a>.</li>
+        <li><strong>Investigación Scopus/SciELO y Proyecto Integrador (10 min):</strong> Con Diapositivas 32–34 explique el protocolo PICO (`n=60` PYMES, OCB-E + MDT-0082 + PLS-SEM + LOPDP) y el Proyecto Final de 6 semanas (E1–E5, <strong>Pregunta #8</strong>). Abra el Simulador de Rúbrica 5×4 en la Guía de Actividades y asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-investigacion" target="_blank" rel="noopener noreferrer">ACT-10 (7 %)</a> y <a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-proyecto-final" target="_blank" rel="noopener noreferrer">ACT-11 (25 %)</a>.</li>
+      </ol>
+      <div class="m-tip"><strong>💡 Recomendación pedagógica para el docente:</strong> Recuerde a los estudiantes que cada tarjeta de la Guía Maestra incluye su propio audio guía Charon (~50 s) explicando exactamente cómo desarrollar y entregar la asignación.</div>
+    </article>
+
+    <article class="moment-card" id="moment-M5">
+      <div class="m-head">
+        <div>
+          <span class="m-badge">Min 105 – 120 (15 min)</span>
+          <h3>Momento 5 · Tablero de 8 KPIs, Anexos, Demostración del Quiz y Cierre</h3>
+          <div class="m-res">📂 Recursos vinculados: Diapositivas 35–40 · Caps. 13–15 · #view-quiz · ACT-07 y ACT-12</div>
+        </div>
+        <label class="m-done-lbl"><input type="checkbox" class="mom-chk" data-idx="4" onchange="saveDocState()"/> Impartido</label>
+      </div>
+      <ol class="m-steps">
+        <li><strong>Tablero de 8 KPIs y Anexos del Cap. 15 (6 min):</strong> Proyecte Diapositivas 35–38. Revise las metas Ecuador (IIC −15 %, EE +12 %, PMA ≥95 %, Circularidad ≥65 %, Agua −10 %, I_GA-RSC ≥80 %, OCB-E ≥4.0/5, 0 incidentes graves DE 255). Demuestre el buscador del Glosario Bilingüe y el Checklist PHVA de 12 ítems (Escenas SC-18 y SC-19 — <strong>Pregunta #9</strong>). Asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-tareas" target="_blank" rel="noopener noreferrer">ACT-07 (5 %)</a>.</li>
+        <li><strong>Demostración del Quiz Analítico (5 min):</strong> Abra <code>#view-quiz</code> en la plataforma y resuelva en grupo la pregunta P1 para mostrar la realimentación inmediata. Indique la fecha límite para completar los 12 ítems de <a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-evaluaciones" target="_blank" rel="noopener noreferrer">ACT-12 (10 %)</a>.</li>
+        <li><strong>Cierre reflexivo (4 min):</strong> Proyecte Diapositivas 39–40 y cierre con la <strong>Pregunta de Participación #10</strong> en el chat: «¿Qué primera acción concreta de bajo costo implementarían en los primeros 30 días en una PYME ecuatoriana?».</li>
+      </ol>
+      <div class="m-tip"><strong>💡 Recomendación pedagógica para el docente:</strong> Confirme que todos los estudiantes tengan acceso a la carpeta completa offline (PDF, Plataforma Sincronizada y Guía Maestra con sus 12 audios guía).</div>
+    </article>
+  </section>
+
+  <!-- SECCIÓN 2: CLAVES DE RESPUESTA Y SOLUCIONARIO EXPRESS -->
+  <section class="card" id="sec-claves">
+    <h2>2. Banco Rápido de Claves para el Docente (Preguntas en Vivo y Solucionario Express)</h2>
+    <h3>2.1 Claves de las 10 Preguntas de Participación en Vivo (Presentación de 40 Diapositivas)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Diap.</th><th>Pregunta / Situación Planteada</th><th>Respuesta Esperada (Guía Docente)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>#1</strong></td><td>Diap. 3</td><td>Riesgo comercial de una empacadora con política ambiental decorativa.</td><td>Pérdida de contratos europeos por incumplimiento EUDR/CBAM, acusación de <em>greenwashing</em> y sanciones COA.</td></tr>
+          <tr><td><strong>#2</strong></td><td>Diap. 9</td><td>Empresa con Registro SUIA vigente pero sin compartir datos con SST ni comunidad.</td><td>Nivel 2 (Cumplimiento Legal Básico): gestiona el ambiente en silo documental sin integración RSC ni transparencia.</td></tr>
+          <tr><td><strong>#3</strong></td><td>Diap. 14</td><td>Derrame industrial con puntaje Conesa-Fernández I = −56.</td><td>Impacto <strong>Severo</strong> (50 ≤ |I| &lt; 75); exige intervención correctiva prioritaria de ingeniería y monitoreo estricto AM 097-A.</td></tr>
+          <tr><td><strong>#4</strong></td><td>Diap. 19</td><td>Por qué 67.6 % en CP-5 no basta para Nivel 4 pese al buen desempeño solar.</td><td>Porque las brechas en gobernanza RSC (0.50: falta GRI/canal LOPDP) y cultura SST-psicosocial (0.60: bajo OCB-E) bloquean el umbral ≥80 %.</td></tr>
+          <tr><td><strong>#5</strong></td><td>Diap. 22</td><td>Consecuencias para Beta S.A. con Brecha Greenwashing = 44.7 puntos.</td><td>Alerta crítica (&gt;25): pérdida de certificaciones y clientes exportadores, daño reputacional y litigios por publicidad engañosa.</td></tr>
+          <tr><td><strong>#6</strong></td><td>Diap. 27</td><td>Por qué el encarecimiento del diésel (+25 %) mejora el VPN Verde.</td><td>Al subir el costo de la energía convencional, cada litro y kWh ahorrado por ecoeficiencia vale más, elevando el flujo neto y acortando el payback.</td></tr>
+          <tr><td><strong>#7</strong></td><td>Diap. 30</td><td>Por qué la Alternativa 2 (solo cerrar SUIA) es insuficiente ante cliente europeo.</td><td>Cumple mínimos locales pero omite inventario Alcance 3, reporte GRI 300 verificado y cultura justa (ISO 45003) para sostener resultados.</td></tr>
+          <tr><td><strong>#8</strong></td><td>Diap. 34</td><td>Por qué C2 (Modelado) y C4 (Integración RSC–SST) pesan 45 % de la rúbrica.</td><td>Porque garantizan simultáneamente el rigor técnico-matemático auditable y la dimensión humana/ética que evita el <em>greenwashing</em>.</td></tr>
+          <tr><td><strong>#9</strong></td><td>Diap. 38</td><td>Criterio del checklist PHVA más descuidado en PYMES locales.</td><td>Suele ser la medición de Alcance 3, el canal ético seudonimizado bajo LOPDP (2021) y el vínculo entre higiene industrial (DE 255) y OCB-E.</td></tr>
+          <tr><td><strong>#10</strong></td><td>Diap. 40</td><td>Primera acción de bajo costo en los primeros 30 días en una PYME ecuatoriana.</td><td>Inspección preventiva de fugas de refrigerantes, submedición básica, cierre de hallazgos SUIA y Política de Cultura Justa (cero represalias).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.2 Solucionario Express para Retroalimentación Inmediata en Aula</h3>
+    <div class="keys-grid">
+      <div class="key-box">
+        <h4>✅ Caso Base Pacífico Verde (Cap. 5)</h4>
+        <ul>
+          <li><strong>GEI:</strong> E₁=619.67 (Diésel 482.4 + R-404A 137.27) · E₂=287.10 · E₃=220.50 · <strong>Total = 1 127.27 tCO₂e</strong></li>
+          <li><strong>Métricas:</strong> IIC=0.1326 t/t · EE=$3 770.17/t · Conesa=<strong>−56 (Severo)</strong> · I_GA-RSC=<strong>56.60 %</strong></li>
+          <li><strong>Finanzas:</strong> R_COA=$15 800/año · F=$55 800/año · <strong>VPN Verde = +$31 878.47</strong> (Payback 2.60 años)</li>
+        </ul>
+      </div>
+      <div class="key-box">
+        <h4>✅ 5 Checkpoints Cacaotera (Cap. 6 · ACT-02)</h4>
+        <ul>
+          <li><strong>CP-1:</strong> E₁=241.20 + E₂=126.72 = <strong>367.92 tCO₂e</strong></li>
+          <li><strong>CP-2:</strong> Reducción = <strong>−92.592 tCO₂e</strong> (−25.17 %) · IIC post = <strong>0.1147 t/t</strong></li>
+          <li><strong>CP-3:</strong> Ahorro $40 080/año · <strong>VPN Verde = +$56 934.74</strong> (Payback 2.37 años)</li>
+          <li><strong>CP-4:</strong> Conesa = <strong>−40 (Moderado)</strong></li>
+          <li><strong>CP-5:</strong> I_GA-RSC = <strong>67.60 %</strong> (Nivel 3; brecha en G_rsc y S_sst-psi)</li>
+        </ul>
+      </div>
+      <div class="key-box">
+        <h4>✅ Taller 3 Problemas (Cap. 7 · ACT-03)</h4>
+        <ul>
+          <li><strong>P1 MACC Textil:</strong> LED = <strong>−$100.00/t</strong> (90 t) · Recirculación = <strong>+$65.625/t</strong> (160 t)</li>
+          <li><strong>P2 Riesgo Dual:</strong> Conesa = <strong>−64 (Severo)</strong> · Riesgo evitado = $8 211/año · <strong>B/C = 1.004</strong></li>
+          <li><strong>P3 Greenwashing:</strong> Alfa = 86.2 % (B_GW = <strong>5.8</strong>) · Beta = 47.3 % (<strong>B_GW = 44.7 Alerta Crítica</strong>)</li>
+        </ul>
+      </div>
+      <div class="key-box">
+        <h4>✅ Anexo B (ACT-06) y Quiz P1–P12 (ACT-12)</h4>
+        <ul>
+          <li><strong>Anexo B (E_tot):</strong> P1=292.50 · P2=441.56 · P3=683.78 · P4=259.94 · P5=398.00 tCO₂e.</li>
+          <li><strong>Claves Quiz P1–P12:</strong> P1:<strong>B</strong> · P2:<strong>C</strong> · P3:<strong>B</strong> · P4:<strong>B</strong> · P5:<strong>C</strong> · P6:<strong>B</strong> · P7:<strong>C</strong> · P8:<strong>B</strong> · P9:<strong>B</strong> · P10:<strong>B</strong> · P11:<strong>B</strong> · P12:<strong>B</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: PLAN DE SEGUIMIENTO DE 6 SEMANAS -->
+  <section class="card" id="sec-semanas">
+    <h2>3. Cronograma Docente de Seguimiento y Calificación (6 Semanas · 100 % Exacto)</h2>
+    <p>Evaluación Diagnóstica (<strong>0 %</strong>: ACT-01) + Formativa (<strong>40 %</strong>: ACT-02 a ACT-07) + Sumativa (<strong>60 %</strong>: ACT-08 a ACT-12) = <strong>100 %</strong>. Haga clic en cada enlace para ir directo a la pestaña independiente <code>#tab-*</code> de la Guía de Actividades.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Semana</th><th>Contenidos y Capítulos</th><th>Actividades Evaluables</th><th>Foco de Retroalimentación Docente</th><th>Acceso Directo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Semana 1</strong></td><td>Caps. 1–6 · Normativa, Modelado y Checkpoints</td><td><strong>ACT-01 (0 %) · ACT-02 (Checkpoints, 8 %)</strong></td><td>Nivelar marco legal COA/DE 255/LOPDP y verificar cálculos exactos de los 5 Checkpoints (367.92 tCO₂e, VPN +$56 935).</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-actividades" target="_blank" rel="noopener noreferrer">Abrir #tab-actividades →</a></td></tr>
+          <tr><td><strong>Semana 2</strong></td><td>Cap. 7 · Taller Progresivo (3 Problemas)</td><td><strong>ACT-03 (Taller, 10 %)</strong></td><td>Revisar operaciones intermedias sin omisiones en MACC, Riesgo Dual IESS 513 y detección de Greenwashing.</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-talleres" target="_blank" rel="noopener noreferrer">Abrir #tab-talleres →</a></td></tr>
+          <tr><td><strong>Semana 3</strong></td><td>Caps. 8 y 15 · 4 Simuladores, Python 3 y Anexo B</td><td><strong>ACT-04 (6 %) · ACT-05 (6 %) · ACT-06 (5 %)</strong></td><td>Validar presets en <code>#sim-1</code> a <code>#sim-4</code>, consola Python Monte Carlo (VaR 95 %), hash SHA-256 LOPDP y dataset P1–P5.</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-laboratorios" target="_blank" rel="noopener noreferrer">Abrir #tab-laboratorios →</a></td></tr>
+          <tr><td><strong>Semana 4</strong></td><td>Caps. 9, 10 y 15 · Auditoría, Memorando y Consultoría</td><td><strong>ACT-07 (5 %) · ACT-08 (8 %) · ACT-09 (10 %)</strong></td><td>Retroalimentar checklist PHVA, análisis Tornado ±20 %, Memorando Ejecutivo y Hoja de Ruta 30–90–180 días.</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-tareas" target="_blank" rel="noopener noreferrer">Abrir #tab-tareas →</a></td></tr>
+          <tr><td><strong>Semana 5</strong></td><td>Cap. 11 · Investigación Aplicada Scopus/SciELO</td><td><strong>ACT-10 (Protocolo IMRyD, 7 %)</strong></td><td>Validar pregunta PICO, muestra n=60 PYMES, instrumentos (GEI + OCB-E + MDT-0082), PLS-SEM y ética LOPDP.</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-investigacion" target="_blank" rel="noopener noreferrer">Abrir #tab-investigacion →</a></td></tr>
+          <tr><td><strong>Semana 6</strong></td><td>Caps. 12–13 · Proyecto Final y Quiz Analítico</td><td><strong>ACT-11 (Proyecto E1–E5, 25 %) · ACT-12 (Quiz 12, 10 %)</strong></td><td>Calificar defensa ejecutiva con Rúbrica Analítica 5×4 sobre 10 pts y consolidar actas al 100 % (40 % Form. + 60 % Sum.).</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Gestion_ambiental_corporativa_Evalua.html#tab-proyecto-final" target="_blank" rel="noopener noreferrer">Abrir #tab-proyecto-final →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const DOC_KEY = 'upse_guia_docente_rsc_u4_t1_v1';
+let dState = { theme: 'light', pre: {}, mom: {} };
+let secElapsed = 0;
+let timerInt = null;
+
+function loadDocState() {
+  try {
+    const raw = localStorage.getItem(DOC_KEY);
+    if (raw) dState = Object.assign(dState, JSON.parse(raw));
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', dState.theme || 'light');
+  document.getElementById('theme-btn').textContent = dState.theme === 'dark' ? '☀️' : '🌙';
+  document.querySelectorAll('.pre-chk').forEach(c => { c.checked = !!dState.pre[c.getAttribute('data-idx')]; });
+  document.querySelectorAll('.mom-chk').forEach(c => { c.checked = !!dState.mom[c.getAttribute('data-idx')]; });
+}
+function saveDocState() {
+  document.querySelectorAll('.pre-chk').forEach(c => { dState.pre[c.getAttribute('data-idx')] = c.checked; });
+  document.querySelectorAll('.mom-chk').forEach(c => { dState.mom[c.getAttribute('data-idx')] = c.checked; });
+  try { localStorage.setItem(DOC_KEY, JSON.stringify(dState)); } catch (e) {}
+}
+function toggleTheme() {
+  dState.theme = dState.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', dState.theme);
+  document.getElementById('theme-btn').textContent = dState.theme === 'dark' ? '☀️' : '🌙';
+  saveDocState();
+}
+function renderTimer() {
+  const m = Math.floor(secElapsed / 60), s = secElapsed % 60;
+  document.getElementById('live-timer').textContent = '⏱ ' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + ' / 120:00';
+}
+function toggleTimer() {
+  const btn = document.getElementById('timer-btn');
+  if (timerInt) {
+    clearInterval(timerInt); timerInt = null;
+    btn.textContent = '▶ Reanudar';
+  } else {
+    timerInt = setInterval(() => { secElapsed++; renderTimer(); }, 1000);
+    btn.textContent = '⏸ Pausar';
+  }
+}
+function resetTimer() {
+  if (timerInt) { clearInterval(timerInt); timerInt = null; }
+  secElapsed = 0; renderTimer();
+  document.getElementById('timer-btn').textContent = '▶ Iniciar Clase';
+}
+window.addEventListener('DOMContentLoaded', loadDocState);
+</script>
+</body>
+</html>
